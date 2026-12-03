@@ -9,6 +9,11 @@ export type ExerciseVideo = {
   provider: 'youtube'; videoId: string; title: string; channel: string;
   thumbnail: string | null; watchUrl: string; embedUrl: string; verificationStatus?:'legacy'|'approved';exerciseId?:string|null;exercisePhases?:string[];duration?:string|null;durationSeconds?:number|null;durationMinSeconds?:number;durationMaxSeconds?:number;sourcePriority?:'suggested-fitness-education-source'|'standard-source';instructionalTitleCue?:boolean;
 };
+export function ExerciseVideoAttribution({ channel }: { channel?: string | null }) {
+  if (channel?.replace(/\s+/g, '').toLowerCase() !== 'rehabmypatient') return null;
+  return <a href="https://www.rehabmypatient.com/" target="_blank" rel="noreferrer">Video by Rehab My Patient</a>;
+}
+
 export type ExerciseVideoReference = string | {name:string;exerciseId?:string;phase?:string};
 
 const asReference = (reference: ExerciseVideoReference) =>
@@ -83,7 +88,7 @@ export function ExerciseVideoRows({phase,names,beginner,day,phaseIndex,categorie
           <span className="plan-exercise-edit"><ExerciseChooser label="Replace" reference={name} exclude={names} categories={categories} phase={phase} onChoose={value=>onReplace(day,phaseIndex,index,value)}/></span>
           <button className="plan-exercise-remove" type="button" disabled={saving||names.length<=min} onClick={()=>onRemove(day,phaseIndex,index)} aria-label={`Remove ${name}`}>×</button>
         </div>
-        {preview===rowKey&&video&&<div className="plan-video-preview"><iframe key={video.videoId} src={video.embedUrl+'&autoplay=1'} title={`${name} demonstration by ${video.channel}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><a href={video.watchUrl} target="_blank" rel="noreferrer">Open on YouTube</a></div>}
+        {preview===rowKey&&video&&<div className="plan-video-preview"><iframe key={video.videoId} src={video.embedUrl+'&autoplay=1'} title={`${name} demonstration by ${video.channel}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><ExerciseVideoAttribution channel={video.channel}/><a href={video.watchUrl} target="_blank" rel="noreferrer">Open on YouTube</a></div>}
       </article>;
     })}
     <div className="plan-phase-add">

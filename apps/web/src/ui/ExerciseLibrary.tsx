@@ -5,7 +5,7 @@ import type { Exercise, WorkoutPlan } from '../lib/api';
 import { api } from '../lib/api';
 import { Link } from 'react-router-dom';
 import { Button, Eyebrow } from '../app/ui';
-import { useExerciseVideos } from './ExerciseVideoRows';
+import { ExerciseVideoAttribution, useExerciseVideos } from './ExerciseVideoRows';
 
 const phaseNames=['Warm-up','Workout','Stretch / cool-down'];
 const phaseIndex=(phase:string)=>/warm/i.test(phase)?0:/stretch|cool/i.test(phase)?2:1;
@@ -86,6 +86,7 @@ export default function ExerciseLibrary(){
               {selectedVideo?<button onClick={()=>setPlaying(value=>!value)}>{playing?<X size={15}/>:<Play size={15}/>} {playing?'Close demo':'Watch demonstration'}</button>:<span className="exercise-video-note"><VideoOff size={15}/>{videosError?'Demo lookup unavailable':verification[selected.name]==='pending-review'?'Demo candidate available':configured?'No demo candidate yet':'Video provider needs setup'}</span>}
               {selectedVideo&&<small>{selectedVideo.verificationStatus==='approved'?<><BadgeCheck size={13}/> Admin reviewed</>:'Existing demo · review pending'}</small>}
             </div>
+            {playing && <ExerciseVideoAttribution channel={selectedVideo?.channel}/>}
             <Link className="exercise-progress-link" to={`/strength?exercise=${encodeURIComponent(selected.name)}`}>View this exercise’s progress <ArrowRight size={14}/></Link>
             <div className="exercise-plan-dose"><span>{targetPhase===1?'8–12 reps · sets from your plan':'Self-paced · follow your plan'}</span><span>{chosenPhase?`${chosenPhase.exercises.length} / ${phaseLimit(targetPhase)} movements`:planLoading?'Loading plan…':'Plan unavailable'}</span><div><i style={{width:`${chosenPhase?Math.min(100,chosenPhase.exercises.length/phaseLimit(targetPhase)*100):0}%`}}/></div></div>
             <div className="exercise-add-controls">
