@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "FitSpark — Move with purpose",
+  "short_name": "FitSpark",
+  "description": "Your fitness, your pace.",
+  "start_url": "/welcome",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f5f0",
+  "theme_color": "#173d35",
+  "icons": [
+    { "src": "/icons/fitspark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

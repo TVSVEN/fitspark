@@ -1,0 +1,6220 @@
+{
+  "originalCatalogEntries": 1014,
+  "originalNames": 693,
+  "canonicalIdentities": 738,
+  "duplicateRecordsMapped": 276,
+  "confirmedCrossNamePairs": [
+    {
+      "canonical": "Seated Figure-Four Stretch",
+      "alias": "Figure-Four Stretch",
+      "evidence": "The unspecified catalog entry uses the reviewed seated technique. The explicit lying entry remains separate."
+    },
+    {
+      "canonical": "Bodyweight Squat",
+      "alias": "Bodyweight Squats",
+      "evidence": "Unloaded bilateral squat."
+    },
+    {
+      "canonical": "Bodyweight Squat",
+      "alias": "Air Squat",
+      "evidence": "Unloaded bilateral squat."
+    },
+    {
+      "canonical": "Dynamic Hamstring Sweep",
+      "alias": "Dynamic Hamstring Sweeps",
+      "evidence": "Same dynamic sweep and setup."
+    },
+    {
+      "canonical": "Alternating Renegade Row",
+      "alias": "Alternating Renegade Rows",
+      "evidence": "Alternating dumbbell row in high plank."
+    },
+    {
+      "canonical": "Lateral Lunge",
+      "alias": "Lateral Lunges",
+      "evidence": "Unloaded lateral step and return."
+    },
+    {
+      "canonical": "Jump Squat",
+      "alias": "Jump Squats",
+      "evidence": "Unloaded squat with vertical jump."
+    },
+    {
+      "canonical": "Jump Squat",
+      "alias": "Squat Jump",
+      "evidence": "Unloaded squat with vertical jump."
+    },
+    {
+      "canonical": "Jump Squat",
+      "alias": "Squat Jumps",
+      "evidence": "Unloaded squat with vertical jump."
+    },
+    {
+      "canonical": "Goblet Squat",
+      "alias": "Goblet Squats",
+      "evidence": "Bilateral squat with a front-held goblet load."
+    },
+    {
+      "canonical": "Leg Extension",
+      "alias": "Leg Extensions",
+      "evidence": "Seated bilateral machine knee extension."
+    },
+    {
+      "canonical": "Single-Leg Leg Extension",
+      "alias": "Single-Leg Leg Extensions",
+      "evidence": "Seated unilateral machine knee extension."
+    }
+  ],
+  "canonicalMappings": [
+    {
+      "canonicalId": "ex-45b98628cd20c0",
+      "canonicalName": "Arm Circles – Forward",
+      "aliases": [
+        "Arm Circles – Forward"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-45b98628cd20c0",
+          "name": "Arm Circles – Forward",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-4a123eb31c0251",
+          "name": "Arm Circles – Forward",
+          "category": "Shoulders & Arms",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-417e0c51ee15bc",
+      "canonicalName": "Arm Circles – Backward",
+      "aliases": [
+        "Arm Circles – Backward"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-417e0c51ee15bc",
+          "name": "Arm Circles – Backward",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-3ae4352f3bcbdf",
+          "name": "Arm Circles – Backward",
+          "category": "Shoulders & Arms",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-4f2c923ab25eab",
+      "canonicalName": "Shoulder Rolls",
+      "aliases": [
+        "Shoulder Rolls"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-4f2c923ab25eab",
+          "name": "Shoulder Rolls",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-7cc2af339d63f9",
+          "name": "Shoulder Rolls",
+          "category": "Shoulders & Arms",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-6ff8a5047e116a",
+          "name": "Shoulder Rolls",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-3ebb04d376a096",
+          "name": "Shoulder Rolls",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-795215f37defbc",
+      "canonicalName": "Shoulder Rotations",
+      "aliases": [
+        "Shoulder Rotations"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-795215f37defbc",
+          "name": "Shoulder Rotations",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-e871f8dc282e0e",
+          "name": "Shoulder Rotations",
+          "category": "Shoulders & Arms",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-e39c69535b445b",
+      "canonicalName": "Arm Swings",
+      "aliases": [
+        "Arm Swings"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-e39c69535b445b",
+          "name": "Arm Swings",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-380a653cffbe58",
+          "name": "Arm Swings",
+          "category": "Shoulders & Arms",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-1588c81ef291e6",
+          "name": "Arm Swings",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-1af3efe053fa63",
+          "name": "Arm Swings",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-74f7072aaaa0f8",
+      "canonicalName": "Cross-Body Arm Swings",
+      "aliases": [
+        "Cross-Body Arm Swings"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-74f7072aaaa0f8",
+          "name": "Cross-Body Arm Swings",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-28b5102e5416d3",
+          "name": "Cross-Body Arm Swings",
+          "category": "Shoulders & Arms",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-d607c209fd3bc5",
+          "name": "Cross-Body Arm Swings",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-a145987d36d88b",
+      "canonicalName": "Wall Slides",
+      "aliases": [
+        "Wall Slides"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-a145987d36d88b",
+          "name": "Wall Slides",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-5cb1724f2d14ac",
+          "name": "Wall Slides",
+          "category": "Shoulders & Arms",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-cbbcfce50939bd",
+          "name": "Wall Slides",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-8421eb91ea0284",
+      "canonicalName": "Scapular Retractions",
+      "aliases": [
+        "Scapular Retractions"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-8421eb91ea0284",
+          "name": "Scapular Retractions",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-d64ef850401ec1",
+          "name": "Scapular Retractions",
+          "category": "Shoulders & Arms",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-5120852aeacf7b",
+      "canonicalName": "Scapular Push-ups",
+      "aliases": [
+        "Scapular Push-ups"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-5120852aeacf7b",
+          "name": "Scapular Push-ups",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-3cc0495c6630ac",
+          "name": "Scapular Push-ups",
+          "category": "Shoulders & Arms",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-7e91e7973187bd",
+          "name": "Scapular Push-ups",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-d37feba6a9288d",
+          "name": "Scapular Push-ups",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d1569810c48f38",
+      "canonicalName": "Band Pull-Aparts",
+      "aliases": [
+        "Band Pull-Aparts"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-d1569810c48f38",
+          "name": "Band Pull-Aparts",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-0c76c9a7803592",
+          "name": "Band Pull-Aparts",
+          "category": "Shoulders & Arms",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-9d3f91c36eb3c7",
+          "name": "Band Pull-Aparts",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-b6ff8e1088f063",
+          "name": "Band Pull-Aparts",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Pull Exercises"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-fe3cdd3fccba96",
+      "canonicalName": "Resistance Band Rows",
+      "aliases": [
+        "Resistance Band Rows"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-fe3cdd3fccba96",
+          "name": "Resistance Band Rows",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-dac9bd10a51d79",
+          "name": "Resistance Band Rows",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3957acae305799",
+      "canonicalName": "Cat-Cow",
+      "aliases": [
+        "Cat-Cow"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-3957acae305799",
+          "name": "Cat-Cow",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-6a74edc0c852d2",
+          "name": "Cat-Cow",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-3e0612d7281a36",
+          "name": "Cat-Cow",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-a08cea7a29eff7",
+          "name": "Cat-Cow",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-d8c66717ebee32",
+          "name": "Cat-Cow",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        },
+        {
+          "id": "ex-8ebb80387c6b6b",
+          "name": "Cat-Cow",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-4dd7585dae30c0",
+      "canonicalName": "Thread the Needle",
+      "aliases": [
+        "Thread the Needle"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-4dd7585dae30c0",
+          "name": "Thread the Needle",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-36bf005eae32ce",
+          "name": "Thread the Needle",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-8cea2b960773c4",
+          "name": "Thread the Needle",
+          "category": "Shoulders & Arms",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-6419687c47d07e",
+          "name": "Thread the Needle",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-2abdc0899812a8",
+          "name": "Thread the Needle",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-d00d05f45b38c0",
+          "name": "Thread the Needle",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-1bb9e64011b05c",
+      "canonicalName": "Inchworm",
+      "aliases": [
+        "Inchworm"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-1bb9e64011b05c",
+          "name": "Inchworm",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-170151b813ef48",
+          "name": "Inchworm",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-85310ad76dcdee",
+          "name": "Inchworm",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-9f7a83a70969b8",
+          "name": "Inchworm",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-9f4a704490d5c8",
+          "name": "Inchworm",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-462a375cf7f779",
+          "name": "Inchworm",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-cd083ca7c36c66",
+      "canonicalName": "World's Greatest Stretch",
+      "aliases": [
+        "World's Greatest Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-cd083ca7c36c66",
+          "name": "World's Greatest Stretch",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-f5ff8aa6d70704",
+          "name": "World's Greatest Stretch",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-f7d0e2a5c5f288",
+          "name": "World's Greatest Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Glutes & Hips"
+        },
+        {
+          "id": "ex-248ad7ef6c493e",
+          "name": "World's Greatest Stretch",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-7a051b7fce4f16",
+          "name": "World's Greatest Stretch",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-876aa8f42fc623",
+          "name": "World's Greatest Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-1f2559e02f2e5e",
+          "name": "World's Greatest Stretch",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b8a862faf30ca8",
+      "canonicalName": "Prone Swimmers",
+      "aliases": [
+        "Prone Swimmers"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-b8a862faf30ca8",
+          "name": "Prone Swimmers",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-c410e3624d70cc",
+          "name": "Prone Swimmers",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-43c0aa5fc25802",
+      "canonicalName": "Torso Twists",
+      "aliases": [
+        "Torso Twists"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-43c0aa5fc25802",
+          "name": "Torso Twists",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-b28b58c0036ae6",
+          "name": "Torso Twists",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-014cd021b86262",
+      "canonicalName": "Plank Shoulder Taps",
+      "aliases": [
+        "Plank Shoulder Taps"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-014cd021b86262",
+          "name": "Plank Shoulder Taps",
+          "category": "Chest & Back",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-1c07197334f1d6",
+          "name": "Plank Shoulder Taps",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Traps & Shoulder Stability"
+        },
+        {
+          "id": "ex-958abadf553a7f",
+          "name": "Plank Shoulder Taps",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-50c69e374a6347",
+          "name": "Plank Shoulder Taps",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-4efa4d4dc4b6ee",
+      "canonicalName": "Diamond Push-ups",
+      "aliases": [
+        "Diamond Push-ups"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-4efa4d4dc4b6ee",
+          "name": "Diamond Push-ups",
+          "category": "Chest & Back",
+          "phase": "workout",
+          "equipment": "Bodyweight"
+        },
+        {
+          "id": "ex-0c423dba4c8751",
+          "name": "Diamond Push-ups",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Bodyweight"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-ee206a58d1aa0a",
+      "canonicalName": "Close-Grip Push-ups",
+      "aliases": [
+        "Close-Grip Push-ups"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-ee206a58d1aa0a",
+          "name": "Close-Grip Push-ups",
+          "category": "Chest & Back",
+          "phase": "workout",
+          "equipment": "Bodyweight"
+        },
+        {
+          "id": "ex-2c09ea63053c15",
+          "name": "Close-Grip Push-ups",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Bodyweight"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-769ef42b042709",
+      "canonicalName": "Dumbbell Pullover",
+      "aliases": [
+        "Dumbbell Pullover"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-769ef42b042709",
+          "name": "Dumbbell Pullover",
+          "category": "Chest & Back",
+          "phase": "workout",
+          "equipment": "Dumbbells"
+        },
+        {
+          "id": "ex-f7f6688e73403c",
+          "name": "Dumbbell Pullover",
+          "category": "Chest & Back",
+          "phase": "workout",
+          "equipment": "Dumbbells"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-e7e8077479956c",
+      "canonicalName": "Chin-ups",
+      "aliases": [
+        "Chin-ups"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-e7e8077479956c",
+          "name": "Chin-ups",
+          "category": "Chest & Back",
+          "phase": "workout",
+          "equipment": "Bodyweight"
+        },
+        {
+          "id": "ex-79eda3d1b65408",
+          "name": "Chin-ups",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Bodyweight"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-fb30088c574c27",
+      "canonicalName": "Reverse Plank",
+      "aliases": [
+        "Reverse Plank"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-fb30088c574c27",
+          "name": "Reverse Plank",
+          "category": "Chest & Back",
+          "phase": "workout",
+          "equipment": "Bodyweight"
+        },
+        {
+          "id": "ex-51142707c8ba8b",
+          "name": "Reverse Plank",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Bodyweight"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9d2c8ce17c57f7",
+      "canonicalName": "Bird Dog",
+      "aliases": [
+        "Bird Dog"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-9d2c8ce17c57f7",
+          "name": "Bird Dog",
+          "category": "Chest & Back",
+          "phase": "workout",
+          "equipment": "Bodyweight"
+        },
+        {
+          "id": "ex-d5eede4c086b37",
+          "name": "Bird Dog",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Bodyweight"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-aa4e9effcc1980",
+      "canonicalName": "Alternating Renegade Row",
+      "aliases": [
+        "Alternating Renegade Row",
+        "Alternating Renegade Rows"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-aa4e9effcc1980",
+          "name": "Alternating Renegade Row",
+          "category": "Chest & Back",
+          "phase": "workout",
+          "equipment": "Dumbbells"
+        },
+        {
+          "id": "ex-c1c24b32339bfc",
+          "name": "Alternating Renegade Rows",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-facbb779a2d146",
+      "canonicalName": "Doorway Chest Stretch",
+      "aliases": [
+        "Doorway Chest Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-facbb779a2d146",
+          "name": "Doorway Chest Stretch",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-b2a39e25ad1969",
+          "name": "Doorway Chest Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-b49c3cb5a126ee",
+          "name": "Doorway Chest Stretch",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-25612b3e66f41d",
+      "canonicalName": "Wall Chest Stretch",
+      "aliases": [
+        "Wall Chest Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-25612b3e66f41d",
+          "name": "Wall Chest Stretch",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-f36b5b1c417c01",
+          "name": "Wall Chest Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9d5b369375be98",
+      "canonicalName": "Standing Chest Stretch",
+      "aliases": [
+        "Standing Chest Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-9d5b369375be98",
+          "name": "Standing Chest Stretch",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-1e7e383a58e98f",
+          "name": "Standing Chest Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b9e32983c77455",
+      "canonicalName": "Child's Pose",
+      "aliases": [
+        "Child's Pose"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-b9e32983c77455",
+          "name": "Child's Pose",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-8807cd4d79cc0b",
+          "name": "Child's Pose",
+          "category": "Shoulders & Arms",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-6af97e9fc22dca",
+          "name": "Child's Pose",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-cd8b3a027c0d72",
+          "name": "Child's Pose",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-ab842105a98809",
+      "canonicalName": "Extended Child's Pose",
+      "aliases": [
+        "Extended Child's Pose"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-ab842105a98809",
+          "name": "Extended Child's Pose",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-cb657259179140",
+          "name": "Extended Child's Pose",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-8804b0a8f237e0",
+          "name": "Extended Child's Pose",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-c060fe4b672beb",
+      "canonicalName": "Puppy Pose",
+      "aliases": [
+        "Puppy Pose"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-c060fe4b672beb",
+          "name": "Puppy Pose",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-7c10ba067bd44f",
+          "name": "Puppy Pose",
+          "category": "Shoulders & Arms",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-21d0df64f33598",
+          "name": "Puppy Pose",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-1352c5468372f8",
+      "canonicalName": "Downward Dog",
+      "aliases": [
+        "Downward Dog"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-1352c5468372f8",
+          "name": "Downward Dog",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-2d2d637e0cba44",
+          "name": "Downward Dog",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        },
+        {
+          "id": "ex-78789196b00e00",
+          "name": "Downward Dog",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-a5f539acf59124",
+          "name": "Downward Dog",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        },
+        {
+          "id": "ex-2763d3d20056b4",
+          "name": "Downward Dog",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-601d9499c3c598",
+      "canonicalName": "Sphinx Pose",
+      "aliases": [
+        "Sphinx Pose"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-601d9499c3c598",
+          "name": "Sphinx Pose",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-fd24165e02a008",
+          "name": "Sphinx Pose",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-545190cdbae798",
+          "name": "Sphinx Pose",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-816f97679ad082",
+      "canonicalName": "Seated Spinal Twist",
+      "aliases": [
+        "Seated Spinal Twist"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-816f97679ad082",
+          "name": "Seated Spinal Twist",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-4286864cab5fc3",
+          "name": "Seated Spinal Twist",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d7792679d2b1b3",
+      "canonicalName": "Supine Spinal Twist",
+      "aliases": [
+        "Supine Spinal Twist"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-d7792679d2b1b3",
+          "name": "Supine Spinal Twist",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-d8fb7eeebbaafa",
+          "name": "Supine Spinal Twist",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-dcb632a2102580",
+      "canonicalName": "Open Book Stretch",
+      "aliases": [
+        "Open Book Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-dcb632a2102580",
+          "name": "Open Book Stretch",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-b6c03688198997",
+          "name": "Open Book Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-ba9d1c73506d57",
+      "canonicalName": "Lat Stretch",
+      "aliases": [
+        "Lat Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-ba9d1c73506d57",
+          "name": "Lat Stretch",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-be69438eb98812",
+          "name": "Lat Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-a950d98e2f4c7b",
+      "canonicalName": "Hanging Lat Stretch",
+      "aliases": [
+        "Hanging Lat Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-a950d98e2f4c7b",
+          "name": "Hanging Lat Stretch",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-3620326b911d6e",
+          "name": "Hanging Lat Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-8989700c2e51d0",
+      "canonicalName": "Cross-Body Shoulder Stretch",
+      "aliases": [
+        "Cross-Body Shoulder Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-8989700c2e51d0",
+          "name": "Cross-Body Shoulder Stretch",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-06a22825b43b40",
+          "name": "Cross-Body Shoulder Stretch",
+          "category": "Shoulders & Arms",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-b2cd0f708231e7",
+          "name": "Cross-Body Shoulder Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-19066c45c84885",
+          "name": "Cross-Body Shoulder Stretch",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-20a6f24cb3f262",
+      "canonicalName": "Upper Back Stretch",
+      "aliases": [
+        "Upper Back Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-20a6f24cb3f262",
+          "name": "Upper Back Stretch",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-6937393e2bc3af",
+          "name": "Upper Back Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-2e164040085a7d",
+      "canonicalName": "Seated Forward Fold",
+      "aliases": [
+        "Seated Forward Fold"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-2e164040085a7d",
+          "name": "Seated Forward Fold",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-1c98d0c99d2b68",
+          "name": "Seated Forward Fold",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-fbaca8c99c64e1",
+          "name": "Seated Forward Fold",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        },
+        {
+          "id": "ex-2b77079b86226d",
+          "name": "Seated Forward Fold",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-0590f157061209",
+      "canonicalName": "Eagle Arms Stretch",
+      "aliases": [
+        "Eagle Arms Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-0590f157061209",
+          "name": "Eagle Arms Stretch",
+          "category": "Chest & Back",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-4786fc8f8c0a98",
+          "name": "Eagle Arms Stretch",
+          "category": "Shoulders & Arms",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-316af89ea90a8a",
+          "name": "Eagle Arms Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9c580af8369166",
+      "canonicalName": "Marching in Place",
+      "aliases": [
+        "Marching in Place"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-9c580af8369166",
+          "name": "Marching in Place",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-4217eecf3a8d5c",
+          "name": "Marching in Place",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-25e9dc2dc25f20",
+          "name": "Marching in Place",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-7f13a5311ef5c3",
+          "name": "Marching in Place",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d92723906d6657",
+      "canonicalName": "Jogging in Place",
+      "aliases": [
+        "Jogging in Place"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-d92723906d6657",
+          "name": "Jogging in Place",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-de78a98e43668f",
+          "name": "Jogging in Place",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-9a73ac9a5d3773",
+          "name": "Jogging in Place",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-0b4b5e18beb259",
+          "name": "Jogging in Place",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-900539f5323cfd",
+      "canonicalName": "High Knees",
+      "aliases": [
+        "High Knees"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-900539f5323cfd",
+          "name": "High Knees",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-d3041dee8c2efe",
+          "name": "High Knees",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-83b03f3c04c939",
+          "name": "High Knees",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-a9feb63444454c",
+          "name": "High Knees",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-3385b4ee33423c",
+          "name": "High Knees",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-04e05cb3e986cb",
+      "canonicalName": "Butt Kicks",
+      "aliases": [
+        "Butt Kicks"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-04e05cb3e986cb",
+          "name": "Butt Kicks",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-15b0949f5d9d7d",
+          "name": "Butt Kicks",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-cc42c3a565be92",
+          "name": "Butt Kicks",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-b616b0251f433c",
+          "name": "Butt Kicks",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-8255c2b1543c5b",
+      "canonicalName": "Jumping Jacks",
+      "aliases": [
+        "Jumping Jacks"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-8255c2b1543c5b",
+          "name": "Jumping Jacks",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-aef4e9a450587d",
+          "name": "Jumping Jacks",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-dcd280f0da5072",
+          "name": "Jumping Jacks",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-8e930848df6775",
+          "name": "Jumping Jacks",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-1cc662d15ca099",
+      "canonicalName": "Side Steps",
+      "aliases": [
+        "Side Steps"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-1cc662d15ca099",
+          "name": "Side Steps",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-a2b885100a47f5",
+          "name": "Side Steps",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b697fde6be478a",
+      "canonicalName": "Lateral Shuffle",
+      "aliases": [
+        "Lateral Shuffle"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-b697fde6be478a",
+          "name": "Lateral Shuffle",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-aa7ff0106bee7f",
+          "name": "Lateral Shuffle",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-a82848e17ff100",
+      "canonicalName": "Leg Swings – Front to Back",
+      "aliases": [
+        "Leg Swings – Front to Back"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-a82848e17ff100",
+          "name": "Leg Swings – Front to Back",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-e78aec43d095eb",
+          "name": "Leg Swings – Front to Back",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d01812c9efd9b0",
+      "canonicalName": "Leg Swings – Side to Side",
+      "aliases": [
+        "Leg Swings – Side to Side"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-d01812c9efd9b0",
+          "name": "Leg Swings – Side to Side",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-3e0fafff281769",
+          "name": "Leg Swings – Side to Side",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-dc89454904c3ce",
+      "canonicalName": "Hip Circles",
+      "aliases": [
+        "Hip Circles"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-dc89454904c3ce",
+          "name": "Hip Circles",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-72acc7b43c6652",
+          "name": "Hip Circles",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-51fedaa8b167a9",
+          "name": "Hip Circles",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-742f245958b797",
+      "canonicalName": "Knee Circles",
+      "aliases": [
+        "Knee Circles"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-742f245958b797",
+          "name": "Knee Circles",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-4c3da48a042db7",
+          "name": "Knee Circles",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-50b66fdae714f9",
+          "name": "Knee Circles",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9bd081e98f3843",
+      "canonicalName": "Ankle Circles",
+      "aliases": [
+        "Ankle Circles"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-9bd081e98f3843",
+          "name": "Ankle Circles",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-0dc84829575fd0",
+          "name": "Ankle Circles",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-7e5d57bd7e1cd4",
+          "name": "Ankle Circles",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-8dd36f6baf50b1",
+      "canonicalName": "Walking Lunges",
+      "aliases": [
+        "Walking Lunges"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-8dd36f6baf50b1",
+          "name": "Walking Lunges",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-c1b24b25c7b6ba",
+          "name": "Walking Lunges",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-715e5cb39e13d1",
+          "name": "Walking Lunges",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-9d3521cab93dd1",
+          "name": "Walking Lunges",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d1dd031e0d0ef5",
+      "canonicalName": "Reverse Lunges",
+      "aliases": [
+        "Reverse Lunges"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-d1dd031e0d0ef5",
+          "name": "Reverse Lunges",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-afe999587fde42",
+          "name": "Reverse Lunges",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-685d78a864b9d3",
+          "name": "Reverse Lunges",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-cc2321a6bfb3d3",
+      "canonicalName": "Lateral Lunge",
+      "aliases": [
+        "Lateral Lunges",
+        "Lateral Lunge"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-10229df9527c06",
+          "name": "Lateral Lunges",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-cc2321a6bfb3d3",
+          "name": "Lateral Lunge",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Lunges"
+        },
+        {
+          "id": "ex-a4a7cfdcbe6330",
+          "name": "Lateral Lunges",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-490fcbd0488c55",
+      "canonicalName": "Bodyweight Squat",
+      "aliases": [
+        "Bodyweight Squats",
+        "Bodyweight Squat",
+        "Air Squat"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-ae9013d47d5490",
+          "name": "Bodyweight Squats",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-490fcbd0488c55",
+          "name": "Bodyweight Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-d6681c4a8f999c",
+          "name": "Air Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-af206c354709e2",
+          "name": "Bodyweight Squats",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-2066b508018e65",
+          "name": "Bodyweight Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-665059b287b083",
+          "name": "Air Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-36803c09f111ab",
+          "name": "Bodyweight Squats",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-2013b11232071a",
+      "canonicalName": "Squat Pulses",
+      "aliases": [
+        "Squat Pulses"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-2013b11232071a",
+          "name": "Squat Pulses",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-e5ee90a1702623",
+          "name": "Squat Pulses",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6c4dadfb2c71c5",
+      "canonicalName": "Glute Bridges",
+      "aliases": [
+        "Glute Bridges"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-6c4dadfb2c71c5",
+          "name": "Glute Bridges",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-e8a956c50692ad",
+          "name": "Glute Bridges",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-ab0924c17f8388",
+          "name": "Glute Bridges",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3dfcca547c5045",
+      "canonicalName": "Glute Bridge March",
+      "aliases": [
+        "Glute Bridge March"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-3dfcca547c5045",
+          "name": "Glute Bridge March",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-348ded814ee171",
+          "name": "Glute Bridge March",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-8c2cd54021c642",
+      "canonicalName": "Dynamic Hamstring Sweep",
+      "aliases": [
+        "Dynamic Hamstring Sweeps",
+        "Dynamic Hamstring Sweep"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-0a6cd30acac594",
+          "name": "Dynamic Hamstring Sweeps",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-8c2cd54021c642",
+          "name": "Dynamic Hamstring Sweep",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        },
+        {
+          "id": "ex-4debee163a045d",
+          "name": "Dynamic Hamstring Sweeps",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-fa9ec974a39475",
+          "name": "Dynamic Hamstring Sweep",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-1f6bd04818c2f9",
+      "canonicalName": "Calf Raises",
+      "aliases": [
+        "Calf Raises"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-1f6bd04818c2f9",
+          "name": "Calf Raises",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-684c59a72e93f3",
+          "name": "Calf Raises",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b22a73434ceb08",
+      "canonicalName": "Step-ups",
+      "aliases": [
+        "Step-ups"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-b22a73434ceb08",
+          "name": "Step-ups",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-3b614e62865639",
+          "name": "Step-ups",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-af17312667fe4e",
+          "name": "Step-ups",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-5b23a63567bacb",
+      "canonicalName": "Deep Squat Hold",
+      "aliases": [
+        "Deep Squat Hold"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-5b23a63567bacb",
+          "name": "Deep Squat Hold",
+          "category": "Lower Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-fe0f325cedab85",
+          "name": "Deep Squat Hold",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-d8cdf88e568256",
+          "name": "Deep Squat Hold",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-68026cfa26adeb",
+      "canonicalName": "Deep Squat",
+      "aliases": [
+        "Deep Squat"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-68026cfa26adeb",
+          "name": "Deep Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-155d2ca81eff86",
+          "name": "Deep Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-18dfd6aef0b4bf",
+      "canonicalName": "Sumo Squat",
+      "aliases": [
+        "Sumo Squat"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-18dfd6aef0b4bf",
+          "name": "Sumo Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-16d468593c2ea8",
+          "name": "Sumo Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-73a1d046094346",
+      "canonicalName": "Wide-Stance Squat",
+      "aliases": [
+        "Wide-Stance Squat"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-73a1d046094346",
+          "name": "Wide-Stance Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-c11a480318f315",
+          "name": "Wide-Stance Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-14655226dbecd0",
+      "canonicalName": "Narrow-Stance Squat",
+      "aliases": [
+        "Narrow-Stance Squat"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-14655226dbecd0",
+          "name": "Narrow-Stance Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-fc656b28296c17",
+          "name": "Narrow-Stance Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-182a6619b82982",
+      "canonicalName": "Tempo Squat",
+      "aliases": [
+        "Tempo Squat"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-182a6619b82982",
+          "name": "Tempo Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-8475aac8f50a37",
+          "name": "Tempo Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-052a1064dbcd31",
+      "canonicalName": "Pause Squat",
+      "aliases": [
+        "Pause Squat"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-052a1064dbcd31",
+          "name": "Pause Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-f94b01e08e5f99",
+          "name": "Pause Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-bb7c849de13059",
+      "canonicalName": "Box Squat",
+      "aliases": [
+        "Box Squat"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-bb7c849de13059",
+          "name": "Box Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-d723d10de2dd42",
+          "name": "Box Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b749b270d568f8",
+      "canonicalName": "Wall Sit",
+      "aliases": [
+        "Wall Sit"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-b749b270d568f8",
+          "name": "Wall Sit",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-7c81ee1c5f4896",
+          "name": "Wall Sit",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-fafa4972c2260d",
+      "canonicalName": "Jump Squat",
+      "aliases": [
+        "Jump Squat",
+        "Squat Jump",
+        "Jump Squats",
+        "Squat Jumps"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-fafa4972c2260d",
+          "name": "Jump Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-0f2859db07700b",
+          "name": "Squat Jump",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-ba5f4158039453",
+          "name": "Jump Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-7ca6c115f9a805",
+          "name": "Squat Jump",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-2a31b691faafdb",
+          "name": "Jump Squats",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-3636f472210a4b",
+          "name": "Squat Jumps",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d935a643fde5bf",
+      "canonicalName": "Split Squat",
+      "aliases": [
+        "Split Squat"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-d935a643fde5bf",
+          "name": "Split Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-2ad0d0c66a2867",
+          "name": "Split Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-a9754ef7deb07b",
+      "canonicalName": "Bulgarian Split Squat",
+      "aliases": [
+        "Bulgarian Split Squat"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-a9754ef7deb07b",
+          "name": "Bulgarian Split Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-94fc3a33a6039f",
+          "name": "Bulgarian Split Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Lunges"
+        },
+        {
+          "id": "ex-459bde27821287",
+          "name": "Bulgarian Split Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-e167961ce21a50",
+      "canonicalName": "Pistol Squat",
+      "aliases": [
+        "Pistol Squat"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-e167961ce21a50",
+          "name": "Pistol Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-84e20c27d95530",
+          "name": "Pistol Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d13f889886b33b",
+      "canonicalName": "Assisted Pistol Squat",
+      "aliases": [
+        "Assisted Pistol Squat"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-d13f889886b33b",
+          "name": "Assisted Pistol Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-7408232b4cd64f",
+          "name": "Assisted Pistol Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d71521ba5dd320",
+      "canonicalName": "Goblet Squat",
+      "aliases": [
+        "Goblet Squat",
+        "Goblet Squats"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-d71521ba5dd320",
+          "name": "Goblet Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Weighted Squats"
+        },
+        {
+          "id": "ex-ccedc16e12bcbb",
+          "name": "Goblet Squats",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-3bd6d73874eddc",
+          "name": "Goblet Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-af458a59d69b4d",
+      "canonicalName": "Conventional Deadlift",
+      "aliases": [
+        "Conventional Deadlift"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-af458a59d69b4d",
+          "name": "Conventional Deadlift",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Deadlift & Hinge"
+        },
+        {
+          "id": "ex-5b5824af9482cc",
+          "name": "Conventional Deadlift",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f4d5e6939e2a0a",
+      "canonicalName": "Sumo Deadlift",
+      "aliases": [
+        "Sumo Deadlift"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-f4d5e6939e2a0a",
+          "name": "Sumo Deadlift",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Deadlift & Hinge"
+        },
+        {
+          "id": "ex-9918740d50ae4c",
+          "name": "Sumo Deadlift",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-49bb2d8b638f35",
+      "canonicalName": "Romanian Deadlift",
+      "aliases": [
+        "Romanian Deadlift"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-49bb2d8b638f35",
+          "name": "Romanian Deadlift",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Deadlift & Hinge"
+        },
+        {
+          "id": "ex-efda923753386f",
+          "name": "Romanian Deadlift",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-11d3cc234d8490",
+          "name": "Romanian Deadlift",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6e609f1b29d8d9",
+      "canonicalName": "Single-Leg Romanian Deadlift",
+      "aliases": [
+        "Single-Leg Romanian Deadlift"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-6e609f1b29d8d9",
+          "name": "Single-Leg Romanian Deadlift",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Deadlift & Hinge"
+        },
+        {
+          "id": "ex-16399ac3c8bd90",
+          "name": "Single-Leg Romanian Deadlift",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-1222cd899eb731",
+          "name": "Single-Leg Romanian Deadlift",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6469e93f34d85a",
+      "canonicalName": "Stiff-Leg Deadlift",
+      "aliases": [
+        "Stiff-Leg Deadlift"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-6469e93f34d85a",
+          "name": "Stiff-Leg Deadlift",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Deadlift & Hinge"
+        },
+        {
+          "id": "ex-2b68044956e44e",
+          "name": "Stiff-Leg Deadlift",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-1b75fb4775a93b",
+          "name": "Stiff-Leg Deadlift",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-4b3e7d4dfefc46",
+      "canonicalName": "Dumbbell Romanian Deadlift",
+      "aliases": [
+        "Dumbbell Romanian Deadlift"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-4b3e7d4dfefc46",
+          "name": "Dumbbell Romanian Deadlift",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Deadlift & Hinge"
+        },
+        {
+          "id": "ex-26153a8fdee44e",
+          "name": "Dumbbell Romanian Deadlift",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-17ab46c28f9d5a",
+      "canonicalName": "Kettlebell Swing",
+      "aliases": [
+        "Kettlebell Swing"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-17ab46c28f9d5a",
+          "name": "Kettlebell Swing",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Deadlift & Hinge"
+        },
+        {
+          "id": "ex-fa8cd9e1978856",
+          "name": "Kettlebell Swing",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-69c26293ccc359",
+      "canonicalName": "Good Morning",
+      "aliases": [
+        "Good Morning"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-69c26293ccc359",
+          "name": "Good Morning",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Deadlift & Hinge"
+        },
+        {
+          "id": "ex-af4b44f0f34086",
+          "name": "Good Morning",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-7d994c077c2793",
+          "name": "Good Morning",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-41e7632f60d276",
+      "canonicalName": "Hip Hinge",
+      "aliases": [
+        "Hip Hinge"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-41e7632f60d276",
+          "name": "Hip Hinge",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Deadlift & Hinge"
+        },
+        {
+          "id": "ex-6f1d95639577a3",
+          "name": "Hip Hinge",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6e2a4b72a669a7",
+      "canonicalName": "Single-Leg Hip Hinge",
+      "aliases": [
+        "Single-Leg Hip Hinge"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-6e2a4b72a669a7",
+          "name": "Single-Leg Hip Hinge",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Deadlift & Hinge"
+        },
+        {
+          "id": "ex-0f958e03f4b04c",
+          "name": "Single-Leg Hip Hinge",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-ff880d3a65a730",
+      "canonicalName": "Glute-Ham Raise",
+      "aliases": [
+        "Glute-Ham Raise"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-ff880d3a65a730",
+          "name": "Glute-Ham Raise",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Deadlift & Hinge"
+        },
+        {
+          "id": "ex-75eba963f5dd34",
+          "name": "Glute-Ham Raise",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-12ff723936bc6c",
+          "name": "Glute-Ham Raise",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6a08f04aa133dc",
+      "canonicalName": "Leg Press",
+      "aliases": [
+        "Leg Press"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-6a08f04aa133dc",
+          "name": "Leg Press",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-e0991036a13897",
+          "name": "Leg Press",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-8ceb82f04191d0",
+      "canonicalName": "Single-Leg Leg Press",
+      "aliases": [
+        "Single-Leg Leg Press"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-8ceb82f04191d0",
+          "name": "Single-Leg Leg Press",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-6173e58659b2e1",
+          "name": "Single-Leg Leg Press",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-2f4f27b0f828b0",
+      "canonicalName": "Box Step-ups",
+      "aliases": [
+        "Box Step-ups"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-2f4f27b0f828b0",
+          "name": "Box Step-ups",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-a6a9491c068a13",
+          "name": "Box Step-ups",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-0fcc2cca3ed57c",
+      "canonicalName": "Reverse Step-ups",
+      "aliases": [
+        "Reverse Step-ups"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-0fcc2cca3ed57c",
+          "name": "Reverse Step-ups",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-f6642039e93b10",
+          "name": "Reverse Step-ups",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-12b41ef688ebfb",
+      "canonicalName": "Forward Lunges",
+      "aliases": [
+        "Forward Lunges"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-12b41ef688ebfb",
+          "name": "Forward Lunges",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-fafb5ff390c336",
+          "name": "Forward Lunges",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-01ab3f61b08a9d",
+      "canonicalName": "Leg Extension",
+      "aliases": [
+        "Leg Extensions",
+        "Leg Extension"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-7c3602c0bad898",
+          "name": "Leg Extensions",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-01ab3f61b08a9d",
+          "name": "Leg Extension",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-c5704ede886543",
+      "canonicalName": "Single-Leg Leg Extension",
+      "aliases": [
+        "Single-Leg Leg Extensions",
+        "Single-Leg Leg Extension"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-c6672c5ba33b85",
+          "name": "Single-Leg Leg Extensions",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-c5704ede886543",
+          "name": "Single-Leg Leg Extension",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-8e16fab275c98a",
+      "canonicalName": "Sissy Squat",
+      "aliases": [
+        "Sissy Squat"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-8e16fab275c98a",
+          "name": "Sissy Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-6bb441cb8a2102",
+          "name": "Sissy Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f07fb7ac2bea20",
+      "canonicalName": "Spanish Squat",
+      "aliases": [
+        "Spanish Squat"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-f07fb7ac2bea20",
+          "name": "Spanish Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-7a9f16d00a5ae5",
+          "name": "Spanish Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6342727e306cf2",
+      "canonicalName": "Heel-Elevated Squat",
+      "aliases": [
+        "Heel-Elevated Squat"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-6342727e306cf2",
+          "name": "Heel-Elevated Squat",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-a0c85926665d1e",
+          "name": "Heel-Elevated Squat",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-c93ab7aae2327b",
+      "canonicalName": "Nordic Hamstring Curl",
+      "aliases": [
+        "Nordic Hamstring Curl"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-c93ab7aae2327b",
+          "name": "Nordic Hamstring Curl",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-0cf1bcfe330178",
+          "name": "Nordic Hamstring Curl",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-1e910cf7bf3a45",
+      "canonicalName": "Assisted Nordic Curl",
+      "aliases": [
+        "Assisted Nordic Curl"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-1e910cf7bf3a45",
+          "name": "Assisted Nordic Curl",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-f99a01fcb67135",
+          "name": "Assisted Nordic Curl",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b1e9380a437468",
+      "canonicalName": "Sliding Hamstring Curl",
+      "aliases": [
+        "Sliding Hamstring Curl"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-b1e9380a437468",
+          "name": "Sliding Hamstring Curl",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-1bb952da838b87",
+          "name": "Sliding Hamstring Curl",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-38335b82eb0964",
+      "canonicalName": "Stability Ball Hamstring Curl",
+      "aliases": [
+        "Stability Ball Hamstring Curl"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-38335b82eb0964",
+          "name": "Stability Ball Hamstring Curl",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-477182a9f8dfeb",
+          "name": "Stability Ball Hamstring Curl",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9ec4952183c568",
+      "canonicalName": "Lying Leg Curl",
+      "aliases": [
+        "Lying Leg Curl"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-9ec4952183c568",
+          "name": "Lying Leg Curl",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-93574a8a47647f",
+          "name": "Lying Leg Curl",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-fde8126b7b88ef",
+      "canonicalName": "Seated Leg Curl",
+      "aliases": [
+        "Seated Leg Curl"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-fde8126b7b88ef",
+          "name": "Seated Leg Curl",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-b3f72ec2ddd403",
+          "name": "Seated Leg Curl",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-c414a8af010ee2",
+      "canonicalName": "Standing Leg Curl",
+      "aliases": [
+        "Standing Leg Curl"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-c414a8af010ee2",
+          "name": "Standing Leg Curl",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-b2f065d17b2b3a",
+          "name": "Standing Leg Curl",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-c1600276eba0a0",
+      "canonicalName": "Single-Leg Leg Curl",
+      "aliases": [
+        "Single-Leg Leg Curl"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-c1600276eba0a0",
+          "name": "Single-Leg Leg Curl",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-73a78175e7be69",
+          "name": "Single-Leg Leg Curl",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-004a11c759c968",
+      "canonicalName": "Dumbbell Leg Curl",
+      "aliases": [
+        "Dumbbell Leg Curl"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-004a11c759c968",
+          "name": "Dumbbell Leg Curl",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-a6ea6c078816d6",
+          "name": "Dumbbell Leg Curl",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3d5bf7d9040215",
+      "canonicalName": "Cable Leg Curl",
+      "aliases": [
+        "Cable Leg Curl"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-3d5bf7d9040215",
+          "name": "Cable Leg Curl",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Squats"
+        },
+        {
+          "id": "ex-16e038c3d1a032",
+          "name": "Cable Leg Curl",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f6b89f103454f8",
+      "canonicalName": "Standing Calf Raise",
+      "aliases": [
+        "Standing Calf Raise"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-f6b89f103454f8",
+          "name": "Standing Calf Raise",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-d6dd08c63fdf52",
+          "name": "Standing Calf Raise",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-52a7d5379b7f12",
+      "canonicalName": "Seated Calf Raise",
+      "aliases": [
+        "Seated Calf Raise"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-52a7d5379b7f12",
+          "name": "Seated Calf Raise",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-20f16dee6c3f42",
+          "name": "Seated Calf Raise",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f37bfa10f821b6",
+      "canonicalName": "Single-Leg Calf Raise",
+      "aliases": [
+        "Single-Leg Calf Raise"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-f37bfa10f821b6",
+          "name": "Single-Leg Calf Raise",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-4a4a133f10fe46",
+          "name": "Single-Leg Calf Raise",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3f29511f86b16a",
+      "canonicalName": "Dumbbell Calf Raise",
+      "aliases": [
+        "Dumbbell Calf Raise"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-3f29511f86b16a",
+          "name": "Dumbbell Calf Raise",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-d651f661a7cd43",
+          "name": "Dumbbell Calf Raise",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-53767915e26a55",
+      "canonicalName": "Barbell Calf Raise",
+      "aliases": [
+        "Barbell Calf Raise"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-53767915e26a55",
+          "name": "Barbell Calf Raise",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-c8f84208f1f2d5",
+          "name": "Barbell Calf Raise",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-15b69b1df2b537",
+      "canonicalName": "Leg Press Calf Raise",
+      "aliases": [
+        "Leg Press Calf Raise"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-15b69b1df2b537",
+          "name": "Leg Press Calf Raise",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-8df996f5aba831",
+          "name": "Leg Press Calf Raise",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9fe1bb059a46cd",
+      "canonicalName": "Donkey Calf Raise",
+      "aliases": [
+        "Donkey Calf Raise"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-9fe1bb059a46cd",
+          "name": "Donkey Calf Raise",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-9dc60dc4652149",
+          "name": "Donkey Calf Raise",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3103c7dc4ac4bd",
+      "canonicalName": "Smith Machine Calf Raise",
+      "aliases": [
+        "Smith Machine Calf Raise"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-3103c7dc4ac4bd",
+          "name": "Smith Machine Calf Raise",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-4bbd387fcbde26",
+          "name": "Smith Machine Calf Raise",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f7a84ca3e4206d",
+      "canonicalName": "Calf Raise Pulses",
+      "aliases": [
+        "Calf Raise Pulses"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-f7a84ca3e4206d",
+          "name": "Calf Raise Pulses",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-48996c7bd8e3c6",
+          "name": "Calf Raise Pulses",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-df527b230b9187",
+      "canonicalName": "Bent-Knee Calf Raise",
+      "aliases": [
+        "Bent-Knee Calf Raise"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-df527b230b9187",
+          "name": "Bent-Knee Calf Raise",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-dfb694221dec20",
+          "name": "Bent-Knee Calf Raise",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9a4dadb3b5e9a5",
+      "canonicalName": "Straight-Leg Calf Raise",
+      "aliases": [
+        "Straight-Leg Calf Raise"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-9a4dadb3b5e9a5",
+          "name": "Straight-Leg Calf Raise",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-9ce9f10f55268f",
+          "name": "Straight-Leg Calf Raise",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-249a897d7d99b9",
+      "canonicalName": "Tibialis Raises",
+      "aliases": [
+        "Tibialis Raises"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-249a897d7d99b9",
+          "name": "Tibialis Raises",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-3454917ee33303",
+          "name": "Tibialis Raises",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3d5a439f0ecc7a",
+      "canonicalName": "Toe Raises",
+      "aliases": [
+        "Toe Raises"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-3d5a439f0ecc7a",
+          "name": "Toe Raises",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-a42261c47036e4",
+          "name": "Toe Raises",
+          "category": "Legs",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-8cc14fc0bc3278",
+          "name": "Toe Raises",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-90a6e44d3b7315",
+      "canonicalName": "Jump Rope",
+      "aliases": [
+        "Jump Rope"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-90a6e44d3b7315",
+          "name": "Jump Rope",
+          "category": "Lower Body",
+          "phase": "workout",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-7b8b0fe7645c8c",
+          "name": "Jump Rope",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-554d2b933cab37",
+          "name": "Jump Rope",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-03157a9fa01b83",
+      "canonicalName": "Seated Figure-Four Stretch",
+      "aliases": [
+        "Figure-Four Stretch",
+        "Seated Figure-Four Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-9994474ae5a311",
+          "name": "Figure-Four Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Glutes & Hips"
+        },
+        {
+          "id": "ex-03157a9fa01b83",
+          "name": "Seated Figure-Four Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Glutes & Hips"
+        },
+        {
+          "id": "ex-b8a60cc1d66017",
+          "name": "Figure-Four Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-33ea1ff6f3de49",
+          "name": "Seated Figure-Four Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-a7ca0d56f19427",
+          "name": "Figure-Four Stretch",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3678a72727ef6f",
+      "canonicalName": "Lying Figure-Four Stretch",
+      "aliases": [
+        "Lying Figure-Four Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-3678a72727ef6f",
+          "name": "Lying Figure-Four Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Glutes & Hips"
+        },
+        {
+          "id": "ex-3ccb41603e4579",
+          "name": "Lying Figure-Four Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-eff3aa88cd955a",
+      "canonicalName": "Pigeon Pose",
+      "aliases": [
+        "Pigeon Pose"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-eff3aa88cd955a",
+          "name": "Pigeon Pose",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Glutes & Hips"
+        },
+        {
+          "id": "ex-9ed3cac98099a3",
+          "name": "Pigeon Pose",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-4eff538d79daec",
+      "canonicalName": "Reclining Pigeon",
+      "aliases": [
+        "Reclining Pigeon"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-4eff538d79daec",
+          "name": "Reclining Pigeon",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Glutes & Hips"
+        },
+        {
+          "id": "ex-698334104fb159",
+          "name": "Reclining Pigeon",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3be8538ae683b8",
+      "canonicalName": "90/90 Hip Stretch",
+      "aliases": [
+        "90/90 Hip Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-3be8538ae683b8",
+          "name": "90/90 Hip Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Glutes & Hips"
+        },
+        {
+          "id": "ex-1b4274eaf400a1",
+          "name": "90/90 Hip Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-4525494bddbb73",
+      "canonicalName": "Hip Flexor Stretch",
+      "aliases": [
+        "Hip Flexor Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-4525494bddbb73",
+          "name": "Hip Flexor Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Glutes & Hips"
+        },
+        {
+          "id": "ex-90c2b28e4f8629",
+          "name": "Hip Flexor Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-fef872bbf99038",
+          "name": "Hip Flexor Stretch",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d05012861661ec",
+      "canonicalName": "Kneeling Hip Flexor Stretch",
+      "aliases": [
+        "Kneeling Hip Flexor Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-d05012861661ec",
+          "name": "Kneeling Hip Flexor Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Glutes & Hips"
+        },
+        {
+          "id": "ex-1835f4fda46683",
+          "name": "Kneeling Hip Flexor Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-c8f5067ef6973f",
+      "canonicalName": "Couch Stretch",
+      "aliases": [
+        "Couch Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-c8f5067ef6973f",
+          "name": "Couch Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Glutes & Hips"
+        },
+        {
+          "id": "ex-e603e72af1dc92",
+          "name": "Couch Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Quadriceps"
+        },
+        {
+          "id": "ex-8c0e60ab9558fd",
+          "name": "Couch Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Quadriceps"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-cad1899bb7111c",
+      "canonicalName": "Butterfly Stretch",
+      "aliases": [
+        "Butterfly Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-cad1899bb7111c",
+          "name": "Butterfly Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Glutes & Hips"
+        },
+        {
+          "id": "ex-49554831196579",
+          "name": "Butterfly Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        },
+        {
+          "id": "ex-bb2a486bafdf08",
+          "name": "Butterfly Stretch",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-0e3beb13d347ac",
+      "canonicalName": "Frog Stretch",
+      "aliases": [
+        "Frog Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-0e3beb13d347ac",
+          "name": "Frog Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Glutes & Hips"
+        },
+        {
+          "id": "ex-e87615a51e73c3",
+          "name": "Frog Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-75e6a84b986265",
+      "canonicalName": "Standing Quad Stretch",
+      "aliases": [
+        "Standing Quad Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-75e6a84b986265",
+          "name": "Standing Quad Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Quadriceps"
+        },
+        {
+          "id": "ex-77571c43459fd1",
+          "name": "Standing Quad Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Quadriceps"
+        },
+        {
+          "id": "ex-4302897fb53390",
+          "name": "Standing Quad Stretch",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-bc4707b4b0ae2d",
+      "canonicalName": "Lying Quad Stretch",
+      "aliases": [
+        "Lying Quad Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-bc4707b4b0ae2d",
+          "name": "Lying Quad Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Quadriceps"
+        },
+        {
+          "id": "ex-63518fdd09d7f4",
+          "name": "Lying Quad Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Quadriceps"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-5463b953d94499",
+      "canonicalName": "Kneeling Quad Stretch",
+      "aliases": [
+        "Kneeling Quad Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-5463b953d94499",
+          "name": "Kneeling Quad Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Quadriceps"
+        },
+        {
+          "id": "ex-45c39234c55ed5",
+          "name": "Kneeling Quad Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Quadriceps"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b0ef84f5781a5c",
+      "canonicalName": "Half-Kneeling Quad Stretch",
+      "aliases": [
+        "Half-Kneeling Quad Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-b0ef84f5781a5c",
+          "name": "Half-Kneeling Quad Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Quadriceps"
+        },
+        {
+          "id": "ex-a798b5ee9aadcb",
+          "name": "Half-Kneeling Quad Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Quadriceps"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-255e73f0714e6d",
+      "canonicalName": "Standing Hamstring Stretch",
+      "aliases": [
+        "Standing Hamstring Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-255e73f0714e6d",
+          "name": "Standing Hamstring Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        },
+        {
+          "id": "ex-1a479d2a58047b",
+          "name": "Standing Hamstring Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b8db5f0487a6d3",
+      "canonicalName": "Seated Hamstring Stretch",
+      "aliases": [
+        "Seated Hamstring Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-b8db5f0487a6d3",
+          "name": "Seated Hamstring Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        },
+        {
+          "id": "ex-58ca1320050b2b",
+          "name": "Seated Hamstring Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-22dc46ec3dca1c",
+      "canonicalName": "Single-Leg Hamstring Stretch",
+      "aliases": [
+        "Single-Leg Hamstring Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-22dc46ec3dca1c",
+          "name": "Single-Leg Hamstring Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        },
+        {
+          "id": "ex-2760849185eb66",
+          "name": "Single-Leg Hamstring Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-4c5112d8983dc5",
+      "canonicalName": "Lying Hamstring Stretch",
+      "aliases": [
+        "Lying Hamstring Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-4c5112d8983dc5",
+          "name": "Lying Hamstring Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        },
+        {
+          "id": "ex-10e80e165b75f7",
+          "name": "Lying Hamstring Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-02291c972ea54f",
+      "canonicalName": "Supine Hamstring Stretch",
+      "aliases": [
+        "Supine Hamstring Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-02291c972ea54f",
+          "name": "Supine Hamstring Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        },
+        {
+          "id": "ex-88023eb5b66a90",
+          "name": "Supine Hamstring Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-def7dbdee02550",
+      "canonicalName": "Standing Calf Stretch",
+      "aliases": [
+        "Standing Calf Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-def7dbdee02550",
+          "name": "Standing Calf Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Calves & Ankles"
+        },
+        {
+          "id": "ex-16f390269f8dc8",
+          "name": "Standing Calf Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-1b24d608661eb2",
+      "canonicalName": "Wall Calf Stretch",
+      "aliases": [
+        "Wall Calf Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-1b24d608661eb2",
+          "name": "Wall Calf Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Calves & Ankles"
+        },
+        {
+          "id": "ex-2a38e0e6aeaca5",
+          "name": "Wall Calf Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-fdeea68169b18c",
+      "canonicalName": "Bent-Knee Calf Stretch",
+      "aliases": [
+        "Bent-Knee Calf Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-fdeea68169b18c",
+          "name": "Bent-Knee Calf Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Calves & Ankles"
+        },
+        {
+          "id": "ex-a184ccbd61703e",
+          "name": "Bent-Knee Calf Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-244b57c9145a3a",
+      "canonicalName": "Straight-Knee Calf Stretch",
+      "aliases": [
+        "Straight-Knee Calf Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-244b57c9145a3a",
+          "name": "Straight-Knee Calf Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Calves & Ankles"
+        },
+        {
+          "id": "ex-e8ee910b993f26",
+          "name": "Straight-Knee Calf Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b362c8f98ddac5",
+      "canonicalName": "Downward Dog Calf Stretch",
+      "aliases": [
+        "Downward Dog Calf Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-b362c8f98ddac5",
+          "name": "Downward Dog Calf Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Calves & Ankles"
+        },
+        {
+          "id": "ex-231cb17f486ab7",
+          "name": "Downward Dog Calf Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-dab14743ba602e",
+      "canonicalName": "Ankle Mobility Stretch",
+      "aliases": [
+        "Ankle Mobility Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-dab14743ba602e",
+          "name": "Ankle Mobility Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Calves & Ankles"
+        },
+        {
+          "id": "ex-a54734baf6d116",
+          "name": "Ankle Mobility Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-1bde97a3c7d9a3",
+      "canonicalName": "Heel Drop Stretch",
+      "aliases": [
+        "Heel Drop Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-1bde97a3c7d9a3",
+          "name": "Heel Drop Stretch",
+          "category": "Lower Body",
+          "phase": "stretch",
+          "equipment": "Calves & Ankles"
+        },
+        {
+          "id": "ex-8f33fc8157b4a0",
+          "name": "Heel Drop Stretch",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Calves"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-c098b885ae3902",
+      "canonicalName": "Arnold Press",
+      "aliases": [
+        "Arnold Press"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-c098b885ae3902",
+          "name": "Arnold Press",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Front Delts"
+        },
+        {
+          "id": "ex-dd4f8bb4b6f324",
+          "name": "Arnold Press",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Shoulder Press"
+        },
+        {
+          "id": "ex-d6417458aac899",
+          "name": "Arnold Press",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Shoulder Press"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-8441827492844f",
+      "canonicalName": "Reverse Fly",
+      "aliases": [
+        "Reverse Fly"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-8441827492844f",
+          "name": "Reverse Fly",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Rear Delts"
+        },
+        {
+          "id": "ex-740a4785d6e216",
+          "name": "Reverse Fly",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Pull Exercises"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f9a2a451f975f6",
+      "canonicalName": "Cable Reverse Fly",
+      "aliases": [
+        "Cable Reverse Fly"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-f9a2a451f975f6",
+          "name": "Cable Reverse Fly",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Rear Delts"
+        },
+        {
+          "id": "ex-cb8e45ddecd118",
+          "name": "Cable Reverse Fly",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Pull Exercises"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6d81dbefc39663",
+      "canonicalName": "Face Pull",
+      "aliases": [
+        "Face Pull"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-6d81dbefc39663",
+          "name": "Face Pull",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Rear Delts"
+        },
+        {
+          "id": "ex-0b95b63d153b09",
+          "name": "Face Pull",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Pull Exercises"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-decc2e4cc4b618",
+      "canonicalName": "Dumbbell Shoulder Press",
+      "aliases": [
+        "Dumbbell Shoulder Press"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-decc2e4cc4b618",
+          "name": "Dumbbell Shoulder Press",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Shoulder Press"
+        },
+        {
+          "id": "ex-b2adbe946d8026",
+          "name": "Dumbbell Shoulder Press",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Shoulder Press"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-248999e8e43de4",
+      "canonicalName": "Military Press",
+      "aliases": [
+        "Military Press"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-248999e8e43de4",
+          "name": "Military Press",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Shoulder Press"
+        },
+        {
+          "id": "ex-af77ca82760677",
+          "name": "Military Press",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Shoulder Press"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3ec0d15b607d44",
+      "canonicalName": "Push Press",
+      "aliases": [
+        "Push Press"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-3ec0d15b607d44",
+          "name": "Push Press",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Shoulder Press"
+        },
+        {
+          "id": "ex-0409611bd32f91",
+          "name": "Push Press",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Shoulder Press"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-bdf26391dd8350",
+      "canonicalName": "Pike Push-ups",
+      "aliases": [
+        "Pike Push-ups"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-bdf26391dd8350",
+          "name": "Pike Push-ups",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Shoulder Press"
+        },
+        {
+          "id": "ex-2d1cce89ff6dcd",
+          "name": "Pike Push-ups",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Shoulder Press"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d17b8835d6b8b7",
+      "canonicalName": "Dumbbell Shrugs",
+      "aliases": [
+        "Dumbbell Shrugs"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-d17b8835d6b8b7",
+          "name": "Dumbbell Shrugs",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Traps & Shoulder Stability"
+        },
+        {
+          "id": "ex-e1583bce91ca39",
+          "name": "Dumbbell Shrugs",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Pull Exercises"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-4b3f9d3032fe8b",
+      "canonicalName": "Barbell Shrugs",
+      "aliases": [
+        "Barbell Shrugs"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-4b3f9d3032fe8b",
+          "name": "Barbell Shrugs",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Traps & Shoulder Stability"
+        },
+        {
+          "id": "ex-8a446ffb0936a8",
+          "name": "Barbell Shrugs",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Pull Exercises"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6041b32bcb5ced",
+      "canonicalName": "Farmer's Carry",
+      "aliases": [
+        "Farmer's Carry"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-6041b32bcb5ced",
+          "name": "Farmer's Carry",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Traps & Shoulder Stability"
+        },
+        {
+          "id": "ex-ecdc222b124547",
+          "name": "Farmer's Carry",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d3ff8b70b29e8f",
+      "canonicalName": "Farmer's Walk",
+      "aliases": [
+        "Farmer's Walk"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-d3ff8b70b29e8f",
+          "name": "Farmer's Walk",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Traps & Shoulder Stability"
+        },
+        {
+          "id": "ex-60ad3e232d01c9",
+          "name": "Farmer's Walk",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-938a1980ad2fe6",
+      "canonicalName": "Barbell & EZ Bar",
+      "aliases": [
+        "Barbell & EZ Bar"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-938a1980ad2fe6",
+          "name": "Barbell & EZ Bar",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Dumbbells"
+        },
+        {
+          "id": "ex-b541f42bdfc806",
+          "name": "Barbell & EZ Bar",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Dumbbells"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-57483c592c003d",
+      "canonicalName": "Cable & Machines",
+      "aliases": [
+        "Cable & Machines"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-57483c592c003d",
+          "name": "Cable & Machines",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Dumbbells"
+        },
+        {
+          "id": "ex-b6bc2cc1f6335d",
+          "name": "Cable & Machines",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Dumbbells"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d3cc72c7be289c",
+      "canonicalName": "Lying Triceps Extension",
+      "aliases": [
+        "Lying Triceps Extension"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-d3cc72c7be289c",
+          "name": "Lying Triceps Extension",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Dumbbells"
+        },
+        {
+          "id": "ex-a20396fdaf161e",
+          "name": "Lying Triceps Extension",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Dumbbells"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-fb2bb7e0c07a07",
+      "canonicalName": "Wrist Curls",
+      "aliases": [
+        "Wrist Curls"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-fb2bb7e0c07a07",
+          "name": "Wrist Curls",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-7935625871abcb",
+          "name": "Wrist Curls",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Arms"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-eeced28dad1762",
+      "canonicalName": "Reverse Wrist Curls",
+      "aliases": [
+        "Reverse Wrist Curls"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-eeced28dad1762",
+          "name": "Reverse Wrist Curls",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-36fb9676e86da2",
+          "name": "Reverse Wrist Curls",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Arms"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-dceb27b27000e9",
+      "canonicalName": "Hammer Curl",
+      "aliases": [
+        "Hammer Curl"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-dceb27b27000e9",
+          "name": "Hammer Curl",
+          "category": "Shoulders & Arms",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-f22ff7b30513d0",
+          "name": "Hammer Curl",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Arms"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6e4d9679206594",
+      "canonicalName": "Rear Shoulder Stretch",
+      "aliases": [
+        "Rear Shoulder Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-6e4d9679206594",
+          "name": "Rear Shoulder Stretch",
+          "category": "Shoulders & Arms",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-a033e31ed81a70",
+          "name": "Rear Shoulder Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-719c91b5432456",
+      "canonicalName": "Overhead Shoulder Stretch",
+      "aliases": [
+        "Overhead Shoulder Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-719c91b5432456",
+          "name": "Overhead Shoulder Stretch",
+          "category": "Shoulders & Arms",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-7a20ce47abf1a5",
+          "name": "Overhead Shoulder Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d09b786270b001",
+      "canonicalName": "Shoulder Wall Stretch",
+      "aliases": [
+        "Shoulder Wall Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-d09b786270b001",
+          "name": "Shoulder Wall Stretch",
+          "category": "Shoulders & Arms",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-f0b1e07f2e9282",
+          "name": "Shoulder Wall Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6783624db31f13",
+      "canonicalName": "Sleeper Stretch",
+      "aliases": [
+        "Sleeper Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-6783624db31f13",
+          "name": "Sleeper Stretch",
+          "category": "Shoulders & Arms",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-724b6aa5da60d1",
+          "name": "Sleeper Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-ae07f8b7a60dca",
+      "canonicalName": "Biceps Wall Stretch",
+      "aliases": [
+        "Biceps Wall Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-ae07f8b7a60dca",
+          "name": "Biceps Wall Stretch",
+          "category": "Shoulders & Arms",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-6a1d61580f9aa5",
+          "name": "Biceps Wall Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-28a955273c6f08",
+      "canonicalName": "Overhead Triceps Stretch",
+      "aliases": [
+        "Overhead Triceps Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-28a955273c6f08",
+          "name": "Overhead Triceps Stretch",
+          "category": "Shoulders & Arms",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-a8dc1356c6a426",
+          "name": "Overhead Triceps Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-c6e2a3e6ed1195",
+          "name": "Overhead Triceps Stretch",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-dfafd8754f4d4d",
+      "canonicalName": "Wrist Flexor Stretch",
+      "aliases": [
+        "Wrist Flexor Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-dfafd8754f4d4d",
+          "name": "Wrist Flexor Stretch",
+          "category": "Shoulders & Arms",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-93395904a5306f",
+          "name": "Wrist Flexor Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-7b9018306c35b8",
+      "canonicalName": "Wrist Extensor Stretch",
+      "aliases": [
+        "Wrist Extensor Stretch"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-7b9018306c35b8",
+          "name": "Wrist Extensor Stretch",
+          "category": "Shoulders & Arms",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-430d886b5be654",
+          "name": "Wrist Extensor Stretch",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6822d07a29454a",
+      "canonicalName": "Arm Circles",
+      "aliases": [
+        "Arm Circles"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-6822d07a29454a",
+          "name": "Arm Circles",
+          "category": "Upper Body",
+          "phase": "warm-up",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-5cb82de5d7a7cd",
+          "name": "Arm Circles",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General warm-ups"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f902794e9270da",
+      "canonicalName": "Dips",
+      "aliases": [
+        "Dips"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-f902794e9270da",
+          "name": "Dips",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Shoulder Press"
+        },
+        {
+          "id": "ex-cda2d04b80aa32",
+          "name": "Dips",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Arms"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-01e1a0579c6215",
+      "canonicalName": "Triceps Pushdown",
+      "aliases": [
+        "Triceps Pushdown"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-01e1a0579c6215",
+          "name": "Triceps Pushdown",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Shoulder Press"
+        },
+        {
+          "id": "ex-07622635847364",
+          "name": "Triceps Pushdown",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Arms"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f44fe7ad3e7c50",
+      "canonicalName": "Overhead Triceps Extension",
+      "aliases": [
+        "Overhead Triceps Extension"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-f44fe7ad3e7c50",
+          "name": "Overhead Triceps Extension",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Shoulder Press"
+        },
+        {
+          "id": "ex-f929cb08c9c0f0",
+          "name": "Overhead Triceps Extension",
+          "category": "Upper Body",
+          "phase": "workout",
+          "equipment": "Arms"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-ceda716f6ac4c4",
+      "canonicalName": "Cobra Pose",
+      "aliases": [
+        "Cobra Pose"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-ceda716f6ac4c4",
+          "name": "Cobra Pose",
+          "category": "Upper Body",
+          "phase": "stretch",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-719af01983c362",
+          "name": "Cobra Pose",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-0d251f9370d955",
+      "canonicalName": "Pogo Jumps",
+      "aliases": [
+        "Pogo Jumps"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-0d251f9370d955",
+          "name": "Pogo Jumps",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        },
+        {
+          "id": "ex-39dd63788c3762",
+          "name": "Pogo Jumps",
+          "category": "Legs",
+          "phase": "workout",
+          "equipment": "Not specified in source"
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-5a5580fdce0f9c",
+      "canonicalName": "Standing Forward Fold",
+      "aliases": [
+        "Standing Forward Fold"
+      ],
+      "sourceRecords": [
+        {
+          "id": "ex-5a5580fdce0f9c",
+          "name": "Standing Forward Fold",
+          "category": "Legs",
+          "phase": "stretch",
+          "equipment": "Hamstrings"
+        },
+        {
+          "id": "ex-d8f02b5e0d861f",
+          "name": "Standing Forward Fold",
+          "category": "Common full-body warm-up & cool-down library",
+          "phase": "warm-up",
+          "equipment": "General cool-down stretches"
+        }
+      ]
+    }
+  ],
+  "uncertainCrossNamePairs": [
+    {
+      "nameA": "Farmer’s Carry",
+      "nameB": "Farmer’s Walk",
+      "status": "conditional",
+      "reason": "Both names can mean a bilateral loaded carry. Confirm load in both hands before sharing.",
+      "sourceName": null
+    },
+    {
+      "nameA": "Renegade Row",
+      "nameB": "Renegade Rows",
+      "status": "conditional",
+      "reason": "Same row pattern by name. Equipment and alternating versus fixed-side execution are unspecified on the plural entry.",
+      "sourceName": null
+    },
+    {
+      "nameA": "Walking Lunges",
+      "nameB": "Walking Lunge",
+      "status": "conditional",
+      "reason": "Forward stepping lunge pattern matches. Confirm the working clip is unweighted before sharing into the warm-up.",
+      "sourceName": null
+    },
+    {
+      "nameA": "Reverse Lunges",
+      "nameB": "Reverse Lunge",
+      "status": "conditional",
+      "reason": "Both descriptions imply a backward step. Confirm loading and a stationary return versus a traveling version.",
+      "sourceName": null
+    },
+    {
+      "nameA": "Bulgarian Split Squat",
+      "nameB": "Bulgarian Split Squats",
+      "status": "conditional",
+      "reason": "Rear-foot-elevated split squat pattern matches. Confirm the catalog loading and source clip before sharing.",
+      "sourceName": null
+    },
+    {
+      "nameA": "Hack Squat",
+      "nameB": "Hack Squats",
+      "status": "conditional",
+      "reason": "Hack squats can use a sled machine or a barbell behind the legs. Confirm the implement before sharing.",
+      "sourceName": null
+    },
+    {
+      "nameA": "Forward Lunge",
+      "nameB": "Forward Lunges",
+      "status": "conditional",
+      "reason": "Both names specify a forward step. Confirm loading and whether each is stationary or traveling.",
+      "sourceName": null
+    },
+    {
+      "nameA": "Front Squats",
+      "nameB": "Front Squat",
+      "status": "conditional",
+      "reason": "Both specify front loading. Confirm barbell front rack versus a different front-loaded implement.",
+      "sourceName": null
+    },
+    {
+      "nameA": "Neutral-Grip Dumbbell Press",
+      "nameB": "Dumbbell Neutral-Grip Press",
+      "status": "conditional",
+      "reason": "Similar naming. Confirm equipment, starting posture, and movement before mapping."
+    },
+    {
+      "nameA": "Barbell Bent-Over Row",
+      "nameB": "Bent-Over Barbell Row",
+      "status": "conditional",
+      "reason": "Similar naming. Confirm equipment, starting posture, and movement before mapping."
+    },
+    {
+      "nameA": "Wall Shoulder Stretch",
+      "nameB": "Shoulder Wall Stretch",
+      "status": "conditional",
+      "reason": "Similar naming. Confirm equipment, starting posture, and movement before mapping."
+    },
+    {
+      "nameA": "Wall Biceps Stretch",
+      "nameB": "Biceps Wall Stretch",
+      "status": "conditional",
+      "reason": "Similar naming. Confirm equipment, starting posture, and movement before mapping."
+    }
+  ],
+  "sameNameVariantsRetained": [
+    {
+      "name": "Diamond Push-ups",
+      "groups": [
+        [
+          {
+            "id": "ex-4efa4d4dc4b6ee",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          },
+          {
+            "id": "ex-0c423dba4c8751",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-af8e0aee5703f5",
+            "equipment": "Push Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Close-Grip Push-ups",
+      "groups": [
+        [
+          {
+            "id": "ex-ee206a58d1aa0a",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          },
+          {
+            "id": "ex-2c09ea63053c15",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-3eca4c80985b96",
+            "equipment": "Push Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Incline Push-ups",
+      "groups": [
+        [
+          {
+            "id": "ex-d4aa4f4e748d83",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-9454e9fef21088",
+            "equipment": "Push Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Decline Push-ups",
+      "groups": [
+        [
+          {
+            "id": "ex-4cfd23bcac616d",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-e09dfef44a7d2b",
+            "equipment": "Push Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Knee Push-ups",
+      "groups": [
+        [
+          {
+            "id": "ex-a8350ad412331b",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-7e47526eed7f9e",
+            "equipment": "Push Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Archer Push-ups",
+      "groups": [
+        [
+          {
+            "id": "ex-60a3f2d5ef4c7e",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-3acbaefac3b70c",
+            "equipment": "Push Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Explosive Push-ups",
+      "groups": [
+        [
+          {
+            "id": "ex-0495f01b6c1973",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-eaf336ae7de894",
+            "equipment": "Push Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Close-Grip Bench Press",
+      "groups": [
+        [
+          {
+            "id": "ex-902870f8869b71",
+            "equipment": "Barbell",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-66a24bd6e481fc",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-4f692b083398e2",
+            "equipment": "Arms",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Dumbbell Bench Press",
+      "groups": [
+        [
+          {
+            "id": "ex-81f47ad177f22b",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-8a51d2754200ba",
+            "equipment": "Push Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Incline Dumbbell Press",
+      "groups": [
+        [
+          {
+            "id": "ex-f605d2f066acd0",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-aef34b2e44c401",
+            "equipment": "Push Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Dumbbell Floor Press",
+      "groups": [
+        [
+          {
+            "id": "ex-21f691b9a24b20",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-de0b4d4ee94178",
+            "equipment": "Push Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Dumbbell Pullover",
+      "groups": [
+        [
+          {
+            "id": "ex-769ef42b042709",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          },
+          {
+            "id": "ex-f7f6688e73403c",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-43775def6b6876",
+            "equipment": "Pull Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Chest Press Machine",
+      "groups": [
+        [
+          {
+            "id": "ex-1d3162b56fa008",
+            "equipment": "Machines & Cables",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-c0bbd7298a5fbb",
+            "equipment": "Push Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Cable Chest Press",
+      "groups": [
+        [
+          {
+            "id": "ex-a13de8017d9f2f",
+            "equipment": "Machines & Cables",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-5bc696e727dcaf",
+            "equipment": "Shoulder Press",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Pull-ups",
+      "groups": [
+        [
+          {
+            "id": "ex-0cb49f16208b8d",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-cd5b3001bf7fb9",
+            "equipment": "Pull Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Chin-ups",
+      "groups": [
+        [
+          {
+            "id": "ex-e7e8077479956c",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          },
+          {
+            "id": "ex-79eda3d1b65408",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-8064e1bbbe1851",
+            "equipment": "Pull Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Assisted Pull-ups",
+      "groups": [
+        [
+          {
+            "id": "ex-64cefbb2e90443",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-fd1b8616de2027",
+            "equipment": "Pull Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Scapular Pull-ups",
+      "groups": [
+        [
+          {
+            "id": "ex-c0ee693014effe",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-7953d3deb966dc",
+            "equipment": "Traps & Shoulder Stability",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Inverted Rows",
+      "groups": [
+        [
+          {
+            "id": "ex-36d48cefc5e738",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-dfaefc08aee92d",
+            "equipment": "Pull Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Australian Pull-ups",
+      "groups": [
+        [
+          {
+            "id": "ex-ba25b32ed5b1c5",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-9432e4c85ea38b",
+            "equipment": "Pull Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Prone Y Raises",
+      "groups": [
+        [
+          {
+            "id": "ex-30aef84d82871e",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-f2de364907680d",
+            "equipment": "Rear Delts",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Prone T Raises",
+      "groups": [
+        [
+          {
+            "id": "ex-3a067a1404147a",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-6107f5429112ec",
+            "equipment": "Rear Delts",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Prone W Raises",
+      "groups": [
+        [
+          {
+            "id": "ex-b1166fea8ce29c",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-9b8ca663839549",
+            "equipment": "Rear Delts",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Conventional Deadlift",
+      "groups": [
+        [
+          {
+            "id": "ex-3107e37dfcb060",
+            "equipment": "Barbell",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-af458a59d69b4d",
+            "equipment": "Deadlift & Hinge",
+            "phase": "workout"
+          },
+          {
+            "id": "ex-5b5824af9482cc",
+            "equipment": "Not specified in source",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Romanian Deadlift",
+      "groups": [
+        [
+          {
+            "id": "ex-ef206486c426cc",
+            "equipment": "Barbell",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-49bb2d8b638f35",
+            "equipment": "Deadlift & Hinge",
+            "phase": "workout"
+          },
+          {
+            "id": "ex-efda923753386f",
+            "equipment": "Squats",
+            "phase": "workout"
+          },
+          {
+            "id": "ex-11d3cc234d8490",
+            "equipment": "Not specified in source",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Stiff-Leg Deadlift",
+      "groups": [
+        [
+          {
+            "id": "ex-a4bffc022e2608",
+            "equipment": "Barbell",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-6469e93f34d85a",
+            "equipment": "Deadlift & Hinge",
+            "phase": "workout"
+          },
+          {
+            "id": "ex-2b68044956e44e",
+            "equipment": "Squats",
+            "phase": "workout"
+          },
+          {
+            "id": "ex-1b75fb4775a93b",
+            "equipment": "Not specified in source",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Good Morning",
+      "groups": [
+        [
+          {
+            "id": "ex-a49c55d1ee4bd1",
+            "equipment": "Barbell",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-69c26293ccc359",
+            "equipment": "Deadlift & Hinge",
+            "phase": "workout"
+          },
+          {
+            "id": "ex-af4b44f0f34086",
+            "equipment": "Squats",
+            "phase": "workout"
+          },
+          {
+            "id": "ex-7d994c077c2793",
+            "equipment": "Not specified in source",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "T-Bar Row",
+      "groups": [
+        [
+          {
+            "id": "ex-1159e7ef449156",
+            "equipment": "Barbell",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-343c0072c21138",
+            "equipment": "Pull Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Single-Arm Dumbbell Row",
+      "groups": [
+        [
+          {
+            "id": "ex-22de8ac6fb8ed7",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-ecfdc94ced43dc",
+            "equipment": "Pull Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Dumbbell Deadlift",
+      "groups": [
+        [
+          {
+            "id": "ex-36e12db4bbf389",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-4e2ffd1d406ad3",
+            "equipment": "Deadlift & Hinge",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Dumbbell Romanian Deadlift",
+      "groups": [
+        [
+          {
+            "id": "ex-5e7e8c55c75ba9",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-4b3e7d4dfefc46",
+            "equipment": "Deadlift & Hinge",
+            "phase": "workout"
+          },
+          {
+            "id": "ex-26153a8fdee44e",
+            "equipment": "Not specified in source",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Lat Pulldown",
+      "groups": [
+        [
+          {
+            "id": "ex-992fbbdb2a34b4",
+            "equipment": "Machines & Cables",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-6ac4ca7506328e",
+            "equipment": "Pull Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Wide-Grip Lat Pulldown",
+      "groups": [
+        [
+          {
+            "id": "ex-2f68a1c447bfa4",
+            "equipment": "Machines & Cables",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-63f62d67ef1dd4",
+            "equipment": "Pull Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Close-Grip Lat Pulldown",
+      "groups": [
+        [
+          {
+            "id": "ex-e2994137a2c491",
+            "equipment": "Machines & Cables",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-3bd85fc65ad39c",
+            "equipment": "Pull Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Seated Cable Row",
+      "groups": [
+        [
+          {
+            "id": "ex-ff763fd9fecf17",
+            "equipment": "Machines & Cables",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-53f5f52656fc81",
+            "equipment": "Pull Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Single-Arm Cable Row",
+      "groups": [
+        [
+          {
+            "id": "ex-96255fe7dcdd19",
+            "equipment": "Machines & Cables",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-afa047d5ec35eb",
+            "equipment": "Pull Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Face Pull",
+      "groups": [
+        [
+          {
+            "id": "ex-0f3a78bcfb6af1",
+            "equipment": "Machines & Cables",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-6d81dbefc39663",
+            "equipment": "Rear Delts",
+            "phase": "workout"
+          },
+          {
+            "id": "ex-0b95b63d153b09",
+            "equipment": "Pull Exercises",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Reverse Pec Deck",
+      "groups": [
+        [
+          {
+            "id": "ex-cefd37461f482f",
+            "equipment": "Machines & Cables",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-f46a581e38a1cc",
+            "equipment": "Rear Delts",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Glute Bridge March",
+      "groups": [
+        [
+          {
+            "id": "ex-3dfcca547c5045",
+            "equipment": "Not specified in source",
+            "phase": "warm-up"
+          },
+          {
+            "id": "ex-348ded814ee171",
+            "equipment": "Not specified in source",
+            "phase": "warm-up"
+          }
+        ],
+        [
+          {
+            "id": "ex-3bd4d4b7ad77a1",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Dumbbell Squat",
+      "groups": [
+        [
+          {
+            "id": "ex-d37c6ae1a2cd80",
+            "equipment": "Weighted Squats",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-825d8d6f7b2f22",
+            "equipment": "Not specified in source",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Hack Squat",
+      "groups": [
+        [
+          {
+            "id": "ex-86c6d8f7220a39",
+            "equipment": "Weighted Squats",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-92f0460f3cb98f",
+            "equipment": "Not specified in source",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Hack Squat Machine",
+      "groups": [
+        [
+          {
+            "id": "ex-b86f076e9018a6",
+            "equipment": "Weighted Squats",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-1420333de75d2f",
+            "equipment": "Not specified in source",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Hammer Curl",
+      "groups": [
+        [
+          {
+            "id": "ex-f4664ea835c672",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-dceb27b27000e9",
+            "equipment": "Not specified in source",
+            "phase": "workout"
+          },
+          {
+            "id": "ex-f22ff7b30513d0",
+            "equipment": "Arms",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Concentration Curl",
+      "groups": [
+        [
+          {
+            "id": "ex-65e7134410e961",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-352fc3bd894d6d",
+            "equipment": "Arms",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Preacher Curl",
+      "groups": [
+        [
+          {
+            "id": "ex-aa4f81145d4ff5",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-a4c4c4327f7b65",
+            "equipment": "Arms",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Zottman Curl",
+      "groups": [
+        [
+          {
+            "id": "ex-9bc7d4950034e3",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-7e56f78b02f8eb",
+            "equipment": "Not specified in source",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Reverse Dumbbell Curl",
+      "groups": [
+        [
+          {
+            "id": "ex-8e94ea7a31e850",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-7abab053f0ecfb",
+            "equipment": "Not specified in source",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Barbell Curl",
+      "groups": [
+        [
+          {
+            "id": "ex-a5ab8175121bf1",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-9e8305c0d3e67b",
+            "equipment": "Arms",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "EZ-Bar Curl",
+      "groups": [
+        [
+          {
+            "id": "ex-9a7400b5e0613a",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-60390a5c24c19d",
+            "equipment": "Arms",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Reverse Barbell Curl",
+      "groups": [
+        [
+          {
+            "id": "ex-ad5b2829a75e73",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-09be150a8b9748",
+            "equipment": "Not specified in source",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Triceps Dips",
+      "groups": [
+        [
+          {
+            "id": "ex-d3f71567279e77",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-0ed144573e37e6",
+            "equipment": "Shoulder Press",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Bench Dips",
+      "groups": [
+        [
+          {
+            "id": "ex-8cbad3a09774c0",
+            "equipment": "Bodyweight",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-dd938940651047",
+            "equipment": "Shoulder Press",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Dumbbell Kickbacks",
+      "groups": [
+        [
+          {
+            "id": "ex-d2f6f8f28264ed",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-ee6103420de351",
+            "equipment": "Arms",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Skull Crushers",
+      "groups": [
+        [
+          {
+            "id": "ex-4d8519ad423529",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-cd44b27e153290",
+            "equipment": "Arms",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Triceps Pushdown",
+      "groups": [
+        [
+          {
+            "id": "ex-e61d461e9da4ff",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-01e1a0579c6215",
+            "equipment": "Shoulder Press",
+            "phase": "workout"
+          },
+          {
+            "id": "ex-07622635847364",
+            "equipment": "Arms",
+            "phase": "workout"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Rope Pushdown",
+      "groups": [
+        [
+          {
+            "id": "ex-b381bb2f6c9893",
+            "equipment": "Dumbbells",
+            "phase": "workout"
+          }
+        ],
+        [
+          {
+            "id": "ex-387d93652c8cef",
+            "equipment": "Arms",
+            "phase": "workout"
+          }
+        ]
+      ]
+    }
+  ],
+  "knownDistinctPairs": [
+    {
+      "nameA": "Pistol Squat",
+      "nameB": "Assisted Pistol Squat",
+      "status": "distinct",
+      "reason": "The assisted pistol squat uses external support to balance or unload the single-leg descent.",
+      "sourceName": null
+    },
+    {
+      "nameA": "Standing Forward Fold",
+      "nameB": "Seated Forward Fold",
+      "status": "distinct",
+      "reason": "Hip flexion is performed from different starting positions, seated and standing.",
+      "sourceName": null
+    },
+    {
+      "nameA": "Wall Push-ups",
+      "nameB": "Push-ups",
+      "status": "distinct",
+      "reason": "Wall support changes torso angle and loading compared with floor push-ups.",
+      "sourceName": null
+    },
+    {
+      "nameA": "Cable Reverse Fly",
+      "nameB": "Reverse Pec Deck",
+      "status": "distinct",
+      "reason": "Cable handles and a reverse pec deck use different support and resistance paths.",
+      "sourceName": null
+    },
+    {
+      "nameA": "Seated Figure-Four Stretch",
+      "nameB": "Lying Figure-Four Stretch",
+      "status": "distinct",
+      "reason": "The seated and lying start positions use different supports and mechanics.",
+      "sourceName": null
+    },
+    {
+      "nameA": "Low-to-High Cable Fly",
+      "nameB": "High-to-Low Cable Fly",
+      "status": "distinct",
+      "reason": "Opposite cable path and pulley setup."
+    }
+  ]
+}

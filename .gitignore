@@ -1,0 +1,50 @@
+# Private user stores and local copies
+/data/dev-store.json
+/data/dev-store.json.*
+/data/dev-store-*.json
+/data/dev-store.*.json
+/data/user-store.json
+/data/user-store.json.*
+/data/user-store-*.json
+/data/user-store.*.json
+services/api/.env
+node_modules/
+apps/web/dist/
+apps/web/node_modules/
+apps/web/android/.gradle/
+apps/web/android/local.properties
+apps/web/android/**/build/
+apps/web/ios/App/Pods/
+apps/web/ios/DerivedData/
+apps/web/ios/*.xcworkspace/xcuserdata/
+apps/web/ios/*.xcodeproj/xcuserdata/
+*.log
+apps/web/.env.local
+apps/web/.env.*.local
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Runtime and temporary files
+data/youtube-quota.json
+tmp/
+*.tmp
+*.tsbuildinfo
+
+# Generated reports with local workout, review, or quota data
+/reports/exercise-video-coverage.csv
+/reports/exercise-video-coverage.json
+/reports/exercise-videos-missing-priority.csv
+/reports/exercise-video-search-queue.csv
+/reports/exercise-video-phase6.json
+
+# Private credentials
+*.pem
+*.key
+*.jks
+*.keystore
+
+# Operating system files
+.DS_Store
+Thumbs.db

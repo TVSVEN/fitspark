@@ -1,0 +1,64 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { Eye, EyeOff } from 'lucide-react';
+import { AuthProvider, useAuth } from './app/AuthContext';
+import AssessmentWizard from './app/AssessmentWizard';
+import { AuthFrame } from './app/ui';
+import { ApiError, api } from './lib/api';
+import App from './ui/App';
+import './ui/styles.css';
+import './ui/redesign.css';
+import './ui/clarity.css';
+
+function Gate({children}:{children:React.ReactNode}){const {user,loading}=useAuth();if(loading)return <div className="loading-screen"><span className="brand-icon">✳</span><p>Finding your rhythm…</p></div>;return user?<>{children}</>:<Navigate to="/signin" replace/>}
+function Auth({mode}:{mode:'signin'|'signup'}){
+  const {signIn,signUp}=useAuth();
+  const [name,setName]=React.useState(''),[email,setEmail]=React.useState(''),[password,setPassword]=React.useState(''),[confirm,setConfirm]=React.useState('');
+  const [busy,setBusy]=React.useState(false),[resetBusy,setResetBusy]=React.useState(false),[terms,setTerms]=React.useState(false),[error,setError]=React.useState(''),[fieldErrors,setFieldErrors]=React.useState<Record<string,string>>({});
+  const [showPassword,setShowPassword]=React.useState(false),[showConfirm,setShowConfirm]=React.useState(false);
+  const navigate=useNavigate();
+  const clearField=(field:string)=>setFieldErrors(current=>{const next={...current};delete next[field];return next});
+  async function submit(e:React.FormEvent){
+    e.preventDefault();setError('');setFieldErrors({});
+    if(mode==='signup'&&!terms){setError('Please agree to the terms and privacy notice to create an account.');return}
+    if(mode==='signup'&&password.length<10){setFieldErrors({password:'Use at least 10 characters.'});return}
+    if(mode==='signup'&&password!==confirm){setFieldErrors({confirm:'These passwords do not match.'});return}
+    setBusy(true);
+    try{const account=mode==='signup'?await signUp(name,email,password):await signIn(email,password);navigate(mode==='signup'&&!account.assessment?'/assessment':'/overview')}
+    catch(e){
+      if(e instanceof ApiError&&e.fields){
+        setFieldErrors(e.fields);
+        if(e.fields.email?.toLowerCase().includes('already exists'))setError('An account already uses this email. Sign in instead.');
+        else setError('Please check the field message below and try again.');
+      } else setError(e instanceof Error?e.message:'Please try again.');
+    }finally{setBusy(false)}
+  }
+  async function requestPasswordReset(){
+    setError('');if(!email.trim()){setError('Enter your email address first, then choose Forgot password.');return}
+    setResetBusy(true);try{await api('/api/auth/reset-request',{method:'POST',body:JSON.stringify({email})});setError('If that account exists, reset instructions will be sent to your email.')}catch(e){setError(e instanceof Error?e.message:'Password reset is unavailable right now.')}finally{setResetBusy(false)}
+  }
+  const fieldError=(field:string)=>(fieldErrors[field]?<small className="field-error" id={`${field}-error`}>{fieldErrors[field]}</small>:null);
+  return <main className={`campaign-page campaign-auth ${mode==='signup'?'auth-register':'auth-login'}`}>
+    <section className="auth-visual"><img className="auth-visual-photo" src="/images/fitspark-auth-campaign.png" alt=""/><div className="auth-visual-shade"/><header className="auth-visual-header"><a className="campaign-mark" href="/"><span>✳</span> FITSPARK</a><span>TRAINING FOR YOUR RHYTHM</span></header><div className="auth-pulse" aria-hidden="true"><svg viewBox="0 0 760 110" preserveAspectRatio="none"><path d="M0 58h210l17-5 13 8 18-2 16-51 19 92 18-63 14 18h36l13-5 14 8 18-3 16-35 18 55 16-30h34l16-7 11 5h230"/></svg></div><div className="auth-editorial"><span className="campaign-kicker"><i/> PERSONAL FITNESS, REIMAGINED</span><h1>OWN YOUR<br/><em>NEXT LEVEL.</em></h1><p>Personalised training. Thoughtful progress.<br/>Built around the way you move.</p><div className="auth-data-chips" aria-label="FitSpark principles"><span><i/> YOUR PACE</span><span><i/> YOUR PRACTICE</span><span><i/> YOUR PROGRESS</span></div><div className="editorial-rule"><span>MOVE · BUILD · RECOVER</span><b>YOUR SPACE TO GROW</b></div></div><footer className="auth-visual-footer"><span>TRAIN ANYWHERE</span><i/><span>MOVE AT YOUR PACE</span><i/><span>MADE AROUND YOU</span></footer></section>
+    <section className="auth-side"><a className="auth-side-back" href={mode==='signup'?'/signin':'/signup'}>← <span>{mode==='signup'?'Log in':'Sign up'}</span></a><div className="auth-side-header"><span>✳ FITSPARK</span><small>YOUR TRAINING SPACE</small></div><form className={`campaign-form ${mode==='signup'?'register-form':'login-form'}`} onSubmit={submit} noValidate>
+      <nav className="auth-mode-toggle" aria-label="Account access"><a href="/signin" aria-current={mode==='signin'?'page':undefined} className={mode==='signin'?'selected':''}>Log in</a><a href="/signup" aria-current={mode==='signup'?'page':undefined} className={mode==='signup'?'selected':''}>Sign up</a></nav><div className="form-eyebrow">{mode==='signup'?'CREATE YOUR SPACE':'MEMBER ACCESS'} <span>✳</span></div><h2>{mode==='signup'?'Start your training.':'Step back in.'}</h2><p className="form-deck">{mode==='signup'?'Your plan begins after you create your account.':'Your details stay private and secure.'}</p>
+      {mode==='signup'&&<label>Your name<input required minLength={2} maxLength={80} autoComplete="name" value={name} aria-invalid={!!fieldErrors.fullName} aria-describedby={fieldErrors.fullName?'fullName-error':undefined} onChange={e=>{setName(e.target.value);clearField('fullName')}} placeholder="How should we call you?"/>{fieldError('fullName')}</label>}
+      <label>Email address<input required type="email" autoComplete="email" value={email} aria-invalid={!!fieldErrors.email} aria-describedby={fieldErrors.email?'email-error':undefined} onChange={e=>{setEmail(e.target.value);clearField('email')}} placeholder="you@example.com"/>{fieldError('email')}</label>
+      <label>Password<div className="password-control"><input required type={showPassword?'text':'password'} minLength={10} maxLength={128} autoComplete={mode==='signup'?'new-password':'current-password'} value={password} aria-invalid={!!fieldErrors.password} aria-describedby={fieldErrors.password?'password-error':undefined} onChange={e=>{setPassword(e.target.value);clearField('password')}} placeholder={mode==='signup'?'At least 10 characters':'Your password'}/><button className="password-toggle" type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?'Hide password':'Show password'} aria-pressed={showPassword}>{showPassword?<EyeOff size={17}/>:<Eye size={17}/>}</button></div>{fieldError('password')}</label>
+      {mode==='signin'&&<button type="button" className="auth-forgot" onClick={()=>void requestPasswordReset()} disabled={resetBusy}>{resetBusy?'Requesting…':'Forgot password?'}</button>}
+      {mode==='signup'&&<label>Confirm password<div className="password-control"><input required type={showConfirm?'text':'password'} value={confirm} aria-invalid={!!fieldErrors.confirm} aria-describedby={fieldErrors.confirm?'confirm-error':undefined} onChange={e=>{setConfirm(e.target.value);clearField('confirm')}} placeholder="Type it once more"/><button className="password-toggle" type="button" onClick={()=>setShowConfirm(v=>!v)} aria-label={showConfirm?'Hide confirmation password':'Show confirmation password'} aria-pressed={showConfirm}>{showConfirm?<EyeOff size={17}/>:<Eye size={17}/>}</button></div>{fieldError('confirm')}</label>}
+      {mode==='signup'&&<label className="auth-terms"><input type="checkbox" checked={terms} onChange={e=>setTerms(e.target.checked)}/><span>I agree to FitSpark’s terms and privacy notice.<details><summary>Read the notice</summary><small>FitSpark stores your account details, fitness assessment, saved meal ideas, and activity logs in your account data to provide this service. Do not use FitSpark for medical advice. You can contact the project owner to request account data removal.</small></details></span></label>}
+      {error&&<div className="error-banner" role="alert">{error}{error.includes('Sign in instead')&&<> <a href="/signin">Go to sign in</a>.</>}</div>}
+      <button className="auth-submit" disabled={busy||(mode==='signup'&&!terms)}>{busy?'One moment…':mode==='signup'?'Create account':'Sign in'} <span>↗</span></button>
+    </form><div className="campaign-auth-foot"><span>{mode==='signup'?'Already part of FitSpark?':'New to FitSpark?'}</span><a href={mode==='signup'?'/signin':'/signup'}>{mode==='signup'?'Sign in here':'Create your account'} ↗</a><small>FitSpark offers general fitness guidance, not medical care.</small></div></section>
+  </main>
+}
+
+function Root(){const {user,loading}=useAuth();if(loading)return <div className="loading-screen"><span>✳</span><p>Finding your rhythm…</p></div>;return <Routes><Route path="/" element={user?<Navigate to="/overview" replace/>:<Navigate to="/signin" replace/>}/><Route path="/welcome" element={<Navigate to={user?'/overview':'/signin'} replace/>}/><Route path="/signin" element={user?<Navigate to="/overview" replace/>:<Auth mode="signin"/>}/><Route path="/signup" element={user?<Navigate to="/overview" replace/>:<Auth mode="signup"/>}/><Route path="/assessment" element={<Gate><AssessmentWizard/></Gate>}/><Route path="/*" element={<Gate><App/></Gate>}/></Routes>}
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => { void navigator.serviceWorker.register('/sw.js').catch(() => undefined); });
+}
+createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><AuthProvider><Root/></AuthProvider></BrowserRouter></React.StrictMode>);

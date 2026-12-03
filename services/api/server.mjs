@@ -1,0 +1,932 @@
+import { homeCategories, homeEquipment, selectHomeExercises } from '../../apps/web/src/lib/home-workout.mjs';
+import http from 'node:http';
+import { randomBytes, scrypt as scryptCb, timingSafeEqual, createHash } from 'node:crypto';
+import { promisify } from 'node:util';
+import { readFile, mkdir, rename, writeFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createYouTubeVideoFinder, exerciseVideoSearchQuery, exerciseVideoDurationRange, exerciseVideoMatchScore, youtubeDurationSeconds } from './exercise-videos.mjs';
+import { createGymPlaceSearch } from './gym-places.mjs';
+import { catalogIdentities, createExerciseSearch } from './exercise-search.mjs';
+import { canonicalExerciseKey, canonicalExerciseList, canonicalExerciseName } from '../../apps/web/src/lib/exercise-identity.mjs';
+
+// Local development adapter only. Replace JSON storage with the documented MySQL repository.
+const scrypt = promisify(scryptCb);
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const webRoot = join(root, 'apps', 'web');
+const dataDir = process.env.FITSPARK_DATA_DIR || join(root, 'data');
+const storePath = join(dataDir, 'dev-store.json');
+const exerciseVideoDbPath = join(dataDir, 'exercise-video-db.json');
+const youtubeQuotaPath = join(dataDir, 'youtube-quota.json');
+const port = Number(process.env.PORT || 4173);
+const sessionDays = 14;
+const sessionsCookie = 'fitspark_session';
+const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.svg':'image/svg+xml' };
+let store = { users: [], sessions: [] };
+let exerciseCatalog = [];
+let exerciseIdentities = new Map();
+let searchExercises = createExerciseSearch([]);
+const exercisesByName = new Map();
+const exercisesById = new Map();
+let exerciseVideoDb = { byName: {} };
+let archivedVideoCandidates = {};
+let youtubeQuota = { day: new Date().toISOString().slice(0,10), searchRequests: 0 };
+let persistChain = Promise.resolve();
+let exerciseVideoPersistChain = Promise.resolve();
+let youtubeQuotaPersistChain = Promise.resolve();
+const failCounts = new Map();
+if(process.env.FITSPARK_DISABLE_LOCAL_ENV!=='1'){
+  try{const config=await readFile(join(root,'services','api','.env'),'utf8');for(const line of config.split(/\r?\n/)){const match=line.match(/^\s*([A-Z][A-Z0-9_]*)\s*=\s*(.*?)\s*$/);if(match&&(!Object.hasOwn(process.env,match[1])||!process.env[match[1]]))process.env[match[1]]=match[2].replace(/^['"]|['"]$/g,'')}}catch(e){if(e.code!=='ENOENT')throw e}
+}
+const exerciseVideoFinder = createYouTubeVideoFinder({
+  apiKey: process.env.FITSPARK_YOUTUBE_API_KEY || '',
+  baseUrl: process.env.FITSPARK_YOUTUBE_API_BASE || 'https://www.googleapis.com/youtube/v3',
+  beforeSearch: reserveYouTubeSearch,
+  trustedChannelIds: (process.env.FITSPARK_TRUSTED_YOUTUBE_CHANNEL_IDS||'').split(',')
+});
+const exerciseVideoPilotNames=['Arm Circles – Forward','Shoulder Rotations','Shoulder Shrugs','Wall Slides','Wrist Circles','Sumo Deadlift','Decline Barbell Bench Press','Alternating Jump Lunges','Cossack Squat','Box Jumps','Couch Stretch','Wrist Extensor Stretch','Wrist Flexor Stretch','Prayer Stretch','Forearm Stretch'];
+const exerciseVideoPilotDefaults={'Arm Circles – Forward':'Gred163j8U4','Shoulder Rotations':'VbtcHtJartc','Shoulder Shrugs':'CaICnGnZ7NY','Wall Slides':'GAb2-Rspfus','Wrist Circles':'20Y-W5fHPEM','Sumo Deadlift':'e7oLkRlT2CQ','Decline Barbell Bench Press':'XP-Gc02eUFI','Alternating Jump Lunges':'FyxFYIV8wKU','Cossack Squat':'pJzSDpcehuQ','Box Jumps':'Z9Vw6MxOHP8','Couch Stretch':'B3rOeBLqlF4','Wrist Extensor Stretch':'_uINTR_7X-g','Wrist Flexor Stretch':'HMEg5VIPrOQ','Prayer Stretch':'yIby7iIVL4k','Forearm Stretch':'bz3f0nqhQpY'};
+const exerciseVideoReviewKeys=['exactExerciseMatch','equipmentVariation','durationAppropriate','humanInstructor','professionalInstructor','notAIGenerated','notShortForm','instructorFaceVisible','bodyMovementVisible','spokenEnglish','backgroundMusic','noPromotionalContent','technique','audioVisualQuality','embedPlayback'];
+const gymPlaceSearch=createGymPlaceSearch({apiKey:process.env.FITSPARK_GOOGLE_PLACES_SERVER_KEY||'',googleUrl:process.env.FITSPARK_GOOGLE_PLACES_API_BASE||undefined,googleRoutesUrl:process.env.FITSPARK_GOOGLE_ROUTES_API_BASE||undefined,nominatimUrl:process.env.FITSPARK_NOMINATIM_SEARCH_BASE||undefined,nominatimReverseUrl:process.env.FITSPARK_NOMINATIM_REVERSE_BASE||undefined,photonUrl:process.env.FITSPARK_PHOTON_API_BASE||undefined});
+const gymSearchLimits=new Map();
+const youtubeDailySearchLimit=80;
+function youtubeQuotaDay(date=new Date()){
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).filter(part=>part.type!=='literal').map(part=>[part.type,part.value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
+async function reserveYouTubeSearch() {
+  const day = youtubeQuotaDay();
+  if (youtubeQuota.day !== day) youtubeQuota = { day, searchRequests: 0 };
+  if (youtubeQuota.searchRequests >= youtubeDailySearchLimit) {
+    throw Object.assign(new Error('Today’s FitSpark search budget is used. It resets at midnight Pacific Time.'), { status: 429 });
+  }
+  youtubeQuota.searchRequests++;
+  await persistYoutubeQuota();
+}
+
+async function loadStore() {
+  await mkdir(dataDir, { recursive: true });
+  try { const parsed = JSON.parse(await readFile(storePath, 'utf8')); store = { users: parsed.users || [], sessions: parsed.sessions || [] }; }
+  catch (e) { if (e.code !== 'ENOENT') throw e; await persist(); }
+  const now = Date.now(); store.sessions = store.sessions.filter(s => Date.parse(s.expiresAt) > now); await persist();
+  try { exerciseCatalog=JSON.parse(await readFile(join(root,'services','api','exercise-catalog.json'),'utf8')); }
+  catch (e) { console.error('Exercise catalog could not be loaded:',e.message); exerciseCatalog=[]; }
+  exerciseIdentities = catalogIdentities(exerciseCatalog);
+  searchExercises = createExerciseSearch(exerciseCatalog, exerciseIdentities);
+  for (const exercise of exerciseCatalog) {
+    const key = exerciseVideoKey(exercise.name);
+    if (!exercisesByName.has(key)) exercisesByName.set(key, []);
+    exercisesByName.get(key).push(exercise);
+    exercisesById.set(exercise.id, exercise);
+  }
+  try { const parsed=JSON.parse(await readFile(exerciseVideoDbPath,'utf8'));exerciseVideoDb={byName:parsed.byName||{},equivalenceReviews:parsed.equivalenceReviews||[]}; }
+  catch(e){if(e.code!=='ENOENT')throw e;await persistExerciseVideoDb();}
+  try { const parsed=JSON.parse(await readFile(youtubeQuotaPath,'utf8'));if(parsed.day===youtubeQuotaDay())youtubeQuota={day:parsed.day,searchRequests:Number(parsed.searchRequests)||0}; }
+  catch(e){if(e.code!=='ENOENT')throw e;}
+  try { archivedVideoCandidates = JSON.parse(await readFile(join(dataDir, 'exercise-video-archive.json'), 'utf8')); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  let videoDbChanged=false;
+  for(const item of exerciseCatalog){const key=exerciseVideoKey(item.name);if(!exerciseVideoDb.byName[key]){const context=exerciseVideoContext(item.name);exerciseVideoDb.byName[key]={exerciseName:item.name,exerciseId:context.exerciseIds[0]||item.id,exerciseIds:context.exerciseIds,exerciseCategory:context.category,equipmentGroup:context.equipmentGroup,exercisePhases:context.phases,phaseDurationMinSeconds:context.durationMinSeconds,phaseDurationMaxSeconds:context.durationMaxSeconds,candidateVideos:[],contentReview:Object.fromEntries(exerciseVideoReviewKeys.map(name=>[name,'pending'])),verificationStatus:'missing',approvalStatus:'missing',embeddingAvailabilityStatus:'not-checked',metadataVerified:false,reviewedBy:null,reviewedAt:null,lastVerificationDate:null,rejectionReason:null};videoDbChanged=true}}
+  for(const record of Object.values(exerciseVideoDb.byName)){
+    const seconds=Number.isFinite(record.durationSeconds)?record.durationSeconds:youtubeDurationSeconds(record.duration);
+    const videoContext=exerciseVideoContext(record.exerciseName||''),durationMax=videoContext.durationMaxSeconds;
+    if(record.durationSeconds!==seconds){record.durationSeconds=seconds;videoDbChanged=true}
+    if(!record.exerciseIds?.length){record.exerciseIds=videoContext.exerciseIds;record.exerciseId=record.exerciseId||videoContext.exerciseIds[0]||null;videoDbChanged=true}
+    if(record.exerciseCategory!==videoContext.category){record.exerciseCategory=videoContext.category;videoDbChanged=true}
+    if(record.equipmentGroup!==videoContext.equipmentGroup){record.equipmentGroup=videoContext.equipmentGroup;videoDbChanged=true}
+    if(!record.exercisePhases?.length||record.phaseDurationMaxSeconds!==durationMax){record.exercisePhases=videoContext.phases;record.phaseDurationMaxSeconds=durationMax;videoDbChanged=true}
+    const contentChecks=exerciseVideoReviewKeys;
+    if(!record.candidateVideos){record.candidateVideos=record.videoId?[{videoId:record.videoId,title:record.videoTitle||'',channel:record.source||'',channelId:record.channelId||null,definition:record.definition||null,duration:record.duration||null,durationSeconds:seconds,thumbnail:record.thumbnailUrl||null,watchUrl:record.videoUrl||null,embedUrl:record.embedUrl||null,embeddingAvailable:record.embeddingAvailabilityStatus==='available',metadataMatchScore:null,contentReviewStatus:'pending-manual-review',narrationVerificationStatus:'pending',backgroundMusicVerificationStatus:'pending',techniqueReviewStatus:'pending',instructionalQualityScore:null}]:[];videoDbChanged=true}
+    if(!record.contentReview){record.contentReview=Object.fromEntries(contentChecks.map(key=>[key,'pending']));videoDbChanged=true}
+    else for(const check of contentChecks)if(!record.contentReview[check]){record.contentReview[check]='pending';videoDbChanged=true}
+    if (!Object.hasOwn(record, 'currentVideo')) {
+      record.currentVideo = existingExerciseVideo(record);
+      videoDbChanged = true;
+    }
+    record.durationSeconds=seconds;record.approvalStatus=record.verificationStatus==='approved'?'approved':record.verificationStatus==='rejected'?'rejected':record.verificationStatus==='missing'?'missing':'pending-manual-review';
+    record.videoLanguage=record.videoLanguage||null;record.metadataVerified=Boolean(record.videoId&&seconds!==null);record.embeddingAvailabilityStatus=record.embeddingAvailabilityStatus||'not-rechecked';record.instructionalQualityScore=Number.isFinite(record.instructionalQualityScore)?record.instructionalQualityScore:null;record.alternativeVideo=record.alternativeVideo||record.backupVideo||null;
+  }
+  if(videoDbChanged)await persistExerciseVideoDb();
+}
+function persist() {
+  persistChain = persistChain.then(async () => {
+    const temp = `${storePath}.tmp`; await writeFile(temp, JSON.stringify(store, null, 2), { mode: 0o600 }); await rename(temp, storePath);
+  });
+  return persistChain;
+}
+function persistExerciseVideoDb(){
+  exerciseVideoPersistChain=exerciseVideoPersistChain.catch(()=>{}).then(async()=>{await mkdir(dataDir,{recursive:true});const temp=`${exerciseVideoDbPath}.tmp`;await writeFile(temp,JSON.stringify(exerciseVideoDb,null,2),{mode:0o600});await rename(temp,exerciseVideoDbPath)});
+  return exerciseVideoPersistChain;
+}
+function persistYoutubeQuota(){
+  youtubeQuotaPersistChain=youtubeQuotaPersistChain.catch(()=>{}).then(async()=>{const temp=`${youtubeQuotaPath}.tmp`;await writeFile(temp,JSON.stringify(youtubeQuota),{mode:0o600});await rename(temp,youtubeQuotaPath)});
+  return youtubeQuotaPersistChain;
+}
+const exerciseVideoKey=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function exerciseVideoContext(name,requestedPhase=''){
+  const records=(exercisesByName.get(exerciseVideoKey(name)) || []),extraPhases=Array.isArray(requestedPhase)?requestedPhase:[requestedPhase],phases=[...new Set([...records.map(item=>item.phase),...extraPhases].filter(Boolean))],range=exerciseVideoDurationRange(phases);
+  return {name,phases:range.phases,durationMinSeconds:range.minSeconds,durationMaxSeconds:range.maxSeconds,exerciseIds:records.map(item=>item.id),category:[...new Set(records.map(item=>item.category).filter(Boolean))].join(', '),equipmentGroup:[...new Set(records.map(item=>item.equipmentGroup).filter(value=>value&&value!=='Not specified in source'))].join(', '),targetMuscles:[...new Set(records.flatMap(item=>item.targetMuscles||[]))]};
+}
+function usableExerciseVideoCandidate(name,item,context,record){
+  const length=youtubeDurationSeconds(item?.duration);
+  return /^[\w-]{11}$/.test(item?.videoId || '')&&length>=context.durationMinSeconds&&length<=context.durationMaxSeconds&&item?.embeddingAvailable===true&&exerciseVideoMatchScore(name,item?.title,'')>=.75&&!/(?:#shorts?\b|\bshorts?\b|\breels?\b|tiktok)/i.test(`${item?.title||''} ${item?.channel||''}`)&&!(record?.verificationStatus==='rejected'&&item?.videoId===record.videoId);
+}
+function exerciseVideoResponse(item, verificationStatus) {
+  if (!/^[\w-]{11}$/.test(item?.videoId || '')) return null;
+  const { videoId } = item;
+  return {
+    provider: 'youtube', videoId,
+    title: item.videoTitle || item.title || '',
+    channel: item.source || item.channel || '',
+    duration: item.duration ?? null,
+    durationSeconds: item.durationSeconds ?? youtubeDurationSeconds(item.duration),
+    thumbnail: item.thumbnailUrl || item.thumbnail || null,
+    watchUrl: `https://www.youtube.com/watch?v=${videoId}`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&playsinline=1`,
+    verificationStatus,
+    lastValidationDate: item.metadataRetrievedAt || item.lastValidationDate || null
+  };
+}
+
+function existingExerciseVideo(record) {
+  const context = exerciseVideoContext(record.exerciseName);
+  const approved = record.verificationStatus === 'approved'
+    && exerciseVideoReviewKeys.every(key => record.contentReview?.[key] === 'verified')
+    && record.durationSeconds >= 30 && record.durationSeconds <= context.durationMaxSeconds;
+  if (approved && record.embeddingAvailabilityStatus === 'available') return exerciseVideoResponse(record, 'approved');
+  const previousContext = { ...context, durationMaxSeconds: context.phases.some(phase => phase !== 'workout')
+    ? context.durationMaxSeconds : 90 };
+  const previousCandidates = record.candidateVideos.filter(item =>
+    usableExerciseVideoCandidate(record.exerciseName, item, previousContext, record));
+  const previous = previousCandidates.find(item => item.videoId === record.videoId);
+  if (previous) return exerciseVideoResponse(previous, 'legacy');
+  const exactStoredTitle = exerciseVideoKey(record.videoTitle) === exerciseVideoKey(record.exerciseName);
+  if (exactStoredTitle && record.verificationStatus !== 'rejected' && record.embeddingAvailabilityStatus === 'available') {
+    return exerciseVideoResponse(record, 'legacy');
+  }
+  return null;
+}
+
+// The unqualified figure-four catalog entries do not specify a posture.
+// Their archived lead is the same seated clip that was restored on the
+// explicit seated entry. The explicit lying variation has its own record.
+const reviewedSharedDemonstrations = new Map([
+  ['figure four stretch', { sourceName: 'Seated Figure-Four Stretch', videoId: 'zAzY9QZ2fT4' }]
+]);
+
+function sharedExerciseVideo(record) {
+  const shared = reviewedSharedDemonstrations.get(exerciseVideoKey(record?.exerciseName));
+  if (!shared || record.candidateReviews?.[shared.videoId]?.rejectionReason) return null;
+  const source = sameExerciseVideoRecord(shared.sourceName);
+  const video = [source?.currentVideo, ...(source?.previousDemonstrations || [])]
+    .find(item => item?.videoId === shared.videoId && item.playbackVerifiedAt);
+  if (!video || source.unavailableVideo?.videoId === shared.videoId) return null;
+  const decision = source.candidateReviews?.[video.videoId]?.verificationStatus;
+  return decision === 'legacy' || decision === 'approved' ? { ...video, verificationStatus: 'legacy' } : null;
+}
+
+function resolveExerciseVideo(record, phase) {
+  const current = record?.currentVideo || sharedExerciseVideo(record);
+  if (!current) return null;
+  const max = exerciseVideoDurationRange(phase ? [phase] : record.exercisePhases).maxSeconds;
+  return current.verificationStatus === 'approved' && current.durationSeconds > max
+    ? { ...current, verificationStatus: 'legacy' }
+    : current;
+}
+
+function primaryVideoForExercise(exercise, phase) {
+  if (!exercise) return null;
+  const identity = exerciseIdentities.get(exercise.id);
+  const names = [...new Set([identity.representative.name, ...identity.aliases])];
+  const videos = names.map(name => resolveExerciseVideo(sameExerciseVideoRecord(name), phase)).filter(Boolean);
+  return videos.find(video => video.verificationStatus === 'approved') || videos[0] || null;
+}
+
+function stageExerciseVideoCandidates(record, discovered) {
+  const candidates = new Map((record.candidateVideos || []).map(item => [item.videoId, item]));
+  for (const item of discovered) {
+    if (/^[\w-]{11}$/.test(item.videoId || '')) candidates.set(item.videoId, item);
+  }
+  record.candidateVideos = [...candidates.values()];
+  record.lastVerificationDate = new Date().toISOString();
+  if (!record.currentVideo && record.candidateVideos.some(item => !record.candidateReviews?.[item.videoId]?.rejectionReason)) {
+    record.verificationStatus = 'pending-review';
+    record.approvalStatus = 'pending-manual-review';
+  }
+}
+
+async function discoverMissingExerciseVideos(){
+  if(process.env.FITSPARK_AUTO_DISCOVER_EXERCISE_VIDEOS!=='1'||!process.env.FITSPARK_YOUTUBE_API_KEY)return;
+  const today=youtubeQuotaDay();if(youtubeQuota.day!==today)youtubeQuota={day:today,searchRequests:0};
+  const priorities = videoReviewPriorities();
+  const weight = name => {
+    const priority = priorities.get(exerciseVideoKey(name));
+    return (priority?.savedPlan || 0) * 11 + (priority?.generatedPlan || 0) + (priority?.homeWorkout || 0);
+  };
+  const names = [...exercisesByName.values()].map(([exercise]) => exercise.name)
+    .sort((a,b) => weight(b)-weight(a) || a.localeCompare(b));
+  for (const name of names) {
+    if (youtubeQuota.searchRequests >= youtubeDailySearchLimit) break;
+    const record = sameExerciseVideoRecord(name);
+    if (resolveExerciseVideo(record) || pendingVideoCandidates(record).length || Date.parse(nextVideoSearchAt(record)) > Date.now()) continue;
+    try {
+      await researchVideoCandidates(record);
+    } catch {
+      console.warn('Exercise video research paused after a YouTube request failed.');
+      return;
+    }
+  }
+}
+function archiveCandidatesFor(name) {
+  const options = archivedVideoCandidates[exerciseVideoKey(name)];
+  return Array.isArray(options) ? options : [];
+}
+
+function candidatesForReview(record) {
+  const options = new Map(archiveCandidatesFor(record.exerciseName).map(item => [item.videoId, item]));
+  for (const item of [...(record.previousDemonstrations || []), record.backupVideo, record.alternativeVideo]) {
+    if (!item?.videoId || item.videoId === record.currentVideo?.videoId) continue;
+    options.set(item.videoId, { ...item, ...options.get(item.videoId), archived: true,
+      embeddingAvailable: Boolean(item.playbackVerifiedAt) || options.get(item.videoId)?.embeddingAvailable === true });
+  }
+  for (const candidate of record.candidateVideos) {
+    options.set(candidate.videoId, { ...options.get(candidate.videoId), ...candidate });
+  }
+  return [...options.values()];
+}
+
+function pendingVideoCandidates(record) {
+  return candidatesForReview(record).filter(item => item.videoId !== record.currentVideo?.videoId
+    && !record.candidateReviews?.[item.videoId] && !['unavailable', 'player-error'].includes(item.playbackStatus)
+    && (!item.archived || item.embeddingAvailable === true))
+    .sort((a,b)=>videoReviewPriority(record,b)-videoReviewPriority(record,a));
+}
+
+function videoReviewPriority(record, candidate) {
+  const evidence = reliableVideoReviewChecks(record, candidate);
+  return Number(evidence.durationAppropriate === true)*4 + Number(evidence.embedPlayback === true)*3
+    + Number(candidate.sourcePriority === 'suggested-fitness-education-source')*3
+    + Number(candidate.instructionalTitleCue === true) + (candidate.metadataMatchScore || 0);
+}
+
+function reliableVideoReviewChecks(record, candidate) {
+  const inferred = {};
+  const duration = candidate.durationSeconds;
+  if (Number.isFinite(duration)) inferred.durationAppropriate = duration >= 30 && duration <= record.phaseDurationMaxSeconds;
+  if (candidate.playbackStatus === 'playing' || candidate.playbackVerifiedAt) inferred.embedPlayback = true;
+  if (candidate.playbackStatus === 'unavailable') inferred.embedPlayback = false;
+  const movement = exercisesByName.get(exerciseVideoKey(record.exerciseName))?.[0];
+  const aliases = exerciseIdentities.get(movement?.id)?.aliases || [];
+  for (const name of aliases) {
+    const review = sameExerciseVideoRecord(name)?.candidateReviews?.[candidate.videoId];
+    if (!['legacy','approved'].includes(review?.verificationStatus)) continue;
+    for (const key of ['exactExerciseMatch','equipmentVariation','technique','embedPlayback']) {
+      if (review.checks?.[key] === true && inferred[key] === undefined) inferred[key] = true;
+    }
+  }
+  return inferred;
+}
+
+async function researchVideoCandidates(record) {
+  const found = await exerciseVideoFinder.find([exerciseVideoContext(record.exerciseName)]);
+  stageExerciseVideoCandidates(record, found.candidates[record.exerciseName] || []);
+  record.lastSearchAt = new Date().toISOString();
+  await persistExerciseVideoDb();
+}
+
+function sameExerciseVideoRecord(name) {
+  const key = exerciseVideoKey(name);
+  return Object.hasOwn(exerciseVideoDb.byName, key) ? exerciseVideoDb.byName[key] : null;
+}
+function hasFreshVideoMetadata(record){const checked=Date.parse(record?.metadataRetrievedAt||'');return Number.isFinite(checked)&&Date.now()-checked<=30*86400000&&checked<=Date.now()}
+function videoReviewAllowed(req){
+  const expected=process.env.FITSPARK_VIDEO_REVIEW_TOKEN||'',provided=req.headers['x-fitspark-review-token']||'';
+  if(!expected||typeof provided!=='string')return false;
+  const a=Buffer.from(expected),b=Buffer.from(provided);return a.length===b.length&&timingSafeEqual(a,b);
+}
+const hash = value => createHash('sha256').update(value).digest('hex');
+function normalizeAssessment(a){
+  if(!a||typeof a!=='object')return null;
+  const legacyHeight=Number.isInteger(a.heightFeet)&&Number.isInteger(a.heightInches)?Math.round((a.heightFeet*12+a.heightInches)*2.54*10)/10:null;
+  return {...a,
+    heightCm:Number.isFinite(a.heightCm)?a.heightCm:(legacyHeight??0),
+    workoutDays:Array.isArray(a.workoutDays)?a.workoutDays:[],
+    workoutLocation:a.workoutLocation==='Gym'?'Gym':'Home',
+    workoutDurationMinutes:[20,30,45,60].includes(a.workoutDurationMinutes)?a.workoutDurationMinutes:30,
+    equipment:Array.isArray(a.equipment)?a.equipment.filter(x=>typeof x==='string'):[],
+    dietaryPreference:['Vegetarian','Non-vegetarian','Vegan','No preference'].includes(a.dietaryPreference)?a.dietaryPreference:'No preference',
+    restrictions:typeof a.restrictions==='string'?a.restrictions:''
+  };
+}
+const safeUser = u => ({ id:u.id, fullName:u.fullName, email:u.email, createdAt:u.createdAt, profile:u.profile || {}, assessment:normalizeAssessment(u.assessment) });
+function send(res, status, data, headers={}) { res.writeHead(status, { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store', 'x-content-type-options':'nosniff', 'content-security-policy':"default-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'", ...headers }); res.end(JSON.stringify(data)); }
+function cookie(value, maxAge) { return `${sessionsCookie}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${process.env.NODE_ENV==='production'?'; Secure':''}`; }
+function parseCookies(req) { return Object.fromEntries((req.headers.cookie||'').split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('=');return [x.slice(0,i),decodeURIComponent(x.slice(i+1))]})); }
+async function body(req) {
+  let raw=''; for await (const chunk of req) { raw += chunk; if (raw.length > 32_768) throw Object.assign(new Error('Request too large'), {status:413}); }
+  try { return raw ? JSON.parse(raw) : {}; } catch { throw Object.assign(new Error('Body must be valid JSON'), {status:400}); }
+}
+function checkOrigin(req) {
+  const origin=req.headers.origin; if (!origin) return true;
+  try {
+    const parsed=new URL(origin);
+    if(parsed.host===req.headers.host)return true;
+    if(process.env.NODE_ENV!=='production'){
+      const configured=(process.env.FITSPARK_DEV_ORIGINS||'http://localhost:5173,http://127.0.0.1:5173').split(',').map(x=>x.trim()).filter(Boolean);
+      return configured.includes(parsed.origin);
+    }
+    return false;
+  } catch { return false; }
+}
+function emailValid(s) { return typeof s==='string' && s.length<=254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
+async function authenticated(req) {
+  const raw=parseCookies(req)[sessionsCookie]; if (!raw) return null;
+  const tokenHash=hash(raw); const session=store.sessions.find(s=>s.tokenHash===tokenHash && Date.parse(s.expiresAt)>Date.now());
+  if (!session) return null; return store.users.find(u=>u.id===session.userId) || null;
+}
+function newId() { return randomBytes(16).toString('hex'); }
+function validDate(value) { if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const d=new Date(`${value}T00:00:00Z`);return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value; }
+async function createSession(user, res) {
+  const token=randomBytes(32).toString('base64url'); const expiresAt=new Date(Date.now()+sessionDays*86400000).toISOString();
+  store.sessions.push({ tokenHash:hash(token), userId:user.id, expiresAt }); await persist();
+  res.setHeader('set-cookie', cookie(token, sessionDays*86400));
+}
+function validateProfile(v) {
+  const errors={};
+  if (v.fullName!==undefined && (typeof v.fullName!=='string'||v.fullName.trim().length<2||v.fullName.trim().length>80)) errors.fullName='Enter a name between 2 and 80 characters.';
+  if (v.dateOfBirth!==undefined && v.dateOfBirth!=='' && (!/^\d{4}-\d{2}-\d{2}$/.test(v.dateOfBirth)||Date.parse(v.dateOfBirth)>=Date.now())) errors.dateOfBirth='Enter a valid date in the past.';
+  for(const field of ['heightCm','weightKg']) if(v[field]!==undefined&&v[field]!==null&&v[field]!==''&&(!Number.isFinite(Number(v[field]))||Number(v[field])<20||Number(v[field])>350)) errors[field]='Enter a valid measurement.';
+  return errors;
+}
+const assessmentOptions={
+  gender:['Male','Female'], bodyType:['Lean','Athletic','Average','Overweight','Obese'], goal:['Lose weight','Gain Muscle','Stay Fit'],
+  fitnessLevel:["I can't catch my breath if I climb a flight of stairs","I've been off fitness for last 6 months","I know I'm fit but have been fitter","Believe me, I am really fit"],
+  squatCount:['0','1-5','6-15','>15'], repetitionCount:['0','1-5','6-10','>10'], injury:['Yes','No']
+};
+function assessmentErrors(v) {
+  const e={};
+  if(v.gender!==''&&v.gender!==null&&!assessmentOptions.gender.includes(v.gender))e.gender='Choose one of the listed options.';
+  if(!Number.isInteger(v.age)||v.age<10||v.age>100)e.age='Enter your age.';
+  if(!Number.isFinite(v.weightKg)||v.weightKg<20||v.weightKg>350)e.weightKg='Enter your weight in kilograms.';
+  if(!Number.isFinite(v.heightCm)||v.heightCm<90||v.heightCm>250)e.heightCm='Enter a height from 90 to 250 cm.';
+  for(const field of ['bodyType','goal','fitnessLevel','squatCount','pushupCount','pullupCount','seriousInjuries']){
+    const allowed=field==='squatCount'?assessmentOptions.squatCount:field.endsWith('Count')?assessmentOptions.repetitionCount:field==='seriousInjuries'?assessmentOptions.injury:assessmentOptions[field];
+    if(!allowed?.includes(v[field]))e[field]='Choose one of the listed options.';
+  }
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  if(!Array.isArray(v.workoutDays)||v.workoutDays.length<3||v.workoutDays.length>6||new Set(v.workoutDays).size!==v.workoutDays.length||v.workoutDays.some(d=>!days.includes(d)))e.workoutDays='Please select 3 to 6 days.';
+  if(!['Home','Gym'].includes(v.workoutLocation))e.workoutLocation='Choose home or gym training.';
+  if(![20,30,45,60].includes(v.workoutDurationMinutes))e.workoutDurationMinutes='Choose a workout duration.';
+  if(!Array.isArray(v.equipment)||v.equipment.length>12||v.equipment.some(x=>typeof x!=='string'||x.length>40))e.equipment='Choose valid equipment options.';
+  if(!['Vegetarian','Non-vegetarian','Vegan','No preference'].includes(v.dietaryPreference))e.dietaryPreference='Choose a dietary preference.';
+  if(typeof v.restrictions!=='string'||v.restrictions.length>240)e.restrictions='Food preferences must be under 240 characters.';
+  return e;
+}
+function buildPlan(user) {
+  const a=user.assessment;if(!a)return null;
+  const currentWeek=Number(user.plan?.weekNumber??(user.plan?1:0));
+  const weekNumber=Math.max(1,currentWeek+1);
+  const progressionBlock=Math.ceil(weekNumber/2);
+  const previousBlock=Number(user.plan?.progressionBlock??Math.ceil(Number(user.plan?.weekNumber||1)/2));
+  const previousDays=new Map((user.plan?.days||[]).map(day=>[day.day,day]));
+  const week=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const focuses={
+    'Lose weight':['Full-body conditioning','Lower-body strength','Core & cardio','Upper-body circuit','Mobility & steady movement','Full-body conditioning'],
+    'Gain Muscle':['Chest & Back','Legs','Shoulders & Arms','Upper Body','Lower Body','Full Body Strength'],
+    'Stay Fit':['Full-body strength','Cardio & core','Mobility & recovery','Upper-body strength','Legs & glutes','Full-body movement']
+  }[a.goal]||['Full-body foundations','Upper body','Lower body','Mobility'];
+  const catalog=exerciseCatalog;
+  const pools={
+    'Chest & Back':['Chest & Back','Upper Body'], 'Lower Body':['Lower Body','Legs'], Legs:['Legs','Lower Body'],
+    'Shoulders & Arms':['Shoulders & Arms','Upper Body'], 'Upper Body':['Upper Body','Chest & Back'],
+    'Full Body':['Upper Body','Lower Body','Chest & Back','Shoulders & Arms','Legs']
+  };
+  const homeCompatible=x=>{
+    if(a.workoutLocation==='Gym')return true;
+    const name=x.name.toLowerCase(),gear=a.equipment||[];
+    if(/barbell|cable|smith|machine|leg press|pec deck|lat pulldown|elliptical/.test(name))return false;
+    if(/dumbbell/.test(name)&&!gear.some(g=>/dumbbell/i.test(g)))return false;
+    if(/resistance band|banded|band pull|band face/.test(name)&&!gear.some(g=>/band/i.test(g)))return false;
+    if(/pull-up bar|hanging|chin-up/.test(name)&&!gear.some(g=>/pull-up/i.test(g)))return false;
+    if(/chair dip|chair squat|bench dip|bench press/.test(name)&&!gear.some(g=>/chair|bench/i.test(g)))return false;
+    if(/inverted row|doorway row/.test(name)&&!gear.some(g=>/pull-up|other household/i.test(g)))return false;
+    return /bodyweight|push-up|squat|lunge|plank|bridge|raise|hold|march|step-up|crunch|burpee|mountain climber|bear crawl|donkey kick|fire hydrant|calf raise|hinge|glute|wall sit|hip thrust|good morning|dead bug|bird dog|cat-cow|stretch|arm circle|shoulder roll|mobility|superman|snow angel|inverted row|doorway row|chair dip|floor press/i.test(name);
+  };
+  const pick=(phase,focus,count,seed,previous=[])=>{
+    const relevant=(pools[focus]||['Upper Body','Lower Body']).flatMap(c=>catalog.filter(x=>x.category===c&&x.phase===phase&&homeCompatible(x)));
+    const common=catalog.filter(x=>x.phase===phase&&homeCompatible(x));
+    const list=phase==='workout'?[...new Set(relevant)]:[...new Set([...relevant,...common])];
+    const unique=[...new Map(list.map(x=>[canonicalExerciseKey(x.name),x])).values()];
+    if(!unique.length)return [];
+    previous=canonicalExerciseList(previous);
+    if(previous.length&&previousBlock===progressionBlock&&previous.length===count)return [...previous];
+    if(previous.length&&previousBlock<progressionBlock&&previous.length===count){
+      const chosen=[...previous],existing=new Set(previous.map(canonicalExerciseKey));
+      const available=unique.filter(item=>!existing.has(canonicalExerciseKey(item.name)));
+      const changeCount=Math.min(1,available.length,chosen.length);
+      for(let i=0;i<changeCount;i++){
+        const position=(seed+i*3+progressionBlock)%chosen.length;
+        const replacement=available[(seed+i*5+progressionBlock)%available.length];
+        if(replacement)chosen[position]=canonicalExerciseName(replacement.name);
+      }
+      return [...new Set(chosen)].length===chosen.length?chosen:Array.from(new Map(chosen.map(name=>[name.toLowerCase(),name])).values());
+    }
+    const base=(seed+progressionBlock*7)%unique.length;
+    return Array.from({length:Math.min(count,unique.length)},(_,i)=>canonicalExerciseName(unique[(base+i)%unique.length].name));
+  };
+  const days=week.map(day=>{
+    if(!a.workoutDays.includes(day))return {day,status:'rest',focus:'Rest & recovery',phases:[]};
+    const selected=a.workoutDays.indexOf(day),focus=focuses[selected%focuses.length];
+    const categories=focus.includes('Leg')||focus.includes('Lower')?['Lower Body','Legs']:focus.includes('Upper')||focus.includes('Chest')||focus.includes('Shoulders')?['Chest & Back','Upper Body','Shoulders & Arms']:['Upper Body','Lower Body','Legs','Shoulders & Arms'];
+    const primary=categories.find(c=>catalog.some(x=>x.category===c&&x.phase==='workout'))||'Upper Body';
+    const countSeed=selected,warmCount=3+(countSeed%3),mainCount=8+(countSeed%4),stretchCount=3+((countSeed+1)%3);
+    const previous=previousDays.get(day)?.phases||[];
+    const warm=pick('warm-up',primary,warmCount,selected*5,previous[0]?.exercises||[]),main=pick('workout',focus.includes('Full')?'Full Body':primary,mainCount,selected*7,previous[1]?.exercises||[]),stretch=pick('stretch',primary,stretchCount,selected*4,previous[2]?.exercises||[]);
+    return {day,status:'planned',focus,muscleGroups:categories,phases:[
+      {name:'Warm-up',exercises:warm},
+      {name:'Workout',exercises:main},
+      {name:'Stretch / cool-down',exercises:stretch}
+    ]};
+  });
+  const recentFeedback=(user.workoutHistory||[]).filter(item=>item.feedback).slice(0,3).map(item=>item.feedback),recentPain=recentFeedback.slice(0,2).some(item=>item.discomfort),hardReports=recentFeedback.filter(item=>item.difficulty==='too-hard').length>=2,holdProgression=recentPain||hardReports,weeklyProgressionPercent=holdProgression?0:12;
+  const progressionNote=recentPain?'Progression is held because recent feedback reported discomfort. Stop movements that cause pain and seek qualified guidance if it persists.':hardReports?'Progression is held because multiple recent sessions were rated too difficult. Consider recovery or a lighter session.':recentFeedback.filter(item=>item.difficulty==='too-easy').length>=2?'Recent sessions were repeatedly rated too easy; the regular block progression is available when your form remains comfortable.':'Movement changes are limited to one exercise per phase at each two-week block.';
+  return {id:randomBytes(12).toString('hex'),goal:a.goal,fitnessLevel:a.fitnessLevel,workoutDays:a.workoutDays,days,createdAt:new Date().toISOString(),version:(user.plan?.version||0)+1,weekNumber,progressionBlock,weeklyProgressionPercent,progressionNote,
+    explanation:`Week ${weekNumber} follows your ${a.goal.toLowerCase()} goal and selected workout days. The exercise mix stays consistent within each two-week block, then changes slightly. Workout difficulty advances by about 12% at the start of a block unless recent feedback suggests holding progression. ${progressionNote} This is general guidance, not medical advice.`};
+}
+function videoReviewPriorities() {
+  const counts = new Map();
+  function add(name, field) {
+    const key = exerciseVideoKey(name);
+    if (!counts.has(key)) counts.set(key, { savedPlan: 0, generatedPlan: 0, homeWorkout: 0 });
+    counts.get(key)[field]++;
+  }
+  function addPlan(plan, field) {
+    for (const day of plan?.days || []) for (const phase of day.phases || []) {
+      for (const name of phase.exercises || []) add(name, field);
+    }
+  }
+  for (const user of store.users) {
+    addPlan(user.plan, 'savedPlan');
+    if (user.assessment?.workoutDays?.length) addPlan(buildPlan(user), 'generatedPlan');
+  }
+  for (const goal of ['Lose weight','Gain Muscle','Stay Fit']) {
+    for (const [workoutLocation, equipment] of [['Gym',[]],['Home',[]],['Home',['Dumbbells','Resistance bands','Bench','Pull-up bar']]]) {
+      addPlan(buildPlan({ assessment: {goal, workoutLocation, equipment, workoutDays:['Mon','Tue','Wed','Thu','Fri','Sat']} }), 'generatedPlan');
+    }
+  }
+  for (const category of homeCategories) for (const equipment of homeEquipment) for (const cardioWarm of [false,true]) {
+    const {warm, main, stretch} = selectHomeExercises(exerciseCatalog, category, equipment, cardioWarm);
+    for (const item of [...warm,...main,...stretch]) add(item.name, 'homeWorkout');
+  }
+  return counts;
+}
+
+const videoSearchRetryMs = 7 * 86400000;
+function nextVideoSearchAt(record) {
+  const checked = Date.parse(record.lastSearchAt);
+  return Number.isFinite(checked) ? new Date(checked + videoSearchRetryMs).toISOString() : null;
+}
+
+async function api(req,res,url) {
+  const path=url.pathname;
+  if(req.method!=='GET'&&!checkOrigin(req))return send(res,403,{error:'Request origin rejected.'});
+  if(req.method==='GET'&&path==='/api/health')return send(res,200,{status:'ok',apiVersion:34,storage:'local-json-development',warning:'Not production storage',exerciseVideoProvider:'youtube',exerciseVideoConfigured:Boolean(process.env.FITSPARK_YOUTUBE_API_KEY),gymProvider:gymPlaceSearch.provider==='Google Maps Demo Key'?'google-maps-demo':'openstreetmap'});
+  if(req.method==='GET'&&path==='/api/gyms/status')return send(res,200,{configured:gymPlaceSearch.configured,provider:gymPlaceSearch.provider,message:process.env.FITSPARK_GOOGLE_PLACES_SERVER_KEY?'Google Maps Demo Key is active for prototype searches. Daily usage limits apply; no billing account is configured.':'Search uses community-mapped OpenStreetMap data. No API key or billing setup is required; coverage may be incomplete.'});
+  if(req.method==='GET'&&path==='/api/gyms/search'){
+    const ip=req.socket.remoteAddress||'unknown',now=Date.now(),recent=(gymSearchLimits.get(ip)||[]).filter(time=>now-time<60_000);
+    if(recent.length>=30)return send(res,429,{error:'Search limit reached. Please wait a moment before searching again.'});
+    recent.push(now);gymSearchLimits.set(ip,recent);
+    const query=url.searchParams.get('q')||'',gymName=url.searchParams.get('gymName')||url.searchParams.get('name')||'',placeId=url.searchParams.get('placeId')||'',latValue=url.searchParams.get('lat'),lngValue=url.searchParams.get('lng'),lat=latValue===null?NaN:Number(latValue),lng=lngValue===null?NaN:Number(lngValue),radius=Number(url.searchParams.get('radius'))||5000;
+    try{return send(res,200,await gymPlaceSearch.search({query,gymName,placeId,latitude:Number.isFinite(lat)&&Number.isFinite(lng)?lat:undefined,longitude:Number.isFinite(lat)&&Number.isFinite(lng)?lng:undefined,radius,pageToken:url.searchParams.get('pageToken')||''}))}
+    catch(error){return send(res,error.status||502,{error:error.message||'Gym search failed.'})}
+  }
+  if(req.method==='GET'&&path==='/api/gyms/suggestions'){
+    const query=(url.searchParams.get('q')||'').trim();if(query.length<2)return send(res,200,{suggestions:[],attribution:'© OpenStreetMap contributors'});
+    try{return send(res,200,{suggestions:await gymPlaceSearch.suggestLocalities(query),attribution:'© OpenStreetMap contributors'})}
+    catch(error){return send(res,error.status||502,{error:error.message||'Locality suggestions could not be loaded.'})}
+  }
+  if(req.method==='GET'&&path==='/api/gyms/gym-suggestions'){
+    const ip=req.socket.remoteAddress||'unknown',now=Date.now(),recent=(gymSearchLimits.get(`gym-suggest:${ip}`)||[]).filter(time=>now-time<60_000),query=(url.searchParams.get('q')||'').trim();
+    if(recent.length>=20)return send(res,429,{error:'Gym suggestions are temporarily limited. Please try again shortly.'});
+    recent.push(now);gymSearchLimits.set(`gym-suggest:${ip}`,recent);
+    try{return send(res,200,{places:await gymPlaceSearch.suggestGyms(query),provider:gymPlaceSearch.provider})}
+    catch(error){return send(res,error.status||502,{error:error.message||'Gym suggestions could not be loaded.'})}
+  }
+  if(req.method==='GET'&&path==='/api/gyms/geocode'){
+    try{return send(res,200,await gymPlaceSearch.geocode(url.searchParams.get('q')||''))}
+    catch(error){return send(res,error.status||502,{error:error.message||'Location lookup failed.'})}
+  }
+  if(req.method==='GET'&&path==='/api/gyms/reverse-geocode'){
+    const latValue=url.searchParams.get('lat'),lngValue=url.searchParams.get('lng'),lat=latValue===null?NaN:Number(latValue),lng=lngValue===null?NaN:Number(lngValue),accuracy=Number(url.searchParams.get('accuracy'));
+    try{return send(res,200,await gymPlaceSearch.reverseGeocode(lat,lng,Number.isFinite(accuracy)?accuracy:100))}
+    catch(error){return send(res,error.status||502,{error:error.message||'Location lookup failed.'})}
+  }
+  if(req.method==='POST'&&path==='/api/gyms/road-distance'){
+    const ip=req.socket.remoteAddress||'unknown',now=Date.now(),recent=(gymSearchLimits.get(`route:${ip}`)||[]).filter(time=>now-time<60_000);
+    if(recent.length>=20)return send(res,429,{error:'Route lookup limit reached. Please wait before trying again.'});
+    recent.push(now);gymSearchLimits.set(`route:${ip}`,recent);
+    try{const value=await body(req);return send(res,200,await gymPlaceSearch.roadDistance(value.origin,value.destination))}
+    catch(error){return send(res,error.status||502,{error:error.message||'Road distance lookup failed.'})}
+  }
+  if(req.method==='GET'&&path==='/api/exercises'){
+    const q=url.searchParams.get('q')||'',category=url.searchParams.get('category')||'',phase=url.searchParams.get('phase')||'',equipment=url.searchParams.get('equipment')||'';
+    const library = url.searchParams.get('view') === 'library';
+    const filtered=searchExercises({q,category,phase,equipment,library});
+    const page=Math.max(1,Number(url.searchParams.get('page'))||1),limit=Math.min(100,Math.max(1,Number(url.searchParams.get('limit'))||24));
+    const suggestions = library && q.trim().length >= 2 ? [...new Set(filtered.map(item => item.name))].slice(0, 6) : [];
+    return send(res,200,{items:filtered.slice((page-1)*limit,page*limit),total:filtered.length,suggestions,page,limit,categories:[...new Set(exerciseCatalog.map(x=>x.category))],phases:[...new Set(exerciseCatalog.map(x=>x.phase))],detailCoverage:{catalogEntries:exerciseCatalog.length,entriesWithFullFormDetails:exerciseCatalog.filter(x=>x.detailStatus==='reviewed').length}});
+  }
+  const exerciseMatch=path.match(/^\/api\/exercises\/([a-z0-9-]+)$/);
+  if (req.method === 'GET' && exerciseMatch) {
+    const exercise = exercisesById.get(exerciseMatch[1]);
+    if (!exercise) return send(res, 404, { error: 'Exercise not found.' });
+    const video = primaryVideoForExercise(exercise, exercise.phase);
+    const identity = exerciseIdentities.get(exercise.id);
+    return send(res, 200, { exercise, canonicalId: identity.representative.id, canonicalName: identity.representative.name, video });
+  }
+  if (req.method === 'POST' && path === '/api/exercises/videos') {
+    if (!await authenticated(req)) return send(res, 401, { error: 'Sign in to view exercise demonstrations.' });
+    const v = await body(req);
+    const references = v.exercises ?? v.names;
+    if (!Array.isArray(references) || !references.length || references.length > 20) {
+      return send(res, 400, { error: 'Send 1–20 exercise references.' });
+    }
+    const videos = Object.create(null), candidates = Object.create(null), verification = Object.create(null);
+    const catalog = Object.create(null), videoAssignments = Object.create(null), referenceVideos = Object.create(null);
+    for (const reference of references) {
+      const ref = typeof reference === 'string' ? { name: reference } : reference;
+      if (typeof ref?.name !== 'string' || ref.name.trim().length < 2 || ref.name.length > 100
+        || (ref.exerciseId != null && typeof ref.exerciseId !== 'string') || (ref.phase != null && typeof ref.phase !== 'string')) {
+        return send(res, 400, { error: 'Send names with an optional exercise ID and phase.' });
+      }
+      const name = ref.name.trim();
+      const matchingExercises = exercisesByName.get(exerciseVideoKey(name)) || [];
+      const requestedPhase = exerciseVideoDurationRange([ref.phase]).phases[0];
+      const referenced = ref.exerciseId ? exercisesById.get(ref.exerciseId) : null;
+      const movement = ref.exerciseId
+        ? (referenced && canonicalExerciseKey(referenced.name) === canonicalExerciseKey(name) ? referenced : null)
+        : matchingExercises.find(item => item.phase === requestedPhase) || matchingExercises[0];
+      const record = movement && sameExerciseVideoRecord(movement.name);
+      const phase = ref.phase || movement?.phase || '';
+      const video = primaryVideoForExercise(movement, phase);
+      videos[name] = video;
+      referenceVideos[JSON.stringify([name, ref.exerciseId || '', ref.phase || ''])] = video;
+      verification[name] = video?.verificationStatus || record?.verificationStatus || 'missing';
+      candidates[name] = [];
+      if (movement) {
+        catalog[name] = movement;
+        videoAssignments[`${movement.id}:${exerciseVideoDurationRange([phase]).phases[0] || 'workout'}`] = video;
+      }
+    }
+    return send(res, 200, { configured: Boolean(process.env.FITSPARK_YOUTUBE_API_KEY), videos, candidates,
+      verification, catalog, videoAssignments, referenceVideos, provider: 'YouTube',
+      message: 'Stored demonstrations remain available independently of YouTube candidate research.' });
+  }
+  if(path==='/api/admin/exercise-videos'){
+    if(!videoReviewAllowed(req))return send(res,403,{error:'Exercise video review is not enabled or the review token is invalid.'});
+    if(req.method==='POST'){
+      const v=await body(req),names=Array.isArray(v.names)?[...new Set(v.names)]:[];
+      if (Array.isArray(v.archived)) {
+        const pairs = new Map();
+        if (!v.archived.length || v.archived.length > 50) return send(res, 400, {error:'Provide 1–50 archived video references.'});
+        for (const item of v.archived) {
+          const record = sameExerciseVideoRecord(item?.exerciseName);
+          if (!record || !archiveCandidatesFor(record.exerciseName).some(candidate => candidate.videoId === item.videoId)) {
+            return send(res, 400, {error:'Use an exercise and video from the archive queue.'});
+          }
+          pairs.set(JSON.stringify([record.exerciseName, item.videoId]), { record, videoId: item.videoId });
+        }
+        try {
+          const pending = [...pairs.values()].filter(({record,videoId}) => !record.candidateVideos.some(item =>
+            item.videoId === videoId && item.legacyRecovery && hasFreshVideoMetadata(item)));
+          const refreshed = pending.length ? await exerciseVideoFinder.lookupBatch(pending.map(({record,videoId}) => ({
+            videoId, exercise: exerciseVideoContext(record.exerciseName)
+          })), {legacyRecovery:true}) : [];
+          if (!refreshed) return send(res, 503, {error:'The YouTube Data API key is not configured on the FitSpark server.'});
+          const updated = refreshed.map(({candidate}, index) => {
+            const { record,videoId } = pending[index];
+            if (candidate) stageExerciseVideoCandidates(record, [candidate]);
+            return {exerciseName:record.exerciseName,videoId,available:Boolean(candidate)};
+          });
+          if (updated.some(item => item.available)) await persistExerciseVideoDb();
+          return send(res, 200, {updated, reused:pairs.size-pending.length});
+        } catch {
+          return send(res, 502, {error:'YouTube metadata for the archive could not be refreshed.'});
+        }
+      }
+      if(typeof v.videoUrl==='string'){
+        const catalogName=typeof v.exerciseName==='string'&&exerciseCatalog.find(item=>exerciseVideoKey(item.name)===exerciseVideoKey(v.exerciseName))?.name;
+        if(!catalogName)return send(res,400,{error:'Choose an exact exercise name from the FitSpark catalog.'});
+        v.exerciseName=catalogName;
+        let parsed,id;try{parsed=new URL(v.videoUrl);const host=parsed.hostname.toLowerCase().replace(/^www\./,'');if(host==='youtu.be')id=parsed.pathname.split('/').filter(Boolean)[0];else if(host==='youtube.com'||host==='m.youtube.com'||host==='youtube-nocookie.com'){if(/^\/shorts\//i.test(parsed.pathname))return send(res,400,{error:'Shorts are not accepted. Enter a standard YouTube video URL.'});id=parsed.searchParams.get('v')||parsed.pathname.match(/^\/(?:embed|live)\/([\w-]{11})/)?.[1]}else return send(res,400,{error:'Enter a standard YouTube video URL.'})}catch{return send(res,400,{error:'Enter a valid YouTube video URL.'})}
+        if(!/^[\w-]{11}$/.test(id||''))return send(res,400,{error:'The YouTube URL does not contain a valid video ID.'});
+        const ip=req.socket.remoteAddress||'unknown',recent=(gymSearchLimits.get(`youtube-manual:${ip}`)||[]).filter(time=>Date.now()-time<60_000);if(recent.length>=20)return send(res,429,{error:'Video metadata lookup limit reached. Wait a minute before trying again.'});recent.push(Date.now());gymSearchLimits.set(`youtube-manual:${ip}`,recent);
+        try{
+          const context=exerciseVideoContext(v.exerciseName),result=await exerciseVideoFinder.lookup(id,context,{legacyRecovery:v.legacyRecovery===true});if(!result.configured)return send(res,503,{error:'The YouTube Data API key is not configured on the FitSpark server.'});if(!result.candidate)return send(res,422,{error:result.unavailable?'YouTube could not find this video or it is unavailable.':'This video failed exercise match, phase duration, quality, language or embedding metadata checks.'});
+          const candidate = result.candidate, record = sameExerciseVideoRecord(v.exerciseName);
+          stageExerciseVideoCandidates(record, [candidate]);
+          await persistExerciseVideoDb();
+          return send(res, 200, { updated: [{ exerciseName: v.exerciseName, videoId: candidate.videoId,
+            candidateCount: record.candidateVideos.length }], message: 'Candidate saved for manual review.' });
+        }catch(error){return send(res,502,{error:'YouTube could not verify this manual video candidate.',detail:process.env.NODE_ENV==='production'?undefined:error.message})}
+      }
+      if(!names.length||names.length>12||names.some(name=>typeof name!=='string'||!exerciseCatalog.some(item=>exerciseVideoKey(item.name)===exerciseVideoKey(name))))return send(res,400,{error:'Send 1–12 exact exercise names from the FitSpark catalog.'});
+      try{
+        const canonicalNames = [...new Map(names.map(name => [exerciseVideoKey(name), sameExerciseVideoRecord(name).exerciseName])).values()];
+        if (!process.env.FITSPARK_YOUTUBE_API_KEY) return send(res, 503, { error: 'The YouTube Data API key is not configured on the FitSpark server.' });
+        const updated = [];
+        for (const name of canonicalNames) {
+          const record = sameExerciseVideoRecord(name);
+          const pending = pendingVideoCandidates(record);
+          if (pending.length) {
+            updated.push({ exerciseName: name, candidateCount: pending.length, reused: true });
+            continue;
+          }
+          if (Date.parse(nextVideoSearchAt(record)) > Date.now()) {
+            updated.push({ exerciseName: name, candidateCount: 0, reused: true });
+            continue;
+          }
+          await researchVideoCandidates(record);
+          updated.push({ exerciseName: name, candidateCount: record.candidateVideos.length });
+        }
+        return send(res, 200, { configured: true, updated, quota: {
+          searchesUsedToday: youtubeQuota.day === youtubeQuotaDay() ? youtubeQuota.searchRequests : 0,
+          dailySearchLimit: youtubeDailySearchLimit
+        } });
+      } catch (error) {
+        return send(res, error.status || 502, { error: error.status ? error.message : 'YouTube candidate research failed.',
+          detail: process.env.NODE_ENV === 'production' ? undefined : error.message });
+      }
+    }
+    if(req.method==='GET'){
+      const exerciseNames = [...new Map(exerciseCatalog.map(item => [exerciseVideoKey(item.name), item.name])).values()];
+      const priorities = videoReviewPriorities();
+      const records = exerciseNames.map(name => {
+        const record = sameExerciseVideoRecord(name);
+        const currentVideo = resolveExerciseVideo(record);
+        const candidateVideos = candidatesForReview(record);
+        const pending = pendingVideoCandidates(record).filter(item => item.videoId !== currentVideo?.videoId);
+        const recoveryQueue = currentVideo ? null : pending.some(item => item.archived)
+          ? 'archive-motion' : pending.length ? 'saved-motion' : 'search-queue';
+        const searchQueued = recoveryQueue === 'search-queue';
+        const duration = currentVideo?.durationSeconds;
+        const professionalQueue = currentVideo?.verificationStatus === 'legacy'
+          ? Number.isFinite(duration) && (duration < 30 || duration > record.phaseDurationMaxSeconds)
+            ? 'professional-replacement' : 'professional-review'
+          : null;
+        const primaryVideo = primaryVideoForExercise(exercisesByName.get(exerciseVideoKey(name))?.[0]);
+        const suggestedChecks = Object.fromEntries([...candidateVideos, ...(currentVideo ? [currentVideo] : [])]
+          .map(item => [item.videoId,reliableVideoReviewChecks(record,item)]));
+        return { ...record, canonicalName: canonicalExerciseName(name), primaryVideo, currentVideo, videoId: currentVideo?.videoId ?? record.videoId,
+          candidateVideos, suggestedChecks, priority: priorities.get(exerciseVideoKey(name)),
+          recoveryQueue, professionalQueue, searchQueued, nextSearchAt: nextVideoSearchAt(record),
+          pendingCandidateIds: pending.map(item => item.videoId),
+          searchQuery: searchQueued ? exerciseVideoSearchQuery(exerciseVideoContext(name)) : null };
+      });
+      const statusCounts = records.reduce((out, item) => {
+        out[item.verificationStatus] = (out[item.verificationStatus] || 0) + 1;
+        return out;
+      }, {});
+
+      const reviewKeys=exerciseVideoReviewKeys;
+      const uniqueCatalogNames=new Set(exerciseCatalog.map(item=>exerciseVideoKey(item.name))).size,approved=new Set(records.filter(item=>item.verificationStatus==='approved'&&reviewKeys.every(key=>item.contentReview?.[key]==='verified')&&youtubeDurationSeconds(item.duration)>=30&&youtubeDurationSeconds(item.duration)<=exerciseVideoContext(item.exerciseName).durationMaxSeconds).map(item=>exerciseVideoKey(item.exerciseName))).size;
+      const reviewed=records.filter(item=>reviewKeys.every(name=>['verified','failed'].includes(item.contentReview?.[name]))).length;
+      const durationRejected=records.filter(item=>String(item.rejectionReason||'').startsWith('duration-out-of-')).length;
+      const musicRejected=records.filter(item=>item.contentReview?.backgroundMusic==='failed').length;
+      const narrationRejected=records.filter(item=>item.contentReview?.spokenEnglish==='failed').length;
+      const faceRejected=records.filter(item=>item.contentReview?.instructorFaceVisible==='failed').length;
+      const matchRejected=records.filter(item=>item.contentReview?.exactExerciseMatch==='failed'||item.contentReview?.technique==='failed').length;
+      const uniqueApproved=Math.min(uniqueCatalogNames,approved);
+      const phaseNames=['warm-up','workout','stretch'],phaseCoverage=Object.fromEntries(phaseNames.map(phase=>{const names=new Set(exerciseCatalog.filter(item=>exerciseVideoDurationRange([item.phase]).phases.includes(phase)).map(item=>exerciseVideoKey(item.name))),eligible=records.filter(item=>item.verificationStatus==='approved'&&reviewKeys.every(key=>item.contentReview?.[key]==='verified')&&youtubeDurationSeconds(item.duration)>=30&&youtubeDurationSeconds(item.duration)<=exerciseVideoContext(item.exerciseName,phase).durationMaxSeconds);const approvedNames=new Set(eligible.filter(item=>names.has(exerciseVideoKey(item.exerciseName))).map(item=>exerciseVideoKey(item.exerciseName)));return [phase,{total:names.size,approved:approvedNames.size,coveragePercent:names.size?Math.round(approvedNames.size*100/names.size):0}]}));
+      return send(res,200,{catalogEntries:exerciseCatalog.length,uniqueExercises:uniqueCatalogNames,duplicateEntries:exerciseCatalog.length-uniqueCatalogNames,videoRecords:records.length,approvedVideos:uniqueApproved,reviewedExercises:reviewed,awaitingReview:statusCounts['pending-review']||0,missingVideos:Math.max(0,uniqueCatalogNames-records.filter(item=>item.videoId).length),unavailableVideos:statusCounts.unavailable||0,exercisesWithoutApprovedVideo:Math.max(0,uniqueCatalogNames-uniqueApproved),rejectedDurationVideos:durationRejected,rejectedBackgroundMusicVideos:musicRejected,rejectedNarrationVideos:narrationRejected,rejectedFaceVisibilityVideos:faceRejected,rejectedExerciseMatchVideos:matchRejected,manualReviewVideos:records.filter(item=>item.videoId&&item.verificationStatus==='pending-review').length,coveragePercent:uniqueCatalogNames?Math.round(uniqueApproved/uniqueCatalogNames*100):0,phaseCoverage,quota:{searchesUsedToday:youtubeQuota.day===youtubeQuotaDay()?youtubeQuota.searchRequests:0,dailySearchLimit:youtubeDailySearchLimit},equivalenceReviews:exerciseVideoDb.equivalenceReviews||[],pilotNames:exerciseVideoPilotNames,pilotDefaults:exerciseVideoPilotDefaults,exerciseNames,records});
+    }
+    if(req.method==='PUT'){
+      const v = await body(req);
+      const record = sameExerciseVideoRecord(v.exerciseName);
+      if (!record || !['approved', 'legacy', 'rejected', 'pending-review', 'draft'].includes(v.verificationStatus)) {
+        return send(res, 400, { error: 'Provide a known exercise and valid candidate review status.' });
+      }
+      const id = v.videoId || record.videoId;
+      if (!/^[\w-]{11}$/.test(id || '')) return send(res, 400, { error: 'Provide a valid candidate video ID.' });
+      if (v.verificationStatus === 'draft') {
+        if (record.currentVideo?.videoId !== id && !candidatesForReview(record).some(item => item.videoId === id)) {
+          return send(res, 409, { error: 'Select a stored video for this exercise.' });
+        }
+        record.reviewDrafts ??= {};
+        record.reviewDrafts[id] = Object.fromEntries(exerciseVideoReviewKeys
+          .filter(check => typeof v.contentReview?.[check] === 'boolean').map(check => [check, v.contentReview[check]]));
+        await persistExerciseVideoDb();
+        return send(res, 200, { record });
+      }
+      const candidate = record.candidateVideos.find(item => item.videoId === id)
+        || (v.verificationStatus === 'rejected' ? archiveCandidatesFor(record.exerciseName).find(item => item.videoId === id) : null);
+      const context = exerciseVideoContext(record.exerciseName);
+      if (!candidate) return send(res, 409, { error: 'Select a stored candidate for this exercise.' });
+      const now = new Date().toISOString();
+      if (v.verificationStatus === 'approved') {
+        if (candidate.legacyRecovery || !usableExerciseVideoCandidate(record.exerciseName, candidate, context)
+          || !hasFreshVideoMetadata(candidate) || !['public', 'unlisted'].includes(candidate.privacyStatus)) {
+          return send(res, 409, { error: 'Refresh eligible YouTube metadata before approval.' });
+        }
+        if (!exerciseVideoReviewKeys.every(key => v.contentReview?.[key] === true)) {
+          return send(res, 409, { error: 'Every manual review check must pass before approval.' });
+        }
+        const approved = exerciseVideoResponse(candidate, 'approved');
+        if (record.currentVideo && record.currentVideo.videoId !== id) {
+          record.previousDemonstrations = [...new Map(
+            [...(record.previousDemonstrations || []), record.alternativeVideo, record.currentVideo]
+              .filter(item => item?.videoId).map(item => [item.videoId, item])
+          ).values()];
+          record.alternativeVideo = record.currentVideo;
+        }
+        Object.assign(record, {
+          currentVideo: { ...approved, playbackVerifiedAt: now }, approvedVideo: approved, videoId: id, videoProvider: 'youtube',
+          videoTitle: approved.title, source: approved.channel, videoUrl: approved.watchUrl,
+          embedUrl: approved.embedUrl, thumbnailUrl: approved.thumbnail,
+          duration: approved.duration, durationSeconds: approved.durationSeconds,
+          embeddingAvailabilityStatus: 'available', metadataVerified: true,
+          metadataRetrievedAt: candidate.metadataRetrievedAt, verificationStatus: 'approved', approvalStatus: 'approved',
+          contentReview: Object.fromEntries(exerciseVideoReviewKeys.map(key => [key, 'verified'])),
+          reviewedBy: 'FitSpark local admin', reviewedAt: now, contentReviewAt: now, rejectionReason: null
+        });
+      } else if (v.verificationStatus === 'legacy') {
+        const current = record.currentVideo;
+        const replacingUnavailable = current?.verificationStatus === 'legacy'
+          && current.videoId === v.replaceUnavailableVideoId && v.contentReview?.currentPlaybackUnavailable === true;
+        if (current && !replacingUnavailable) return send(res, 409, { error: 'A current demonstration is already assigned.' });
+        if (!candidate.legacyRecovery || !hasFreshVideoMetadata(candidate)
+          || candidate.privacyStatus !== 'public' || candidate.embeddingAvailable !== true
+          || !['exactExerciseMatch', 'equipmentVariation', 'technique', 'embedPlayback'].every(check => v.contentReview?.[check] === true)
+          || record.candidateReviews?.[id]?.rejectionReason) {
+          return send(res, 409, { error: 'Legacy recovery requires refreshed metadata, exact movement and tested playback.' });
+        }
+        const legacy = exerciseVideoResponse(candidate, 'legacy');
+        if (replacingUnavailable) record.unavailableVideo = { ...current, playbackStatus: 'unavailable', checkedAt: now };
+        Object.assign(record, {
+          currentVideo: { ...legacy, playbackVerifiedAt: now }, videoId: legacy.videoId,
+          videoUrl: legacy.watchUrl, embedUrl: legacy.embedUrl, videoTitle: legacy.title,
+          thumbnailUrl: legacy.thumbnail, source: legacy.channel, duration: legacy.duration,
+          durationSeconds: legacy.durationSeconds, metadataRetrievedAt: candidate.metadataRetrievedAt,
+          embeddingAvailabilityStatus: 'available', metadataVerified: true,
+          verificationStatus: 'legacy', approvalStatus: 'pending-manual-review', rejectionReason: null
+        });
+      } else if (v.verificationStatus === 'rejected' && (typeof v.rejectionReason !== 'string' || !v.rejectionReason.trim())) {
+        return send(res, 400, { error: 'Include a rejectionReason describing the issue.' });
+      }
+      record.candidateReviews ??= {};
+      if (record.reviewDrafts) delete record.reviewDrafts[id];
+      record.candidateReviews[id] = {
+        verificationStatus: v.verificationStatus, reviewedAt: now,
+        checks: Object.fromEntries(exerciseVideoReviewKeys.filter(check => typeof v.contentReview?.[check] === 'boolean').map(check => [check, v.contentReview[check]])),
+        rejectionReason: v.verificationStatus === 'rejected' ? v.rejectionReason.trim().slice(0, 160) : null
+      };
+      record.lastVerificationDate = now;
+      await persistExerciseVideoDb();
+      return send(res, 200, { record });
+
+    }
+  }
+  if(req.method==='POST'&&path==='/api/auth/register') {
+    const ip=req.socket.remoteAddress||'unknown';const count=failCounts.get(ip)||0;if(count>=20)return send(res,429,{error:'Please wait before trying again.'});
+    const v=await body(req);const fullName=typeof v.fullName==='string'?v.fullName.trim():'';const email=typeof v.email==='string'?v.email.trim().toLowerCase():'';const password=v.password;
+    const errors={};if(fullName.length<2||fullName.length>80)errors.fullName='Enter your full name (2–80 characters).';if(!emailValid(email))errors.email='Enter a valid email address.';if(typeof password!=='string'||password.length<10||password.length>128)errors.password='Use a password between 10 and 128 characters.';
+    const profile={dateOfBirth:v.dateOfBirth||'',gender:v.gender||'',heightCm:v.heightCm||'',weightKg:v.weightKg||''};Object.assign(errors,validateProfile(profile));
+    if(store.users.some(u=>u.email===email))errors.email='An account with this email already exists.';
+    if(Object.keys(errors).length)return send(res,400,{error:'Please correct the highlighted fields.',fields:errors});
+    const salt=randomBytes(16).toString('hex');const passwordHash=(await scrypt(password,salt,64)).toString('hex');const user={id:newId(),fullName,email,passwordHash,passwordSalt:salt,createdAt:new Date().toISOString(),profile,assessment:null};store.users.push(user);await createSession(user,res);failCounts.delete(ip);return send(res,201,{user:safeUser(user)});
+  }
+  if(req.method==='POST'&&path==='/api/auth/login') {
+    const v=await body(req);const email=typeof v.email==='string'?v.email.trim().toLowerCase():'';const ip=req.socket.remoteAddress||'unknown';const count=failCounts.get(ip)||0;
+    if(count>=10)return send(res,429,{error:'Too many sign-in attempts. Try again later.'});
+    const user=store.users.find(u=>u.email===email);let ok=false;
+    if(user&&typeof v.password==='string'){const candidate=await scrypt(v.password,user.passwordSalt,64);ok=timingSafeEqual(candidate,Buffer.from(user.passwordHash,'hex'));}
+    if(!ok){failCounts.set(ip,count+1);return send(res,401,{error:'Email or password is incorrect.'});}
+    failCounts.delete(ip);await createSession(user,res);return send(res,200,{user:safeUser(user)});
+  }
+  if(req.method==='POST'&&path==='/api/auth/logout') {
+    const raw=parseCookies(req)[sessionsCookie];if(raw){store.sessions=store.sessions.filter(s=>s.tokenHash!==hash(raw));await persist();}
+    return send(res,200,{ok:true},{'set-cookie':cookie('',0)});
+  }
+  if(req.method==='POST'&&path==='/api/auth/reset-request')return send(res,501,{error:'Password reset email is not configured. Configure an email provider before enabling reset requests.'});
+  if(req.method==='POST'&&path==='/api/auth/reset')return send(res,501,{error:'Password reset is not enabled until verified email delivery is configured.'});
+  if(path.startsWith('/api/')) {
+    const user=await authenticated(req);if(!user)return send(res,401,{error:'Sign in to continue.'});
+    if(req.method==='GET'&&path==='/api/auth/me')return send(res,200,{user:safeUser(user)});
+    if(req.method==='GET'&&path==='/api/me')return send(res,200,{user:safeUser(user)});
+    if(req.method==='GET'&&path==='/api/me/gyms/favourites')return send(res,200,{favourites:user.gymFavourites||[]});
+    if(req.method==='PUT'&&path==='/api/me/gyms/favourites'){
+      const v=await body(req);if(!Array.isArray(v.placeIds)||v.placeIds.length>100||v.placeIds.some(id=>typeof id!=='string'||id.length<1||id.length>200))return send(res,400,{error:'Favourite place IDs are invalid.'});
+      user.gymFavourites=[...new Set(v.placeIds)];await persist();return send(res,200,{favourites:user.gymFavourites});
+    }
+    if(req.method==='PUT'&&path==='/api/me/profile'){
+      const v=await body(req);const errors=validateProfile(v);if(typeof v.fullName==='string')v.fullName=v.fullName.trim();
+      if(Object.keys(errors).length)return send(res,400,{error:'Please correct the highlighted fields.',fields:errors});
+      if(v.fullName!==undefined)user.fullName=v.fullName;user.profile={...user.profile};for(const key of ['dateOfBirth','gender','heightCm','weightKg'])if(v[key]!==undefined)user.profile[key]=v[key];await persist();return send(res,200,{user:safeUser(user)});
+    }
+    if(req.method==='PUT'&&path==='/api/me/assessment'){
+      const v=await body(req);if(!Number.isFinite(v.heightCm)&&Number.isInteger(v.heightFeet)&&Number.isInteger(v.heightInches))v.heightCm=Math.round((v.heightFeet*12+v.heightInches)*2.54*10)/10;
+      v.workoutLocation ||= 'Home';v.workoutDurationMinutes ||= 30;v.equipment ||= [];v.dietaryPreference ||= 'No preference';v.restrictions ??='';
+      const errors=assessmentErrors(v);if(Object.keys(errors).length)return send(res,400,{error:'Complete the required assessment fields.',fields:errors});
+      user.assessment={...v,gender:v.gender||null,updatedAt:new Date().toISOString()};user.plan=buildPlan(user);await persist();return send(res,200,{user:safeUser(user),plan:user.plan});
+    }
+    if(req.method==='GET'&&path==='/api/me/plan'){
+      if(!user.plan)return send(res,409,{error:'Complete your fitness assessment to generate a plan.'});
+      const incomplete=user.plan.days?.some(d=>d.status==='planned'&&(d.phases?.length!==3||d.phases[0]?.exercises?.length<3||d.phases[0]?.exercises?.length>5||d.phases[1]?.exercises?.length<8||d.phases[1]?.exercises?.length>11||d.phases[2]?.exercises?.length<3||d.phases[2]?.exercises?.length>5));
+      if(incomplete&&user.assessment){user.plan=buildPlan(user);await persist();}
+      return send(res,200,{plan:user.plan});
+    }
+    if(req.method==='PUT'&&path==='/api/me/plan'){
+      const v=await body(req);if(!v||!Array.isArray(v.days)||v.days.length!==7)return send(res,400,{error:'Invalid weekly plan.'});
+      for(const d of v.days){if(!['planned','rest','completed'].includes(d.status)||!Array.isArray(d.phases))return send(res,400,{error:'Invalid workout day.'});if(d.status==='planned'&&(d.phases.length!==3||!d.phases.every(p=>Array.isArray(p.exercises)&&p.exercises.every(x=>typeof x==='string'&&x.trim().length>=2&&x.length<=100)&&new Set(p.exercises.map(x=>x.trim().toLowerCase())).size===p.exercises.length)||d.phases[0].exercises.length<3||d.phases[0].exercises.length>5||d.phases[1].exercises.length<8||d.phases[1].exercises.length>11||d.phases[2].exercises.length<3||d.phases[2].exercises.length>5))return send(res,400,{error:'Each workout needs 3–5 warm-ups, 8–11 workout movements, and 3–5 stretches. Exercise names must be unique and between 2 and 100 characters.'});}
+      const counts = names => names.reduce((map,name) => {
+        const key = canonicalExerciseKey(name);
+        return map.set(key,(map.get(key) || 0) + 1);
+      },new Map());
+      for (const day of v.days.filter(day => day.status === 'planned')) {
+        const previous = user.plan?.days.find(item => item.day === day.day);
+        for (const [index,phase] of day.phases.entries()) {
+          const prior = counts(previous?.phases[index]?.exercises || []);
+          if ([...counts(phase.exercises)].some(([key,total]) => total > Math.max(1,prior.get(key) || 0))) {
+            return send(res,400,{error:'Choose distinct exercises in each phase. Alternate names for the same movement count as one exercise.'});
+          }
+        }
+      }
+      user.plan={...v,updatedAt:new Date().toISOString()};await persist();return send(res,200,{plan:user.plan});
+    }
+    if(req.method==='POST'&&path==='/api/me/workouts/complete'){
+      const v=await body(req),day=typeof v.day==='string'?v.day:'',measuredMinutes=Number.isInteger(v.minutes)&&v.minutes>=1&&v.minutes<=600?v.minutes:null;const target=user.plan?.days.find(d=>d.day===day);
+      if(!target||!['planned','completed'].includes(target.status))return send(res,409,{error:'That day has no scheduled workout to complete.'});
+      const sessionId=typeof v.sessionId==='string'&&/^[a-zA-Z0-9:_-]{8,100}$/.test(v.sessionId)?v.sessionId:null;
+      const duplicate=sessionId&&(user.workoutHistory||[]).find(item=>item.sessionId===sessionId);
+      if(duplicate)return send(res,200,{plan:user.plan,history:user.workoutHistory,workout:duplicate});
+      const integerField=(key,max,fallback)=>v[key]===undefined?fallback:Number.isInteger(v[key])&&v[key]>=0&&v[key]<=max?v[key]:null;
+      const scheduledMovements=target.phases.reduce((sum,phase)=>sum+phase.exercises.length,0),workoutMovements=target.phases.find(phase=>phase.name==='Workout')?.exercises.length||0;
+      const exercisesCompleted=integerField('exercisesCompleted',30,scheduledMovements),exercisesSkipped=integerField('exercisesSkipped',30,0),setsCompleted=integerField('setsCompleted',200,workoutMovements*3),completionPercent=integerField('completionPercent',100,100);
+      if([exercisesCompleted,exercisesSkipped,setsCompleted,completionPercent].some(value=>value===null))return send(res,400,{error:'Include valid completed/skipped movement counts, completed sets, and completion percentage.'});
+      const allowedExercises=new Set(target.phases.find(phase=>phase.name==='Workout')?.exercises||[]),rawLogs=Array.isArray(v.exerciseLogs)?v.exerciseLogs:[];
+      if(rawLogs.length>11||rawLogs.some(item=>!item||typeof item.exercise!=='string'||!allowedExercises.has(item.exercise)||!Number.isInteger(item.setsCompleted)||item.setsCompleted<0||item.setsCompleted>5||!Array.isArray(item.setLogs)||item.setLogs.length!==item.setsCompleted||item.setLogs.some((set,index)=>!set||set.setNumber!==index+1||(set.reps!==null&&(!Number.isInteger(set.reps)||set.reps<1||set.reps>1000))||(set.weightKg!==null&&(!Number.isFinite(set.weightKg)||set.weightKg<0||set.weightKg>500)))))return send(res,400,{error:'Exercise performance must match completed workout movements and contain valid set, repetition, and weight records.'});
+      const id=newId(),workout={id,sessionId,day,focus:target.focus,muscleGroups:target.muscleGroups||[],minutes:measuredMinutes||0,exercisesCompleted,exercisesSkipped,setsCompleted,completionPercent,exerciseLogs:rawLogs,feedback:null,completedAt:new Date().toISOString()};
+      target.status='completed';user.workoutHistory=user.workoutHistory||[];user.workoutHistory.unshift(workout);await persist();
+      return send(res,200,{plan:user.plan,history:user.workoutHistory,workout});
+    }
+    if(req.method==='POST'&&path==='/api/me/workouts/feedback'){
+      const v=await body(req),workoutId=typeof v.workoutId==='string'?v.workoutId:'',record=(user.workoutHistory||[]).find(item=>item.id===workoutId);
+      if(!record)return send(res,404,{error:'Completed workout not found.'});
+      if(record.feedback)return send(res,409,{error:'Feedback has already been saved for this workout.'});
+      const difficulty=['too-easy','about-right','too-hard'].includes(v.difficulty)?v.difficulty:null,energy=Number.isInteger(v.energy)&&v.energy>=1&&v.energy<=5?v.energy:null,satisfaction=Number.isInteger(v.satisfaction)&&v.satisfaction>=1&&v.satisfaction<=5?v.satisfaction:null;
+      const discomfort=typeof v.discomfort==='boolean'?v.discomfort:null,completedAll=typeof v.completedAll==='boolean'?v.completedAll:null,challenging=Array.isArray(v.challengingExercises)?v.challengingExercises.filter(name=>typeof name==='string'&&name.length<=100).slice(0,8):null,notes=typeof v.notes==='string'&&v.notes.length<=500?v.notes.trim():null;
+      if(!difficulty||!energy||!satisfaction||discomfort===null||completedAll===null||challenging===null||notes===null)return send(res,400,{error:'Complete the workout feedback fields. Notes must be under 500 characters.'});
+      record.feedback={difficulty,energy,satisfaction,discomfort,completedAll,challengingExercises:challenging,notes,submittedAt:new Date().toISOString()};await persist();return send(res,200,{workout:record});
+    }
+    if(req.method==='POST'&&path==='/api/me/plan/generate'){
+      if(!user.assessment)return send(res,409,{error:'Complete your fitness assessment to generate a plan.'});user.plan=buildPlan(user);await persist();return send(res,200,{plan:user.plan});
+    }
+    if(req.method==='GET'&&path==='/api/me/activities')return send(res,200,{activities:user.activities||[]});
+    if(req.method==='GET'&&path==='/api/me/workouts/history')return send(res,200,{history:user.workoutHistory||[]});
+    if(req.method==='GET'&&path==='/api/me/nutrition'){
+      const date=url.searchParams.get('date')||'';if(!validDate(date))return send(res,400,{error:'Choose a valid nutrition date.'});
+      return send(res,200,{selections:user.nutritionSelections||{},logs:(user.nutritionLogs||[]).filter(x=>x.date===date),water:(user.waterEntries||[]).filter(x=>x.date===date),waterGoalMl:user.waterGoalMl||2000});
+    }
+    if(req.method==='PUT'&&path==='/api/me/nutrition'){
+      const v=await body(req);const date=v.date,meal=['Breakfast','Lunch','Snack','Dinner'].includes(v.meal)?v.meal:'';const mealId=typeof v.mealId==='string'&&v.mealId.length<=140?v.mealId:'';
+      if(!validDate(date)||!meal||!mealId)return send(res,400,{error:'Choose a valid date, meal, and option.'});user.nutritionSelections=user.nutritionSelections||{};user.nutritionSelections[date]={...(user.nutritionSelections[date]||{}),[meal]:mealId};await persist();return send(res,200,{selections:user.nutritionSelections[date]});
+    }
+    if(req.method==='POST'&&path==='/api/me/nutrition/logs'){
+      const v=await body(req),meal=['Breakfast','Lunch','Snack','Dinner'].includes(v.meal)?v.meal:'';
+      if(!validDate(v.date)||!meal||typeof v.mealId!=='string'||v.mealId.length>140||typeof v.name!=='string'||!v.name.trim()||v.name.length>120)return send(res,400,{error:'Choose a valid meal to log.'});
+      const fields=['calories','proteinG','carbsG','fatG'];if(fields.some(k=>!Number.isFinite(v[k])||v[k]<0||v[k]>2500))return send(res,400,{error:'Enter valid estimated nutrition values.'});
+      user.nutritionLogs=user.nutritionLogs||[];if(user.nutritionLogs.filter(x=>x.date===v.date).length>=24)return send(res,429,{error:'This date already has the maximum number of meal logs.'});
+      const entry={id:newId(),date:v.date,meal,mealId:v.mealId,name:v.name.trim(),calories:Math.round(v.calories),proteinG:Math.round(v.proteinG),carbsG:Math.round(v.carbsG),fatG:Math.round(v.fatG),loggedAt:new Date().toISOString()};user.nutritionLogs.unshift(entry);await persist();return send(res,201,{entry});
+    }
+    const nutritionLogMatch=path.match(/^\/api\/me\/nutrition\/logs\/([a-f0-9]{32})$/);
+    if(req.method==='DELETE'&&nutritionLogMatch){const date=url.searchParams.get('date')||'';user.nutritionLogs=user.nutritionLogs||[];const before=user.nutritionLogs.length;user.nutritionLogs=user.nutritionLogs.filter(x=>!(x.id===nutritionLogMatch[1]&&x.date===date));if(before===user.nutritionLogs.length)return send(res,404,{error:'Meal log not found.'});await persist();return send(res,200,{ok:true});}
+    if(req.method==='PUT'&&path==='/api/me/nutrition/water/goal'){
+      const v=await body(req);if(!Number.isInteger(v.goalMl)||v.goalMl<500||v.goalMl>7000)return send(res,400,{error:'Choose a hydration goal from 500 to 7,000 ml.'});user.waterGoalMl=v.goalMl;await persist();return send(res,200,{waterGoalMl:user.waterGoalMl});
+    }
+    if(req.method==='POST'&&path==='/api/me/nutrition/water'){
+      const v=await body(req);if(!validDate(v.date)||!Number.isInteger(v.amountMl)||v.amountMl<50||v.amountMl>2000)return send(res,400,{error:'Add a valid water amount (50–2,000 ml).'});
+      user.waterEntries=user.waterEntries||[];if(user.waterEntries.filter(x=>x.date===v.date).length>=40)return send(res,429,{error:'This date already has the maximum number of water entries.'});const entry={id:newId(),date:v.date,amountMl:v.amountMl,loggedAt:new Date().toISOString()};user.waterEntries.unshift(entry);await persist();return send(res,201,{entry});
+    }
+    const waterMatch=path.match(/^\/api\/me\/nutrition\/water\/([a-f0-9]{32})$/);
+    if(req.method==='DELETE'&&waterMatch){const date=url.searchParams.get('date')||'';user.waterEntries=user.waterEntries||[];const before=user.waterEntries.length;user.waterEntries=user.waterEntries.filter(x=>!(x.id===waterMatch[1]&&x.date===date));if(before===user.waterEntries.length)return send(res,404,{error:'Water entry not found.'});await persist();return send(res,200,{ok:true});}
+    if(req.method==='POST'&&path==='/api/me/activities'){
+      const v=await body(req);if(typeof v.exercise!=='string'||v.exercise.length>100||!Number.isInteger(v.minutes)||v.minutes<1||v.minutes>600||!Number.isInteger(v.sets)||v.sets<1||v.sets>100||!Number.isInteger(v.reps)||v.reps<1||v.reps>1000)return send(res,400,{error:'Invalid activity record.'});
+      const setLogs=Array.isArray(v.setLogs)?v.setLogs.slice(0,100).map((x,i)=>({setNumber:i+1,reps:Number(x.reps),weightKg:Number.isFinite(x.weightKg)&&x.weightKg>=0&&x.weightKg<=500?x.weightKg:null})):[];
+      if(setLogs.some(x=>!Number.isInteger(x.reps)||x.reps<1||x.reps>1000)||setLogs.length&&setLogs.length!==v.sets)return send(res,400,{error:'Set records must match the completed set count.'});
+      user.activities=user.activities||[];const entry={id:newId(),exercise:v.exercise,minutes:v.minutes,sets:v.sets,reps:v.reps,weightKg:Number.isFinite(v.weightKg)&&v.weightKg>=0&&v.weightKg<=500?v.weightKg:null,setLogs,completedAt:new Date().toISOString()};user.activities.unshift(entry);await persist();return send(res,201,{activity:entry});
+    }
+    return send(res,404,{error:'API route not found.'});
+  }
+  return null;
+}
+const server=http.createServer(async(req,res)=>{
+  try {
+    const url=new URL(req.url,'http://localhost');const response=await api(req,res,url);if(response!==null)return;
+    let path=decodeURIComponent(url.pathname);if(path==='/')path='/standalone.html';
+    const safe=normalize(path).replace(/^([.][.][/\\])+/, '').replace(/^[/\\]+/,'');const target=join(webRoot,safe);
+    if(!target.startsWith(webRoot))return send(res,403,{error:'Forbidden'});
+    const content=await readFile(target);res.writeHead(200,{'content-type':mime[extname(target)]||'application/octet-stream','cache-control':'no-cache','x-content-type-options':'nosniff','content-security-policy':"default-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'"});res.end(content);
+  }catch(e){send(res,e.status||500,{error:e.status?e.message:'Unexpected server error.'});if(!e.status)console.error(e);}
+});
+await loadStore();server.listen(port,'127.0.0.1',()=>{console.log(`FitSpark local development server: http://127.0.0.1:${port}`);if(process.env.FITSPARK_AUTO_DISCOVER_EXERCISE_VIDEOS==='1'){setTimeout(()=>void discoverMissingExerciseVideos(),1500);const quotaResetCheck=setInterval(()=>{if(youtubeQuota.day!==youtubeQuotaDay())void discoverMissingExerciseVideos()},60*60*1000);quotaResetCheck.unref?.()}});

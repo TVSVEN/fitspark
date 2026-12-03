@@ -1,0 +1,1037 @@
+# FitSpark exercise catalog
+
+The website catalog contains 1015 entries. This file lists the exercise names by catalog category; entries contain names and categories, not reviewed form instructions.
+
+## Chest & Back (191)
+
+- Arm Circles – Forward
+- Arm Circles – Backward
+- Shoulder Rolls
+- Shoulder Rotations
+- Arm Swings
+- Cross-Body Arm Swings
+- Chest Opener
+- Standing Chest Expansion
+- Wall Slides
+- Scapular Retractions
+- Scapular Push-ups
+- Band Pull-Aparts
+- Resistance Band Rows
+- Cat-Cow
+- Thoracic Rotations
+- Thread the Needle
+- Inchworm
+- Inchworm with Push-up
+- World's Greatest Stretch
+- Prone Swimmers
+- Bent-Over Arm Raises
+- Dynamic Lat Stretch
+- Torso Twists
+- Plank Shoulder Taps
+- Standard Push-ups
+- Wide-Grip Push-ups
+- Diamond Push-ups
+- Close-Grip Push-ups
+- Incline Push-ups
+- Decline Push-ups
+- Knee Push-ups
+- Wall Push-ups
+- Archer Push-ups
+- Explosive Push-ups
+- Clap Push-ups
+- Plyometric Push-ups
+- Slow Tempo Push-ups
+- Pause Push-ups
+- Staggered Push-ups
+- Uneven Push-ups
+- Spiderman Push-ups
+- Hindu Push-ups
+- Pike-to-Push-up
+- Push-up Hold
+- Bottom Push-up Hold
+- Barbell Bench Press
+- Flat Barbell Bench Press
+- Incline Barbell Bench Press
+- Decline Barbell Bench Press
+- Close-Grip Bench Press
+- Wide-Grip Bench Press
+- Pause Bench Press
+- Tempo Bench Press
+- Floor Press
+- Pin Press
+- Dumbbell Bench Press
+- Incline Dumbbell Press
+- Decline Dumbbell Press
+- Dumbbell Floor Press
+- Neutral-Grip Dumbbell Press
+- Alternating Dumbbell Bench Press
+- Single-Arm Dumbbell Floor Press
+- Dumbbell Squeeze Press
+- Dumbbell Fly
+- Flat Dumbbell Fly
+- Incline Dumbbell Fly
+- Decline Dumbbell Fly
+- Dumbbell Pullover
+- Chest Press Machine
+- Incline Chest Press Machine
+- Decline Chest Press Machine
+- Pec Deck
+- Machine Chest Fly
+- Cable Chest Press
+- Standing Cable Chest Press
+- Single-Arm Cable Chest Press
+- Cable Fly
+- Low-to-High Cable Fly
+- High-to-Low Cable Fly
+- Mid Cable Fly
+- Single-Arm Cable Fly
+- Cable Crossover
+- Cable Press
+- Smith Machine Bench Press
+- Pull-ups
+- Chin-ups
+- Wide-Grip Pull-ups
+- Close-Grip Pull-ups
+- Neutral-Grip Pull-ups
+- Assisted Pull-ups
+- Negative Pull-ups
+- Scapular Pull-ups
+- Inverted Rows
+- Australian Pull-ups
+- TRX Rows
+- Doorway Rows
+- Superman
+- Superman Hold
+- Superman Pulses
+- Reverse Snow Angels
+- Prone Y Raises
+- Prone T Raises
+- Prone W Raises
+- Prone Y-T-W Raises
+- Swimmers
+- Reverse Plank
+- Bird Dog
+- Bird Dog Rows
+- Barbell Bent-Over Row
+- Pendlay Row
+- Underhand Barbell Row
+- Overhand Barbell Row
+- Wide-Grip Barbell Row
+- Close-Grip Barbell Row
+- Deadlift
+- Conventional Deadlift
+- Romanian Deadlift
+- Stiff-Leg Deadlift
+- Rack Pull
+- Good Morning
+- Landmine Row
+- T-Bar Row
+- Bent-Over Dumbbell Row
+- Single-Arm Dumbbell Row
+- Two-Arm Dumbbell Row
+- Chest-Supported Dumbbell Row
+- Incline Bench Dumbbell Row
+- Dumbbell Pullover
+- Renegade Row
+- Alternating Renegade Row
+- Rear Delt Dumbbell Row
+- Dumbbell Deadlift
+- Dumbbell Romanian Deadlift
+- Lat Pulldown
+- Wide-Grip Lat Pulldown
+- Close-Grip Lat Pulldown
+- Reverse-Grip Lat Pulldown
+- Neutral-Grip Lat Pulldown
+- Single-Arm Lat Pulldown
+- Behind-the-Neck Lat Pulldown
+- Seated Cable Row
+- Close-Grip Seated Row
+- Wide-Grip Seated Row
+- Single-Arm Cable Row
+- Standing Cable Row
+- Chest-Supported Row Machine
+- T-Bar Row Machine
+- Iso-Lateral Row
+- High Row Machine
+- Low Row Machine
+- Straight-Arm Cable Pulldown
+- Rope Straight-Arm Pulldown
+- Cable Pullover
+- Face Pull
+- Reverse Pec Deck
+- Back Extension Machine
+- Hyperextension
+- 45-Degree Back Extension
+- Reverse Hyperextension
+- Doorway Chest Stretch
+- Wall Chest Stretch
+- Standing Chest Stretch
+- Single-Arm Wall Chest Stretch
+- Corner Chest Stretch
+- Overhead Chest Stretch
+- Lying Chest Stretch
+- Pec Minor Stretch
+- Pec Major Stretch
+- Child's Pose
+- Extended Child's Pose
+- Child's Pose Side Reach
+- Puppy Pose
+- Downward Dog
+- Cobra Stretch
+- Sphinx Pose
+- Cat-Cow Stretch
+- Thread the Needle
+- Seated Spinal Twist
+- Supine Spinal Twist
+- Open Book Stretch
+- Lat Stretch
+- Kneeling Lat Stretch
+- Wall Lat Stretch
+- Hanging Lat Stretch
+- Cross-Body Shoulder Stretch
+- Upper Back Stretch
+- Standing Back Stretch
+- Seated Forward Fold
+- Hug Stretch (Upper Back)
+- Eagle Arms Stretch
+- Spinal Flexion Stretch
+
+## Common full-body warm-up & cool-down library (44)
+
+- Jumping Jacks
+- Marching in Place
+- Jogging in Place
+- High Knees
+- Butt Kicks
+- Arm Circles
+- Shoulder Rolls
+- Arm Swings
+- Torso Twists
+- Side Bends
+- Hip Circles
+- Leg Swings
+- Knee Circles
+- Ankle Circles
+- Inchworm
+- World's Greatest Stretch
+- Cat-Cow
+- Walking Lunges
+- Bodyweight Squats
+- Glute Bridges
+- Plank Hold
+- Scapular Push-ups
+- Child's Pose
+- Extended Child's Pose
+- Downward Dog
+- Cobra Pose
+- Sphinx Pose
+- Cat-Cow
+- Thread the Needle
+- Standing Forward Fold
+- Seated Forward Fold
+- Supine Spinal Twist
+- Happy Baby
+- Knees-to-Chest Stretch
+- Butterfly Stretch
+- Figure-Four Stretch
+- Doorway Chest Stretch
+- Cross-Body Shoulder Stretch
+- Overhead Triceps Stretch
+- Standing Quad Stretch
+- Hamstring Stretch
+- Calf Stretch
+- Hip Flexor Stretch
+- Wrist Stretch
+
+## Legs (169)
+
+- Marching in Place
+- Jogging in Place
+- High Knees
+- Butt Kicks
+- Jumping Jacks
+- Side Steps
+- Lateral Shuffle
+- Leg Swings – Front to Back
+- Leg Swings – Side to Side
+- Hip Circles
+- Knee Circles
+- Ankle Circles
+- Walking Lunges
+- Reverse Lunges
+- Lateral Lunges
+- Bodyweight Squats
+- Squat Pulses
+- Deep Squat Hold
+- Glute Bridges
+- Glute Bridge March
+- Calf Raises
+- Toe Raises
+- Step-ups
+- Dynamic Hamstring Sweeps
+- World's Greatest Stretch
+- Inchworm
+- Lunge with Rotation
+- Alternating Knee Hugs
+- Quad Pull Walk
+- Walking Toe Touches
+- Bodyweight Squat
+- Air Squat
+- Deep Squat
+- Front Squat
+- Back Squat
+- Goblet Squat
+- Dumbbell Squat
+- Sumo Squat
+- Narrow-Stance Squat
+- Wide-Stance Squat
+- Box Squat
+- Pause Squat
+- Tempo Squat
+- Heel-Elevated Squat
+- Jump Squat
+- Squat Jump
+- Split Squat
+- Bulgarian Split Squat
+- Pistol Squat
+- Assisted Pistol Squat
+- Sissy Squat
+- Spanish Squat
+- Hack Squat
+- Hack Squat Machine
+- Leg Press
+- Single-Leg Leg Press
+- Narrow Leg Press
+- Wide Leg Press
+- Horizontal Leg Press
+- 45-Degree Leg Press
+- Leg Extension
+- Single-Leg Leg Extension
+- Dumbbell Step-ups
+- Barbell Step-ups
+- Box Step-ups
+- Reverse Step-ups
+- Walking Lunges
+- Forward Lunges
+- Reverse Lunges
+- Romanian Deadlift
+- Dumbbell Romanian Deadlift
+- Single-Leg Romanian Deadlift
+- Barbell Romanian Deadlift
+- Stiff-Leg Deadlift
+- Conventional Deadlift
+- Sumo Deadlift
+- Good Morning
+- Hip Hinge
+- Single-Leg Hip Hinge
+- Glute-Ham Raise
+- Nordic Hamstring Curl
+- Assisted Nordic Curl
+- Sliding Hamstring Curl
+- Stability Ball Hamstring Curl
+- Lying Leg Curl
+- Seated Leg Curl
+- Standing Leg Curl
+- Single-Leg Leg Curl
+- Dumbbell Leg Curl
+- Cable Leg Curl
+- Hamstring Walkouts
+- Reverse Leg Curl
+- Kettlebell Swing
+- Standing Calf Raise
+- Seated Calf Raise
+- Single-Leg Calf Raise
+- Dumbbell Calf Raise
+- Barbell Calf Raise
+- Smith Machine Calf Raise
+- Leg Press Calf Raise
+- Donkey Calf Raise
+- Calf Raise Pulses
+- Bent-Knee Calf Raise
+- Straight-Leg Calf Raise
+- Single-Leg Seated Calf Raise
+- Jump Rope
+- Pogo Jumps
+- Tibialis Raises
+- Wall Tibialis Raises
+- Toe Raises
+- Ankle Dorsiflexion Raises
+- Jump Squats
+- Squat Jumps
+- Broad Jumps
+- Box Jumps
+- Lateral Box Jumps
+- Split Squat Jumps
+- Jump Lunges
+- Alternating Jump Lunges
+- Skater Jumps
+- Lateral Bounds
+- Single-Leg Hops
+- Pogo Jumps
+- Tuck Jumps
+- High Knees
+- Butt Kicks
+- Sprint in Place
+- Shuttle Runs
+- Stair Runs
+- Step-up Jumps
+- Bounding
+- Jump Rope
+- Speed Skaters
+- Standing Quad Stretch
+- Lying Quad Stretch
+- Kneeling Quad Stretch
+- Half-Kneeling Quad Stretch
+- Couch Stretch
+- Standing Hamstring Stretch
+- Seated Hamstring Stretch
+- Single-Leg Hamstring Stretch
+- Lying Hamstring Stretch
+- Supine Hamstring Stretch
+- Dynamic Hamstring Sweep
+- Downward Dog
+- Standing Forward Fold
+- Seated Forward Fold
+- Standing Calf Stretch
+- Wall Calf Stretch
+- Bent-Knee Calf Stretch
+- Straight-Knee Calf Stretch
+- Downward Dog Calf Stretch
+- Heel Drop Stretch
+- Ankle Mobility Stretch
+- Knee-to-Wall Ankle Stretch
+- Glutes & Hip Mobility
+- Figure-Four Stretch
+- Seated Figure-Four Stretch
+- Lying Figure-Four Stretch
+- Pigeon Pose
+- Reclining Pigeon
+- Hip Flexor Stretch
+- Kneeling Hip Flexor Stretch
+- Butterfly Stretch
+- Frog Stretch
+- 90/90 Hip Stretch
+- 90/90 Hip Switch
+- Deep Squat Hold
+- World's Greatest Stretch
+
+## Lower Body (217)
+
+- Marching in Place
+- Jogging in Place
+- High Knees
+- Butt Kicks
+- Jumping Jacks
+- Side Steps
+- Lateral Shuffle
+- Leg Swings – Front to Back
+- Leg Swings – Side to Side
+- Hip Circles
+- Hip Rotations
+- Knee Circles
+- Ankle Circles
+- Walking Lunges
+- Reverse Lunges
+- Lateral Lunges
+- Bodyweight Squats
+- Squat Pulses
+- Glute Bridges
+- Glute Bridge March
+- World's Greatest Stretch
+- Inchworm
+- Cat-Cow
+- Dynamic Hamstring Sweeps
+- Calf Raises
+- Step-ups
+- Deep Squat Hold
+- Glute Bridge
+- Single-Leg Glute Bridge
+- Glute Bridge March
+- Hip Thrust
+- Single-Leg Hip Thrust
+- Frog Pumps
+- Donkey Kicks
+- Fire Hydrants
+- Standing Glute Kickbacks
+- Quadruped Glute Kickbacks
+- Side-Lying Leg Raises
+- Clamshells
+- Reverse Clamshells
+- Lateral Band Walks
+- Monster Walks
+- Banded Glute Bridge
+- Banded Hip Abduction
+- Banded Kickbacks
+- Quadruped Hip Circles
+- Bird Dog
+- Reverse Plank Leg Lift
+- Barbell Hip Thrust
+- Dumbbell Hip Thrust
+- Smith Machine Hip Thrust
+- Barbell Glute Bridge
+- Dumbbell Glute Bridge
+- Single-Leg Hip Thrust with Weight
+- Cable Glute Kickback
+- Cable Hip Abduction
+- Cable Hip Extension
+- Machine Hip Abduction
+- Machine Hip Adduction
+- Glute Kickback Machine
+- Glute Drive Machine
+- Bodyweight Squat
+- Air Squat
+- Deep Squat
+- Sumo Squat
+- Wide-Stance Squat
+- Narrow-Stance Squat
+- Squat Pulse
+- Tempo Squat
+- Pause Squat
+- Box Squat
+- Wall Sit
+- Jump Squat
+- Squat Jump
+- Split Squat
+- Bulgarian Split Squat
+- Single-Leg Squat
+- Pistol Squat
+- Assisted Pistol Squat
+- Shrimp Squat
+- Cossack Squat
+- Barbell Back Squat
+- Barbell Front Squat
+- Goblet Squat
+- Dumbbell Squat
+- Dumbbell Front Squat
+- Dumbbell Sumo Squat
+- Smith Machine Squat
+- Smith Machine Front Squat
+- Hack Squat
+- Hack Squat Machine
+- Zercher Squat
+- Overhead Squat
+- Landmine Squat
+- Safety Bar Squat
+- Box Squat with Weight
+- Pause Squat with Weight
+- Forward Lunge
+- Reverse Lunge
+- Walking Lunge
+- Alternating Lunges
+- Stationary Lunge
+- Lateral Lunge
+- Curtsy Lunge
+- Cross-Back Lunge
+- Diagonal Lunge
+- Deficit Lunge
+- Jumping Lunge
+- Split Lunge
+- Bulgarian Split Squat
+- Reverse Lunge with Knee Drive
+- Lunge Pulse
+- Step-Back Lunge
+- Dumbbell Lunges
+- Barbell Lunges
+- Front-Rack Lunges
+- Overhead Lunges
+- Conventional Deadlift
+- Sumo Deadlift
+- Romanian Deadlift
+- Single-Leg Romanian Deadlift
+- Stiff-Leg Deadlift
+- Dumbbell Deadlift
+- Dumbbell Romanian Deadlift
+- Trap Bar Deadlift
+- Kettlebell Deadlift
+- Kettlebell Swing
+- Good Morning
+- Hip Hinge
+- Single-Leg Hip Hinge
+- Cable Pull-Through
+- Glute-Ham Raise
+- Quadriceps (Front Thigh)
+- Front Squats
+- Goblet Squats
+- Hack Squats
+- Leg Press
+- Single-Leg Leg Press
+- Narrow-Stance Leg Press
+- Wide-Stance Leg Press
+- Bulgarian Split Squats
+- Step-ups
+- Box Step-ups
+- Reverse Step-ups
+- Forward Lunges
+- Leg Extensions
+- Single-Leg Leg Extensions
+- Wall Sit
+- Sissy Squat
+- Spanish Squat
+- Heel-Elevated Squat
+- Hamstrings (Back Thigh)
+- Romanian Deadlift
+- Stiff-Leg Deadlift
+- Single-Leg Romanian Deadlift
+- Good Morning
+- Glute-Ham Raise
+- Nordic Hamstring Curl
+- Assisted Nordic Curl
+- Sliding Hamstring Curl
+- Stability Ball Hamstring Curl
+- Lying Leg Curl
+- Seated Leg Curl
+- Standing Leg Curl
+- Single-Leg Leg Curl
+- Dumbbell Leg Curl
+- Cable Leg Curl
+- Standing Calf Raise
+- Seated Calf Raise
+- Single-Leg Calf Raise
+- Dumbbell Calf Raise
+- Barbell Calf Raise
+- Leg Press Calf Raise
+- Donkey Calf Raise
+- Smith Machine Calf Raise
+- Calf Raise Pulses
+- Bent-Knee Calf Raise
+- Straight-Leg Calf Raise
+- Tibialis Raises
+- Toe Raises
+- Jump Rope
+- Figure-Four Stretch
+- Seated Figure-Four Stretch
+- Lying Figure-Four Stretch
+- Pigeon Pose
+- Half Pigeon
+- Reclining Pigeon
+- Hip External Rotation Stretch
+- 90/90 Hip Stretch
+- 90/90 Switches
+- Hip Flexor Stretch
+- Kneeling Hip Flexor Stretch
+- Couch Stretch
+- Butterfly Stretch
+- Frog Stretch
+- Deep Squat Stretch
+- World's Greatest Stretch
+- Standing Quad Stretch
+- Lying Quad Stretch
+- Kneeling Quad Stretch
+- Couch Stretch
+- Half-Kneeling Quad Stretch
+- Standing Hamstring Stretch
+- Seated Hamstring Stretch
+- Single-Leg Hamstring Stretch
+- Lying Hamstring Stretch
+- Supine Hamstring Stretch
+- Dynamic Hamstring Sweep
+- Downward Dog
+- Standing Calf Stretch
+- Wall Calf Stretch
+- Bent-Knee Calf Stretch
+- Straight-Knee Calf Stretch
+- Downward Dog Calf Stretch
+- Ankle Mobility Stretch
+- Knee-to-Wall Ankle Mobility
+- Heel Drop Stretch
+
+## Shoulders & Arms (242)
+
+- Arm Circles – Forward
+- Arm Circles – Backward
+- Shoulder Rolls
+- Shoulder Shrugs
+- Shoulder Rotations
+- Arm Swings
+- Cross-Body Arm Swings
+- Overhead Arm Reach
+- Wall Slides
+- Scapular Retractions
+- Scapular Push-ups
+- Band Pull-Aparts
+- Resistance Band External Rotations
+- Resistance Band Internal Rotations
+- Shoulder Pass-Throughs
+- Wrist Circles
+- Wrist Flexion and Extension
+- Elbow Rotations
+- Light Dumbbell Shoulder Press
+- Light Dumbbell Lateral Raise
+- Light Biceps Curl
+- Light Triceps Extension
+- Front Raises
+- Dumbbell Front Raises
+- Barbell Front Raises
+- Cable Front Raises
+- Alternating Front Raises
+- Single-Arm Front Raises
+- Plate Front Raises
+- Front Raise Hold
+- Arnold Press
+- Lateral Raises
+- Dumbbell Lateral Raises
+- Cable Lateral Raises
+- Single-Arm Cable Lateral Raises
+- Machine Lateral Raises
+- Leaning Lateral Raises
+- Seated Lateral Raises
+- Bent-Arm Lateral Raises
+- Lateral Raise Pulses
+- Partial Lateral Raises
+- Reverse Fly
+- Dumbbell Reverse Fly
+- Bent-Over Reverse Fly
+- Seated Reverse Fly
+- Cable Reverse Fly
+- Single-Arm Cable Reverse Fly
+- Rear Delt Fly Machine
+- Reverse Pec Deck
+- Rear Delt Row
+- Face Pull
+- High Cable Face Pull
+- Band Face Pull
+- Prone Y Raises
+- Prone T Raises
+- Prone W Raises
+- Standing Shoulder Press
+- Seated Shoulder Press
+- Dumbbell Shoulder Press
+- Barbell Shoulder Press
+- Overhead Press
+- Military Press
+- Arnold Press
+- Machine Shoulder Press
+- Smith Machine Shoulder Press
+- Single-Arm Dumbbell Shoulder Press
+- Single-Arm Landmine Press
+- Push Press
+- Z Press
+- Pike Push-ups
+- Elevated Pike Push-ups
+- Handstand Push-ups
+- Assisted Handstand Push-ups
+- Dumbbell Neutral-Grip Press
+- Dumbbell Shrugs
+- Barbell Shrugs
+- Smith Machine Shrugs
+- Cable Shrugs
+- Upright Rows
+- Dumbbell Upright Rows
+- Barbell Upright Rows
+- Cable Upright Rows
+- Farmer's Carry
+- Farmer's Walk
+- Overhead Carry
+- Bottoms-Up Kettlebell Carry
+- Scapular Pull-ups
+- Wall Handstand Hold
+- Shoulder Taps
+- Plank Shoulder Taps
+- Dumbbell Biceps Curl
+- Alternating Dumbbell Curl
+- Hammer Curl
+- Cross-Body Hammer Curl
+- Concentration Curl
+- Seated Dumbbell Curl
+- Incline Dumbbell Curl
+- Preacher Curl
+- Spider Curl
+- Zottman Curl
+- Reverse Dumbbell Curl
+- Supinated Curl
+- Single-Arm Curl
+- Dumbbell Drag Curl
+- Dumbbell 21s
+- Partial Biceps Curl
+- Biceps Curl Hold
+- Barbell & EZ Bar
+- Barbell Curl
+- EZ-Bar Curl
+- Wide-Grip Barbell Curl
+- Close-Grip Barbell Curl
+- Reverse Barbell Curl
+- Reverse EZ-Bar Curl
+- Preacher Barbell Curl
+- Preacher EZ-Bar Curl
+- Drag Curl
+- Cheat Curl
+- Strict Curl
+- Cable & Machines
+- Cable Biceps Curl
+- Standing Cable Curl
+- Single-Arm Cable Curl
+- Cable Hammer Curl
+- Rope Curl
+- High Cable Curl
+- Low Cable Curl
+- Bayesian Curl
+- Cable Preacher Curl
+- Machine Biceps Curl
+- Preacher Curl Machine
+- Assisted Biceps Curl
+- Chin-ups
+- Close-Grip Chin-ups
+- Underhand Inverted Rows
+- Towel Curls
+- Isometric Biceps Hold
+- Triceps Dips
+- Bench Dips
+- Chair Dips
+- Parallel Bar Dips
+- Assisted Dips
+- Close-Grip Push-ups
+- Diamond Push-ups
+- Narrow Push-ups
+- Bodyweight Triceps Extensions
+- Incline Triceps Push-ups
+- Reverse Plank
+- Triceps Dip Hold
+- Dumbbell Triceps Extension
+- Overhead Dumbbell Triceps Extension
+- Single-Arm Overhead Extension
+- Seated Overhead Triceps Extension
+- Lying Triceps Extension
+- Dumbbell Skull Crushers
+- Incline Skull Crushers
+- Decline Skull Crushers
+- Dumbbell Kickbacks
+- Single-Arm Kickbacks
+- Neutral-Grip Triceps Press
+- Dumbbell Tate Press
+- Dumbbell Floor Triceps Press
+- Barbell & EZ Bar
+- Skull Crushers
+- EZ-Bar Skull Crushers
+- Barbell Skull Crushers
+- Close-Grip Bench Press
+- JM Press
+- Lying Triceps Extension
+- Overhead Barbell Triceps Extension
+- Overhead EZ-Bar Extension
+- Cable & Machines
+- Triceps Pushdown
+- Rope Pushdown
+- Straight-Bar Pushdown
+- V-Bar Pushdown
+- Reverse-Grip Pushdown
+- Single-Arm Pushdown
+- Cross-Body Cable Extension
+- Cable Kickback
+- Overhead Cable Triceps Extension
+- Rope Overhead Extension
+- Cable Skull Crushers
+- Triceps Extension Machine
+- Assisted Triceps Dip Machine
+- Wrist Curls
+- Reverse Wrist Curls
+- Dumbbell Wrist Curl
+- Barbell Wrist Curl
+- Cable Wrist Curl
+- Reverse Barbell Curl
+- Reverse Dumbbell Curl
+- Hammer Curl
+- Zottman Curl
+- Farmer's Carry
+- Farmer's Walk
+- Suitcase Carry
+- Plate Pinch Hold
+- Dead Hang
+- Active Hang
+- Towel Hang
+- Wrist Roller
+- Finger Extensions
+- Grip Squeeze
+- Hand Gripper Hold
+- Shoulders
+- Cross-Body Shoulder Stretch
+- Standing Shoulder Stretch
+- Seated Shoulder Stretch
+- Rear Shoulder Stretch
+- Posterior Shoulder Stretch
+- Front Shoulder Stretch
+- Wall Shoulder Stretch
+- Doorway Shoulder Stretch
+- Overhead Shoulder Stretch
+- Eagle Arms Stretch
+- Thread the Needle
+- Child's Pose
+- Puppy Pose
+- Shoulder Wall Stretch
+- Sleeper Stretch
+- Biceps
+- Standing Biceps Stretch
+- Wall Biceps Stretch
+- Doorway Biceps Stretch
+- Extended Arm Biceps Stretch
+- Biceps Wall Stretch
+- Triceps
+- Overhead Triceps Stretch
+- Single-Arm Triceps Stretch
+- Standing Triceps Stretch
+- Cross-Body Triceps Stretch
+- Forearms & Wrists
+- Wrist Flexor Stretch
+- Wrist Extensor Stretch
+- Reverse Prayer Stretch
+- Prayer Stretch
+- Palm Stretch
+- Finger Stretch
+- Forearm Wall Stretch
+- Wrist Extension Stretch
+- Wrist Flexion Stretch
+
+## Upper Body (151)
+
+- Jumping Jacks
+- Marching in Place
+- Jogging in Place
+- High Knees
+- Arm Circles
+- Shoulder Rolls
+- Arm Swings
+- Cross-Body Arm Swings
+- Torso Rotations
+- Standing Side Bends
+- Chest Openers
+- Wall Slides
+- Scapular Push-ups
+- Inchworm
+- Inchworm to Push-up
+- World's Greatest Stretch
+- Cat-Cow
+- Thread the Needle
+- Band Pull-Aparts
+- Resistance Band Rows
+- Plank Shoulder Taps
+- Downward Dog to Plank
+- Light Push-ups
+- Prone Swimmers
+- Bent-Over Y Raises
+- Push-ups
+- Knee Push-ups
+- Incline Push-ups
+- Decline Push-ups
+- Diamond Push-ups
+- Wide Push-ups
+- Close-Grip Push-ups
+- Archer Push-ups
+- Explosive Push-ups
+- Bench Press
+- Incline Bench Press
+- Decline Bench Press
+- Dumbbell Bench Press
+- Incline Dumbbell Press
+- Dumbbell Floor Press
+- Chest Press Machine
+- Dumbbell Shoulder Press
+- Arnold Press
+- Military Press
+- Push Press
+- Pike Push-ups
+- Dips
+- Bench Dips
+- Triceps Dips
+- Triceps Pushdown
+- Overhead Triceps Extension
+- Cable Chest Press
+- Pull-ups
+- Chin-ups
+- Assisted Pull-ups
+- Inverted Rows
+- Australian Pull-ups
+- Lat Pulldown
+- Wide-Grip Lat Pulldown
+- Close-Grip Lat Pulldown
+- Seated Cable Row
+- Single-Arm Cable Row
+- Dumbbell Row
+- Single-Arm Dumbbell Row
+- Bent-Over Barbell Row
+- T-Bar Row
+- Chest-Supported Row
+- Face Pull
+- Reverse Fly
+- Rear Delt Fly
+- Cable Reverse Fly
+- Band Pull-Aparts
+- Straight-Arm Pulldown
+- Dumbbell Pullover
+- Barbell Shrugs
+- Dumbbell Shrugs
+- Biceps Curl
+- Dumbbell Curl
+- Hammer Curl
+- Concentration Curl
+- Preacher Curl
+- Cable Curl
+- Barbell Curl
+- EZ-Bar Curl
+- Reverse Curl
+- Triceps Extension
+- Triceps Pushdown
+- Rope Pushdown
+- Skull Crushers
+- Dumbbell Kickbacks
+- Overhead Triceps Extension
+- Close-Grip Bench Press
+- Dips
+- Wrist Curls
+- Reverse Wrist Curls
+- Burpees
+- Half Burpees
+- Push-up Burpees
+- Squat Thrusts
+- Mountain Climbers
+- Cross-Body Mountain Climbers
+- Plank Shoulder Taps
+- Up-Down Plank
+- High-to-Low Plank
+- Bear Crawl
+- Crab Walk
+- Inchworm
+- Sprawls
+- Single-Arm Sprawls
+- Front-to-Side Jacks
+- Plank Jacks
+- Commando Plank
+- Renegade Rows
+- Alternating Renegade Rows
+- Man Makers
+- Battle Rope Waves
+- Battle Rope Slams
+- Medicine Ball Slams
+- Medicine Ball Chest Pass
+- Medicine Ball Push-ups
+- Doorway Chest Stretch
+- Wall Chest Stretch
+- Standing Chest Stretch
+- Cross-Body Shoulder Stretch
+- Rear Shoulder Stretch
+- Overhead Shoulder Stretch
+- Shoulder Wall Stretch
+- Eagle Arms Stretch
+- Sleeper Stretch
+- Overhead Triceps Stretch
+- Biceps Wall Stretch
+- Wrist Flexor Stretch
+- Wrist Extensor Stretch
+- Forearm Stretch
+- Child's Pose
+- Extended Child's Pose
+- Puppy Pose
+- Cobra Pose
+- Sphinx Pose
+- Downward Dog
+- Cat-Cow
+- Thread the Needle
+- Open Book Stretch
+- Seated Spinal Twist
+- Lat Stretch
+- Standing Lat Stretch
+- Hanging Lat Stretch
+- Upper Back Stretch
+- Seated Forward Fold
+- Hug Stretch
+- Spinal Twist
+
+
