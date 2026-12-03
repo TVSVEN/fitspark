@@ -303,3 +303,45 @@ test('accepts the local Vite development origin and rejects unrelated origins',a
   assert.equal(unrelated.status,403);
 });
 
+
+test('functional reviews keep same-name canonical variants separate', async t => {
+  const mock = await startYouTubeMock(t);
+  const token = 'functional-review-test-token';
+  const headers = { 'x-fitspark-review-token': token };
+  const exerciseName = 'T-Bar Row';
+  const videoId = 'AbCdEfGhI12';
+  const target = 'ex-1159e7ef449156';
+  const other = 'ex-343c0072c21138';
+  const endpoint = '/api/admin/exercise-videos';
+  const { base } = await startApp(t, {
+    FITSPARK_YOUTUBE_API_KEY: 'mock-key',
+    FITSPARK_YOUTUBE_API_BASE: mock.url,
+    FITSPARK_VIDEO_REVIEW_TOKEN: token,
+  }, { 't bar row': [{ videoId, title: 'T-Bar Row demo', archived: true, embeddingAvailable: true }] });
+  const queue = () => json(base, endpoint + '?queue=functional', { headers }).then(result => result.data.exercises);
+  const detail = id => json(base, '/api/exercises/' + id).then(result => result.data.video);
+  const update = body => json(base, endpoint, { method: 'PUT', headers, body: {
+    exerciseName, videoId, functionalExerciseId: target, ...body,
+  } });
+  const checks = Object.fromEntries(['exactExerciseMatch', 'equipmentVariation', 'humanInstructor',
+    'notAIGenerated', 'notShortForm', 'bodyMovementVisible', 'technique', 'embedPlayback', 'integrationPermitted'].map(key => [key, true]));
+
+  const variants = (await queue()).filter(item => item.name === exerciseName);
+  assert.deepEqual(new Set(variants.map(item => item.id)), new Set([target, other]));
+  assert.ok(variants.every(item => item.scopeLabel && item.candidates.some(candidate => candidate.videoId === videoId)));
+  assert.equal((await update({ verificationStatus: 'draft', contentReview: { technique: true } })).response.status, 200);
+  const afterDraft = await queue();
+  const draftFor = id => afterDraft.find(item => item.id === id).candidates.find(candidate => candidate.videoId === videoId).checks;
+  assert.deepEqual(draftFor(target), { technique: true });
+  assert.deepEqual(draftFor(other), {});
+  const staging = await json(base, endpoint, { method: 'POST', headers, body: {
+    exerciseName, functionalExerciseId: target, videoUrl: 'https://youtu.be/' + videoId, legacyRecovery: true,
+  } });
+  assert.equal(staging.response.status, 200);
+  assert.equal((await update({ verificationStatus: 'legacy', contentReview: { ...checks, notShortForm: false } })).response.status, 409);
+  assert.equal(await detail(target), null);
+  assert.equal((await update({ verificationStatus: 'legacy', contentReview: checks })).response.status, 200);
+  assert.equal((await detail(target)).videoId, videoId);
+  assert.equal(await detail(other), null);
+  assert.equal((await update({ verificationStatus: 'legacy', contentReview: checks })).response.status, 409);
+});

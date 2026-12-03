@@ -28,8 +28,9 @@ let exerciseIdentities = new Map();
 let searchExercises = createExerciseSearch([]);
 const exercisesByName = new Map();
 const exercisesById = new Map();
-let exerciseVideoDb = { byName: {} };
+let exerciseVideoDb = { byName: {}, byCanonicalId: {} };
 let archivedVideoCandidates = {};
+let functionalResearch = new Map();
 let youtubeQuota = { day: new Date().toISOString().slice(0,10), searchRequests: 0 };
 let persistChain = Promise.resolve();
 let exerciseVideoPersistChain = Promise.resolve();
@@ -80,12 +81,18 @@ async function loadStore() {
     exercisesByName.get(key).push(exercise);
     exercisesById.set(exercise.id, exercise);
   }
-  try { const parsed=JSON.parse(await readFile(exerciseVideoDbPath,'utf8'));exerciseVideoDb={byName:parsed.byName||{},equivalenceReviews:parsed.equivalenceReviews||[]}; }
+  try { const parsed=JSON.parse(await readFile(exerciseVideoDbPath,'utf8'));exerciseVideoDb={byName:parsed.byName||{},equivalenceReviews:parsed.equivalenceReviews||[],...(parsed.byCanonicalId ? {byCanonicalId:parsed.byCanonicalId} : {})}; }
   catch(e){if(e.code!=='ENOENT')throw e;await persistExerciseVideoDb();}
   try { const parsed=JSON.parse(await readFile(youtubeQuotaPath,'utf8'));if(parsed.day===youtubeQuotaDay())youtubeQuota={day:parsed.day,searchRequests:Number(parsed.searchRequests)||0}; }
   catch(e){if(e.code!=='ENOENT')throw e;}
   try { archivedVideoCandidates = JSON.parse(await readFile(join(dataDir, 'exercise-video-archive.json'), 'utf8')); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
+  try {
+    const report = JSON.parse(await readFile(join(root, 'reports', 'exercise-video-phase10.json'), 'utf8'));
+    functionalResearch = new Map(report.remaining.map(row => [row.id, row]));
+  } catch (error) {
+    if (error.code !== 'ENOENT') console.error('Saved video research could not be loaded:', error.message);
+  }
   let videoDbChanged=false;
   for(const item of exerciseCatalog){const key=exerciseVideoKey(item.name);if(!exerciseVideoDb.byName[key]){const context=exerciseVideoContext(item.name);exerciseVideoDb.byName[key]={exerciseName:item.name,exerciseId:context.exerciseIds[0]||item.id,exerciseIds:context.exerciseIds,exerciseCategory:context.category,equipmentGroup:context.equipmentGroup,exercisePhases:context.phases,phaseDurationMinSeconds:context.durationMinSeconds,phaseDurationMaxSeconds:context.durationMaxSeconds,candidateVideos:[],contentReview:Object.fromEntries(exerciseVideoReviewKeys.map(name=>[name,'pending'])),verificationStatus:'missing',approvalStatus:'missing',embeddingAvailabilityStatus:'not-checked',metadataVerified:false,reviewedBy:null,reviewedAt:null,lastVerificationDate:null,rejectionReason:null};videoDbChanged=true}}
   for(const record of Object.values(exerciseVideoDb.byName)){
@@ -199,6 +206,8 @@ function resolveExerciseVideo(record, phase) {
 function primaryVideoForExercise(exercise, phase) {
   if (!exercise) return null;
   const identity = exerciseIdentities.get(exercise.id);
+  const scoped = exerciseVideoDb.byCanonicalId?.[identity.representative.id];
+  if (scoped?.currentVideo) return resolveExerciseVideo(scoped, phase);
   const names = [...new Set([identity.representative.name, ...identity.aliases])];
   const videos = names.map(name => resolveExerciseVideo(sameExerciseVideoRecord(name), phase)).filter(Boolean);
   return videos.find(video => video.verificationStatus === 'approved') || videos[0] || null;
@@ -267,6 +276,67 @@ function pendingVideoCandidates(record) {
     && !hasFreshVideoMetadata(record.unavailableCandidates?.[item.videoId])
     && (!item.archived || item.embeddingAvailable === true))
     .sort((a,b)=>videoReviewPriority(record,b)-videoReviewPriority(record,a));
+}
+
+const functionalReviewChecks = ['exactExerciseMatch', 'equipmentVariation', 'humanInstructor', 'notAIGenerated',
+  'notShortForm', 'bodyMovementVisible', 'technique', 'embedPlayback', 'integrationPermitted'];
+const decisionCheckKeys = [...new Set([...exerciseVideoReviewKeys, ...functionalReviewChecks])];
+
+function functionalReviewTarget(identity) {
+  const exercise = identity.representative;
+  const records = identity.aliases.map(sameExerciseVideoRecord).filter(Boolean);
+  const shared = records.find(item => exercisesByName.get(exerciseVideoKey(item.exerciseName))
+    .every(match => exerciseIdentities.get(match.id) === identity));
+  const scoped = !shared;
+  const record = shared || exerciseVideoDb.byCanonicalId?.[exercise.id] || {
+    exerciseName: exercise.name, exerciseId: exercise.id, exercisePhases: [exercise.phase],
+    phaseDurationMaxSeconds: exerciseVideoDurationRange([exercise.phase]).maxSeconds, candidateVideos: []
+  };
+  return { record, scoped, records: scoped ? [...records, record] : records };
+}
+
+function persistFunctionalTarget(identity, target) {
+  if (!target?.scoped) return;
+  exerciseVideoDb.byCanonicalId ??= {};
+  exerciseVideoDb.byCanonicalId[identity.representative.id] = target.record;
+}
+
+function functionalReviewEntry(identity) {
+  const exercise = identity.representative;
+  if (primaryVideoForExercise(exercise)) return null;
+  const { record, records, scoped } = functionalReviewTarget(identity);
+  const candidates = new Map();
+  const add = (candidate, score) => {
+    const videoId = candidate.videoId || candidate.id;
+    if (!/^[\w-]{11}$/.test(videoId || '')
+      || /#shorts?\b|\breels?\b/i.test(candidate.title || '')
+      || candidate.automatedEvidence === 'Short/Reel label'
+      || candidate.automatedEvidence === 'Failed current public/embed metadata'
+      || records.some(item => item.candidateReviews?.[videoId])) return;
+    const existing = candidates.get(videoId);
+    if (existing && existing.score >= score) return;
+    candidates.set(videoId, {
+      videoId, score, title: candidate.title, channel: candidate.channel || (candidate.source === 'sitemap' ? 'Rehab My Patient' : candidate.source) || '',
+      watchUrl: 'https://www.youtube.com/watch?v=' + videoId,
+      embedUrl: 'https://www.youtube-nocookie.com/embed/' + videoId + '?rel=0&playsinline=1',
+      evidence: candidate.phase10Evidence || candidate.automatedEvidence || '',
+      checks: record?.reviewDrafts?.[videoId] || {},
+      freshLegacyMetadata: record.candidateVideos.some(item => item.videoId === videoId && item.legacyRecovery && hasFreshVideoMetadata(item))
+    });
+  };
+  const research = functionalResearch.get(exercise.id);
+  for (const candidate of research?.discovered || []) add(candidate, candidate.score === 1 ? 30 : 10);
+  for (const candidate of research?.leads || []) add(candidate, candidate.automatedEvidence?.startsWith('Embed advanced') ? 28 : 15);
+  for (const item of records) {
+    for (const candidate of candidatesForReview(item)) {
+      if (!candidate.metadataUnavailable) add(candidate, 20 + videoReviewPriority(item, candidate)
+        + Number(candidate.legacyRecovery && hasFreshVideoMetadata(candidate) && item === record) * 40);
+    }
+  }
+  return { id: exercise.id, name: exercise.name, reviewName: record.exerciseName, equipment: exercise.equipmentGroup,
+    scopeLabel: scoped ? [exercise.equipmentGroup, exercise.section, exercise.id].filter(Boolean).join(' · ') : null,
+    description: exercise.description, instructions: exercise.instructions, aliases: identity.aliases,
+    candidates: [...candidates.values()].sort((a, b) => b.score - a.score) };
 }
 
 function videoReviewPriority(record, candidate) {
@@ -642,11 +712,24 @@ async function api(req,res,url) {
         v.exerciseName=catalogName;
         let parsed,id;try{parsed=new URL(v.videoUrl);const host=parsed.hostname.toLowerCase().replace(/^www\./,'');if(host==='youtu.be')id=parsed.pathname.split('/').filter(Boolean)[0];else if(host==='youtube.com'||host==='m.youtube.com'||host==='youtube-nocookie.com'){if(/^\/shorts\//i.test(parsed.pathname))return send(res,400,{error:'Shorts are not accepted. Enter a standard YouTube video URL.'});id=parsed.searchParams.get('v')||parsed.pathname.match(/^\/(?:embed|live)\/([\w-]{11})/)?.[1]}else return send(res,400,{error:'Enter a standard YouTube video URL.'})}catch{return send(res,400,{error:'Enter a valid YouTube video URL.'})}
         if(!/^[\w-]{11}$/.test(id||''))return send(res,400,{error:'The YouTube URL does not contain a valid video ID.'});
+        const identity = typeof v.functionalExerciseId === 'string' ? exerciseIdentities.get(v.functionalExerciseId) : null;
+        if (typeof v.functionalExerciseId === 'string') {
+          const entry = identity && functionalReviewEntry(identity);
+          if (!v.legacyRecovery || entry?.reviewName !== catalogName || !entry.candidates.some(item => item.videoId === id)) {
+            return send(res, 409, { error: 'This candidate is no longer pending for the selected canonical exercise.' });
+          }
+        }
         const ip=req.socket.remoteAddress||'unknown',recent=(gymSearchLimits.get(`youtube-manual:${ip}`)||[]).filter(time=>Date.now()-time<60_000);if(recent.length>=20)return send(res,429,{error:'Video metadata lookup limit reached. Wait a minute before trying again.'});recent.push(Date.now());gymSearchLimits.set(`youtube-manual:${ip}`,recent);
         try{
           const context=exerciseVideoContext(v.exerciseName),result=await exerciseVideoFinder.lookup(id,context,{legacyRecovery:v.legacyRecovery===true});if(!result.configured)return send(res,503,{error:'The YouTube Data API key is not configured on the FitSpark server.'});if(!result.candidate)return send(res,422,{error:result.unavailable?'YouTube could not find this video or it is unavailable.':'This video failed exercise match, phase duration, quality, language or embedding metadata checks.'});
-          const candidate = result.candidate, record = sameExerciseVideoRecord(v.exerciseName);
+          const target = identity && functionalReviewTarget(identity);
+          const entry = identity && functionalReviewEntry(identity);
+          if (identity && !entry?.candidates.some(item => item.videoId === id)) {
+            return send(res, 409, { error: 'This candidate has already been reviewed.' });
+          }
+          const candidate = result.candidate, record = target?.record || sameExerciseVideoRecord(v.exerciseName);
           stageExerciseVideoCandidates(record, [candidate]);
+          persistFunctionalTarget(identity, target);
           await persistExerciseVideoDb();
           return send(res, 200, { updated: [{ exerciseName: v.exerciseName, videoId: candidate.videoId,
             candidateCount: record.candidateVideos.length }], message: 'Candidate saved for manual review.' });
@@ -681,6 +764,10 @@ async function api(req,res,url) {
       }
     }
     if(req.method==='GET'){
+      if (url.searchParams.get('queue') === 'functional') {
+        const exercises = [...new Set(exerciseIdentities.values())].map(functionalReviewEntry).filter(Boolean);
+        return send(res, 200, { exercises });
+      }
       const exerciseNames = [...new Map(exerciseCatalog.map(item => [exerciseVideoKey(item.name), item.name])).values()];
       const priorities = videoReviewPriorities();
       const records = exerciseNames.map(name => {
@@ -724,24 +811,38 @@ async function api(req,res,url) {
     }
     if(req.method==='PUT'){
       const v = await body(req);
-      const record = sameExerciseVideoRecord(v.exerciseName);
+      const identity = typeof v.functionalExerciseId === 'string' ? exerciseIdentities.get(v.functionalExerciseId) : null;
+      const target = identity && functionalReviewTarget(identity);
+      const record = target?.record || sameExerciseVideoRecord(v.exerciseName);
       if (!record || !['approved', 'legacy', 'rejected', 'pending-review', 'draft'].includes(v.verificationStatus)) {
         return send(res, 400, { error: 'Provide a known exercise and valid candidate review status.' });
       }
       const id = v.videoId || record.videoId;
       if (!/^[\w-]{11}$/.test(id || '')) return send(res, 400, { error: 'Provide a valid candidate video ID.' });
+      let functionalCandidate;
+      if (typeof v.functionalExerciseId === 'string') {
+        const entry = identity && functionalReviewEntry(identity);
+        functionalCandidate = entry?.reviewName === v.exerciseName && entry?.candidates.find(item => item.videoId === id);
+        if (!functionalCandidate || !['draft', 'legacy', 'rejected'].includes(v.verificationStatus)) {
+          return send(res, 409, { error: 'This candidate is no longer pending for the selected canonical exercise.' });
+        }
+        if (v.verificationStatus === 'legacy' && !functionalReviewChecks.every(check => v.contentReview?.[check] === true)) {
+          return send(res, 409, { error: 'Complete every functional check before approving this demonstration.' });
+        }
+      }
       if (v.verificationStatus === 'draft') {
-        if (record.currentVideo?.videoId !== id && !candidatesForReview(record).some(item => item.videoId === id)) {
+        if (!functionalCandidate && record.currentVideo?.videoId !== id && !candidatesForReview(record).some(item => item.videoId === id)) {
           return send(res, 409, { error: 'Select a stored video for this exercise.' });
         }
         record.reviewDrafts ??= {};
-        record.reviewDrafts[id] = Object.fromEntries(exerciseVideoReviewKeys
+        record.reviewDrafts[id] = Object.fromEntries(decisionCheckKeys
           .filter(check => typeof v.contentReview?.[check] === 'boolean').map(check => [check, v.contentReview[check]]));
+        persistFunctionalTarget(identity, target);
         await persistExerciseVideoDb();
         return send(res, 200, { record });
       }
       const candidate = record.candidateVideos.find(item => item.videoId === id)
-        || (v.verificationStatus === 'rejected' ? archiveCandidatesFor(record.exerciseName).find(item => item.videoId === id) : null);
+        || (v.verificationStatus === 'rejected' ? functionalCandidate || archiveCandidatesFor(record.exerciseName).find(item => item.videoId === id) : null);
       const context = exerciseVideoContext(record.exerciseName);
       if (!candidate) return send(res, 409, { error: 'Select a stored candidate for this exercise.' });
       const now = new Date().toISOString();
@@ -799,10 +900,11 @@ async function api(req,res,url) {
       if (record.reviewDrafts) delete record.reviewDrafts[id];
       record.candidateReviews[id] = {
         verificationStatus: v.verificationStatus, reviewedAt: now,
-        checks: Object.fromEntries(exerciseVideoReviewKeys.filter(check => typeof v.contentReview?.[check] === 'boolean').map(check => [check, v.contentReview[check]])),
+        checks: Object.fromEntries(decisionCheckKeys.filter(check => typeof v.contentReview?.[check] === 'boolean').map(check => [check, v.contentReview[check]])),
         rejectionReason: v.verificationStatus === 'rejected' ? v.rejectionReason.trim().slice(0, 160) : null
       };
       record.lastVerificationDate = now;
+      persistFunctionalTarget(identity, target);
       await persistExerciseVideoDb();
       return send(res, 200, { record });
 

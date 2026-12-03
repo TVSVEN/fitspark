@@ -1,3 +1,4 @@
+import FunctionalVideoReview from './FunctionalVideoReview';
 import { ExerciseVideoAttribution } from './ExerciseVideoRows';
 import { useEffect, useMemo, useState } from 'react';
 import { BadgeCheck, ExternalLink, KeyRound, RefreshCw, ShieldCheck, Video } from 'lucide-react';
@@ -17,6 +18,7 @@ const priorityScore = (record: RecordItem) => (record.priority?.savedPlan || 0) 
 const legacyChecks = ['exactExerciseMatch', 'equipmentVariation', 'technique', 'embedPlayback'];
 
 export default function ExerciseVideoAdmin(){
+  const [functional, setFunctional] = useState(false);
   const [activeName,setActiveName]=useState('');
   const [priority,setPriority]=useState('all');
   const [showAlternatives,setShowAlternatives]=useState(false);
@@ -65,7 +67,7 @@ export default function ExerciseVideoAdmin(){
 
   useEffect(()=>{
     const onKey=(event:KeyboardEvent)=>{
-      if(!data||busy||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.repeat||
+      if(!data||functional||busy||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.repeat||
         (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.closest('input,textarea,select,button'))))return;
       if(event.key==='j'||event.key==='k'){
         const next=visibleRecords[index+(event.key==='j'?1:-1)];
@@ -120,6 +122,11 @@ export default function ExerciseVideoAdmin(){
   const equivalences = data?.equivalenceReviews || [];
   return <><div className="page-intro"><Eyebrow>PROTECTED ADMIN WORKSPACE</Eyebrow><h2>Exercise video review</h2><p>Watch each candidate and use the checklist before approval. Approved demonstrations then become the shared video in Exercise Library, Training Plan, Workout at Home, and Workout Session.</p></div>
     {!data?<section className="exercise-admin-gate"><KeyRound size={24}/><h3>Admin access</h3><p>The review token is sent only to FitSpark’s server and held in page memory. It is not saved in your browser.</p><label>Review token<input type="password" autoComplete="off" value={token} onChange={event=>setToken(event.target.value)} onKeyDown={event=>{if(event.key==='Enter'&&token)void load()}} placeholder="Paste FITSPARK_VIDEO_REVIEW_TOKEN"/></label><Button variant="lime" disabled={!token||busy} onClick={()=>void load()}>{busy?'Checking access…':'Open review queue'}</Button>{error&&<p className="form-error" role="alert">{error}</p>}</section>:<>
+      <div className="exercise-admin-toolbar">
+        <Button variant={functional ? 'lime' : 'outline'} onClick={() => setFunctional(true)}>Functional review</Button>
+        <Button variant={functional ? 'outline' : 'lime'} onClick={() => setFunctional(false)}>Professional and archive review</Button>
+      </div>
+      {functional ? <FunctionalVideoReview token={token}/> : <>
       <section className="exercise-admin-summary"><div><span>CATALOG</span><b>{data.uniqueExercises}</b><small>unique movements</small></div><div><span>APPROVED</span><b>{data.approvedVideos}</b><small>{data.coveragePercent}% coverage</small></div><div><span>AWAITING REVIEW</span><b>{pendingCount}</b><small>Watch and approve suitable candidates</small></div><div><span>MISSING DEMO</span><b>{missingCount}</b><small>{searchCount} queued for search</small></div><div className="exercise-admin-summary-action"><Button variant="outline" disabled={busy||refreshing||searchCount===0||Boolean(data.quota&&data.quota.searchesUsedToday>=data.quota.dailySearchLimit)} onClick={()=>void searchNextBatch()}><RefreshCw size={15}/>{refreshing?'Searching…':'Search next 12 missing'}</Button><small>{data.quota? `${Math.max(0,data.quota.dailySearchLimit-data.quota.searchesUsedToday)} searches remaining · ${data.quota.searchesUsedToday}/${data.quota.dailySearchLimit} used`:'Up to 12 searches per batch'} · resets midnight Pacific</small></div></section>
       <details><summary>Equivalent exercise mappings · {equivalences.length} reviewed · {equivalences.filter(pair=>pair.status==="shared").length} shared</summary><ul>{equivalences.map(pair=><li key={pair.nameA+pair.nameB}><b>{pair.nameA} / {pair.nameB}</b> · {pair.status} · {pair.reason}</li>)}</ul></details>
       <div className="exercise-admin-toolbar"><label className="search-field"><Video size={17}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder={scope==='pilot'?'Filter the 15-exercise pilot':'Search the exercise catalogue'}/></label><select value={scope} onChange={event=>setScope(event.target.value as 'pilot'|'all')}><option value="all">Entire catalog · {data.uniqueExercises}</option><option value="pilot">Pilot review · 15</option></select><select value={statusFilter} onChange={event=>setStatusFilter(event.target.value)}><option value="all">All statuses</option><option value="approved">Approved</option><option value="legacy">Legacy</option><option value="pending-review">Pending review</option><option value="rejected">Rejected</option><option value="missing">Missing</option><option value="archive-motion">Missing · archive motion review ({queueCount("archive-motion")})</option><option value="saved-motion">Missing · saved candidate review ({queueCount("saved-motion")})</option><option value="search-queue">Missing · new search queued ({searchCount})</option><option value="professional-review">Legacy · professional review ({queueCount("professional-review")})</option><option value="professional-replacement">Legacy · professional replacement ({queueCount("professional-replacement")})</option><option value="unavailable">Unavailable</option></select><select aria-label="Workout priority" value={priority} onChange={event=>setPriority(event.target.value)}><option value="all">All workout sources</option><option value="plan">Training Plan priority</option><option value="home">Home Workout priority</option></select><span>{data.approvedVideos} / {data.uniqueExercises} approved · {visibleRecords.length} shown</span></div>
@@ -154,6 +161,7 @@ export default function ExerciseVideoAdmin(){
         :<div className="exercise-admin-empty"><p>{record.verificationStatus==='missing'?'No candidate is stored for this exercise yet.':record.rejectionReason?`Rejected: ${record.rejectionReason}`:'No suitable demonstration is currently assigned.'}</p><label className="exercise-admin-manual-url-label">Enter a standard YouTube URL<input value={manualUrls[name]||''} onChange={event=>setManualUrls(current=>({...current,[name]:event.target.value}))} placeholder="https://www.youtube.com/watch?v=…"/></label><Button variant="outline" disabled={busy||!manualUrls[name]?.trim()} onClick={()=>void addManualUrl(name)}>Check video metadata</Button>{!record.currentVideo&&<Button variant="outline" disabled={busy||!manualUrls[name]?.trim()} onClick={()=>void addManualUrl(name,undefined,true)}>Check archived video</Button>}</div>}
       </article>})}</div>
       <p className="tiny-note">A title, thumbnail, channel name, duration, or embeddable flag alone never counts as content verification. Personally review the visuals, audio, language, technique, and FitSpark playback before approving.</p>
+      </>}
     </>}
   </>;
 }
