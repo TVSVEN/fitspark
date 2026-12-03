@@ -3431,7 +3431,44 @@
       ],
       "phaseDurationMinSeconds": 30,
       "phaseDurationMaxSeconds": 45,
-      "candidateVideos": [],
+      "candidateVideos": [
+        {
+          "provider": "youtube",
+          "videoId": "-CiWQ2IvY34",
+          "title": "The World's Greatest Stretch (Mobility Exercise) by Squat University",
+          "description": "A go-to stretch for opening up the hips & thoracic spine.\n\nGet my book on fixing injury here: \nhttps://www.amazon.com/Rebuilding-Milo-Foundation-Enhancing-Performance/dp/1628604220\n\nGet my book 'The Squat Bible' here: \nhttps://www.amazon.com/Squat-Bible-Ultimate-Mastering-Strength/dp/1540395421/\n\nGet my 13-Week Squat Program? https://marketplace.trainheroic.com/workout-plan/program/thomas-program-1641592726\n\nGet olympic weightlifting programming (part 1): \nhttps://marketplace.trainheroic.com/workout-plan/program/vaughn-program-1626381817?attrib=547878-aff-squatu\n\nGet olympic weightlifting programming (part 2): https://marketplace.trainheroic.com/workout-plan/program/vaughn-program-1627319357?attrib=547878-aff-squatu\n\nSubscribe to this channel here: https://tinyurl.com/y2eq7kpr\nRecommended products: https://squatuniversity.com/recommended-products/\n\nConnect with SquatUniversity: \nVisit the website: http://www.squatuniversity.com\nLike the Facebook page: https://www.facebook.com/SquatUnivers...\nFollow on Twitter: https://twitter.com/squatuniversity\nFollow on SnapChat: @aaronhorschig",
+          "channel": "Squat University",
+          "channelId": "UCyPYQTT20IgzVw92LDvtClw",
+          "publishedAt": "2016-07-19T23:05:03Z",
+          "duration": "PT43S",
+          "durationSeconds": 43,
+          "definition": "hd",
+          "language": "en",
+          "captionsAvailable": false,
+          "embeddingAvailable": true,
+          "privacyStatus": "public",
+          "regionRestricted": false,
+          "thumbnail": "https://i.ytimg.com/vi/-CiWQ2IvY34/maxresdefault.jpg",
+          "watchUrl": "https://www.youtube.com/watch?v=-CiWQ2IvY34",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/-CiWQ2IvY34?rel=0&cc_load_policy=1",
+          "metadataMatchScore": 1,
+          "metadataRetrievedAt": "2026-12-03T14:37:00.570Z",
+          "sourcePriority": "suggested-fitness-education-source",
+          "instructionalTitleCue": false,
+          "contentReviewStatus": "pending-manual-review",
+          "narrationVerificationStatus": "pending",
+          "backgroundMusicVerificationStatus": "pending",
+          "techniqueReviewStatus": "pending",
+          "instructionalQualityScore": null,
+          "exercisePhases": [
+            "warm-up",
+            "stretch"
+          ],
+          "durationMinSeconds": 30,
+          "durationMaxSeconds": 45,
+          "legacyRecovery": true
+        }
+      ],
       "contentReview": {
         "exactExerciseMatch": "pending",
         "humanInstructor": "pending",
@@ -3450,21 +3487,21 @@
         "durationAppropriate": "pending"
       },
       "videoProvider": "youtube",
-      "videoId": null,
-      "videoUrl": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
-      "videoTitle": null,
-      "source": null,
-      "duration": null,
-      "durationSeconds": null,
+      "videoId": "-CiWQ2IvY34",
+      "videoUrl": "https://www.youtube.com/watch?v=-CiWQ2IvY34",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/-CiWQ2IvY34?rel=0&playsinline=1",
+      "thumbnailUrl": "https://i.ytimg.com/vi/-CiWQ2IvY34/maxresdefault.jpg",
+      "videoTitle": "The World's Greatest Stretch (Mobility Exercise) by Squat University",
+      "source": "Squat University",
+      "duration": "PT43S",
+      "durationSeconds": 43,
       "backupVideo": null,
-      "verificationStatus": "missing",
-      "approvalStatus": "missing",
-      "metadataVerified": false,
-      "embeddingAvailabilityStatus": "unavailable",
+      "verificationStatus": "legacy",
+      "approvalStatus": "pending-manual-review",
+      "metadataVerified": true,
+      "embeddingAvailabilityStatus": "available",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-03T13:37:34.784Z",
+      "lastVerificationDate": "2026-12-03T14:37:00.813Z",
       "expiresAt": "2026-12-02T17:50:15.221Z",
       "videoLanguage": null,
       "rejectionReason": null,
@@ -3472,7 +3509,20 @@
       "alternativeVideo": null,
       "exerciseCategory": "Chest & Back, Lower Body, Upper Body, Legs, Common full-body warm-up & cool-down library",
       "equipmentGroup": "Glutes & Hips, Calves, General warm-ups",
-      "currentVideo": null,
+      "currentVideo": {
+        "provider": "youtube",
+        "videoId": "-CiWQ2IvY34",
+        "title": "The World's Greatest Stretch (Mobility Exercise) by Squat University",
+        "channel": "Squat University",
+        "duration": "PT43S",
+        "durationSeconds": 43,
+        "thumbnail": "https://i.ytimg.com/vi/-CiWQ2IvY34/maxresdefault.jpg",
+        "watchUrl": "https://www.youtube.com/watch?v=-CiWQ2IvY34",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/-CiWQ2IvY34?rel=0&playsinline=1",
+        "verificationStatus": "legacy",
+        "lastValidationDate": "2026-12-03T14:37:00.570Z",
+        "playbackVerifiedAt": "2026-12-03T14:37:00.813Z"
+      },
       "candidateReviews": {
         "7XheaZERvBQ": {
           "verificationStatus": "rejected",
@@ -3481,9 +3531,21 @@
             "exactExerciseMatch": false
           },
           "rejectionReason": "The clip is a parody and does not teach the movement."
+        },
+        "-CiWQ2IvY34": {
+          "verificationStatus": "legacy",
+          "reviewedAt": "2026-12-03T14:37:00.813Z",
+          "checks": {
+            "exactExerciseMatch": true,
+            "equipmentVariation": true,
+            "technique": true,
+            "embedPlayback": true
+          },
+          "rejectionReason": null
         }
       },
-      "lastSearchAt": "2026-12-03T13:37:34.784Z"
+      "lastSearchAt": "2026-12-03T13:37:34.784Z",
+      "metadataRetrievedAt": "2026-12-03T14:37:00.570Z"
     },
     "prone swimmers": {
       "exerciseId": "ex-b8a862faf30ca8",
@@ -3792,25 +3854,62 @@
       ],
       "exerciseName": "Cross-Body Shoulder Stretch",
       "videoProvider": "youtube",
-      "videoId": null,
-      "videoUrl": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
-      "videoTitle": null,
-      "source": null,
-      "duration": null,
+      "videoId": "h_5_0zAzU5Y",
+      "videoUrl": "https://www.youtube.com/watch?v=h_5_0zAzU5Y",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/h_5_0zAzU5Y?rel=0&playsinline=1",
+      "thumbnailUrl": "https://i.ytimg.com/vi/h_5_0zAzU5Y/maxresdefault.jpg",
+      "videoTitle": "Cross Body Shoulder Stretch | Static Stretching Series",
+      "source": "Your House Fitness",
+      "duration": "PT30S",
       "backupVideo": null,
-      "verificationStatus": "missing",
+      "verificationStatus": "legacy",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-03T13:37:32.987Z",
+      "lastVerificationDate": "2026-12-03T14:37:00.749Z",
       "expiresAt": "2026-12-02T17:40:01.900Z",
-      "durationSeconds": null,
+      "durationSeconds": 30,
       "exercisePhases": [
         "stretch",
         "warm-up"
       ],
       "phaseDurationMaxSeconds": 45,
-      "candidateVideos": [],
+      "candidateVideos": [
+        {
+          "provider": "youtube",
+          "videoId": "h_5_0zAzU5Y",
+          "title": "Cross Body Shoulder Stretch | Static Stretching Series",
+          "description": "How to Do a Cross Body Shoulder Stretch\n\nTo learn how to do the Cross Body Shoulder Stretch, follow the instructions below. \n\n1) Begin in a standing position. Take one arm and place it across your chest. \n\n2) Using your other hand, grab the outer forearm of the arm that’s across your body. Push that arm into your body to feel more of a stretch. \n\n3) Hold for 30 seconds. Repeat on the other arm. \n\n4) Make sure that your elbow remains at shoulder height during the stretch. \n\nYou have now learned how to perform the Cross Body Shoulder Stretch!\n\nNew tutorial: A Guide to the Cross Body Shoulder Stretch\nhttps://youtu.be/O5bFanxcpWE\n\nRead more about the Cross Body Shoulder Stretch: https://www.yourhousefitness.com/blog/exercise-tutorial-cross-body-shoulder-stretch\n\nAbout Static Stretching Article: https://www.yourhousefitness.com/blog/how-to-do-video-series-static-stretching\n\nCONNECT WITH US\n\nWebsite: https://www.yourhousefitness.com\nInstagram: http://instagram.com/yourhousefitness\nFacebook: http://www.facebook.com/yourhousefitness\nTwitter: https://twitter.com/yourhousefit ------------------------\nDISCLAIMER: The information provided in this video is for educational and informational purposes only and is not intended as medical advice. Before beginning any new exercise or recovery program, please consult with a qualified healthcare professional or physician, especially if you have a history of back, hip, or joint issues.\n\nBy performing any of the techniques shown in this video, you are doing so at your own risk. Your House Fitness will not be responsible or liable for any injury or harm you sustain as a result of this content. If you experience sharp pain, numbness, or dizziness, stop immediately and seek medical attention.",
+          "channel": "Your House Fitness",
+          "channelId": "UCAozZ42L83_EBPYO9QPa7vQ",
+          "publishedAt": "2021-02-25T20:15:26Z",
+          "duration": "PT30S",
+          "durationSeconds": 30,
+          "definition": "hd",
+          "language": "en",
+          "captionsAvailable": false,
+          "embeddingAvailable": true,
+          "privacyStatus": "public",
+          "regionRestricted": false,
+          "thumbnail": "https://i.ytimg.com/vi/h_5_0zAzU5Y/maxresdefault.jpg",
+          "watchUrl": "https://www.youtube.com/watch?v=h_5_0zAzU5Y",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/h_5_0zAzU5Y?rel=0&cc_load_policy=1",
+          "metadataMatchScore": 1,
+          "metadataRetrievedAt": "2026-12-03T14:37:00.326Z",
+          "sourcePriority": "standard-source",
+          "instructionalTitleCue": false,
+          "contentReviewStatus": "pending-manual-review",
+          "narrationVerificationStatus": "pending",
+          "backgroundMusicVerificationStatus": "pending",
+          "techniqueReviewStatus": "pending",
+          "instructionalQualityScore": null,
+          "exercisePhases": [
+            "stretch",
+            "warm-up"
+          ],
+          "durationMinSeconds": 30,
+          "durationMaxSeconds": 45,
+          "legacyRecovery": true
+        }
+      ],
       "contentReview": {
         "exactExerciseMatch": "pending",
         "humanInstructor": "pending",
@@ -3829,16 +3928,29 @@
         "durationAppropriate": "pending"
       },
       "rejectionReason": null,
-      "approvalStatus": "missing",
+      "approvalStatus": "pending-manual-review",
       "videoLanguage": null,
-      "metadataVerified": false,
-      "embeddingAvailabilityStatus": "unavailable",
+      "metadataVerified": true,
+      "embeddingAvailabilityStatus": "available",
       "instructionalQualityScore": null,
       "alternativeVideo": null,
       "phaseDurationMinSeconds": 30,
       "exerciseCategory": "Chest & Back, Shoulders & Arms, Upper Body, Common full-body warm-up & cool-down library",
       "equipmentGroup": "General cool-down stretches",
-      "currentVideo": null,
+      "currentVideo": {
+        "provider": "youtube",
+        "videoId": "h_5_0zAzU5Y",
+        "title": "Cross Body Shoulder Stretch | Static Stretching Series",
+        "channel": "Your House Fitness",
+        "duration": "PT30S",
+        "durationSeconds": 30,
+        "thumbnail": "https://i.ytimg.com/vi/h_5_0zAzU5Y/maxresdefault.jpg",
+        "watchUrl": "https://www.youtube.com/watch?v=h_5_0zAzU5Y",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/h_5_0zAzU5Y?rel=0&playsinline=1",
+        "verificationStatus": "legacy",
+        "lastValidationDate": "2026-12-03T14:37:00.326Z",
+        "playbackVerifiedAt": "2026-12-03T14:37:00.749Z"
+      },
       "candidateReviews": {
         "AjopJJb3aVM": {
           "verificationStatus": "rejected",
@@ -3847,9 +3959,21 @@
             "exactExerciseMatch": false
           },
           "rejectionReason": "The animation presents several stretches and does not clearly demonstrate the requested movement."
+        },
+        "h_5_0zAzU5Y": {
+          "verificationStatus": "legacy",
+          "reviewedAt": "2026-12-03T14:37:00.749Z",
+          "checks": {
+            "exactExerciseMatch": true,
+            "equipmentVariation": true,
+            "technique": true,
+            "embedPlayback": true
+          },
+          "rejectionReason": null
         }
       },
-      "lastSearchAt": "2026-12-03T13:37:32.987Z"
+      "lastSearchAt": "2026-12-03T13:37:32.987Z",
+      "metadataRetrievedAt": "2026-12-03T14:37:00.326Z"
     },
     "push ups": {
       "exerciseId": "ex-8ab8c9fb260294",
@@ -17511,24 +17635,60 @@
       ],
       "exerciseName": "Bent-Over Dumbbell Row",
       "videoProvider": "youtube",
-      "videoId": null,
-      "videoUrl": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
-      "videoTitle": null,
-      "source": null,
-      "duration": null,
+      "videoId": "knB5Q4FN4ck",
+      "videoUrl": "https://www.youtube.com/watch?v=knB5Q4FN4ck",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/knB5Q4FN4ck?rel=0&playsinline=1",
+      "thumbnailUrl": "https://i.ytimg.com/vi/knB5Q4FN4ck/maxresdefault.jpg",
+      "videoTitle": "Bent-Over Dumbbell Row",
+      "source": "Testosterone Nation",
+      "duration": "PT34S",
       "backupVideo": null,
-      "verificationStatus": "missing",
+      "verificationStatus": "legacy",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-02T13:35:07.087Z",
+      "lastVerificationDate": "2026-12-03T14:37:00.664Z",
       "expiresAt": "2026-12-02T17:39:55.087Z",
-      "durationSeconds": null,
+      "durationSeconds": 34,
       "exercisePhases": [
         "workout"
       ],
       "phaseDurationMaxSeconds": 90,
-      "candidateVideos": [],
+      "candidateVideos": [
+        {
+          "provider": "youtube",
+          "videoId": "knB5Q4FN4ck",
+          "title": "Bent-Over Dumbbell Row",
+          "description": "Working out from home? Assuming you don't have a workout bench at home, you have two options for dumbbell rows. One option is workout A the other you'll do for workout B.\n\nMake sure you maintain a neutral spine through the movement while allowing your shoulder blades to fully protract and retract through each rep.\n\n1. Find the right grip. Though underhand works, this may feel more natural with an overhand grip and dumbbells rotated about 45-degrees at the sides of your body. The weight sits closer to your center of gravity and you feel less lower back stress during your reps.\n\n2. Stand in the bottom position of a Romanian deadlift with a slight knee bend and tension in your hamstrings and glutes.\n\n3. Flex your abs and maintain a straight lower back. Allow the weight to descend close to your knees then row up and in toward your navel.\n\nDo 4 sets of 10-15. – Andrew Coates\n\n🚀 Coaching Forums https://forums.t-nation.com\n🚀 T Nation Site https://www.t-nation.com\n\n🥇 Best Workout Supplement https://biotest.t-nation.com/products/surge-workout-fuel\n🥇 Best Protein Powder https://biotest.t-nation.com/products/metabolic-drive-low-carb\n🥇 Best T-Booster https://biotest.t-nation.com/products/alpha-male\n🥇 Best Prostate Support Supplement https://biotest.t-nation.com/products/p-well\n🥇 Best Curcumin https://biotest.t-nation.com/products/curcumin\n🥇 Best Fish Oil https://biotest.t-nation.com/products/flameout\n🥇 Best Fat-Loss Supplement https://biotest.t-nation.com/products/hot-rox-extreme",
+          "channel": "Testosterone Nation",
+          "channelId": "UC6TRaqsCQQBI0QF6aSBz4nw",
+          "publishedAt": "2020-04-20T20:41:44Z",
+          "duration": "PT34S",
+          "durationSeconds": 34,
+          "definition": "hd",
+          "language": "en",
+          "captionsAvailable": false,
+          "embeddingAvailable": true,
+          "privacyStatus": "public",
+          "regionRestricted": false,
+          "thumbnail": "https://i.ytimg.com/vi/knB5Q4FN4ck/maxresdefault.jpg",
+          "watchUrl": "https://www.youtube.com/watch?v=knB5Q4FN4ck",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/knB5Q4FN4ck?rel=0&cc_load_policy=1",
+          "metadataMatchScore": 1,
+          "metadataRetrievedAt": "2026-12-03T14:36:59.948Z",
+          "sourcePriority": "standard-source",
+          "instructionalTitleCue": false,
+          "contentReviewStatus": "pending-manual-review",
+          "narrationVerificationStatus": "pending",
+          "backgroundMusicVerificationStatus": "pending",
+          "techniqueReviewStatus": "pending",
+          "instructionalQualityScore": null,
+          "exercisePhases": [
+            "workout"
+          ],
+          "durationMinSeconds": 30,
+          "durationMaxSeconds": 90,
+          "legacyRecovery": true
+        }
+      ],
       "contentReview": {
         "exactExerciseMatch": "pending",
         "humanInstructor": "pending",
@@ -17546,17 +17706,44 @@
         "equipmentVariation": "pending",
         "durationAppropriate": "pending"
       },
-      "approvalStatus": "missing",
+      "approvalStatus": "pending-manual-review",
       "videoLanguage": null,
-      "metadataVerified": false,
-      "embeddingAvailabilityStatus": "unavailable",
+      "metadataVerified": true,
+      "embeddingAvailabilityStatus": "available",
       "instructionalQualityScore": null,
       "alternativeVideo": null,
       "phaseDurationMinSeconds": 30,
       "rejectionReason": null,
       "exerciseCategory": "Chest & Back",
       "equipmentGroup": "Dumbbells",
-      "currentVideo": null
+      "currentVideo": {
+        "provider": "youtube",
+        "videoId": "knB5Q4FN4ck",
+        "title": "Bent-Over Dumbbell Row",
+        "channel": "Testosterone Nation",
+        "duration": "PT34S",
+        "durationSeconds": 34,
+        "thumbnail": "https://i.ytimg.com/vi/knB5Q4FN4ck/maxresdefault.jpg",
+        "watchUrl": "https://www.youtube.com/watch?v=knB5Q4FN4ck",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/knB5Q4FN4ck?rel=0&playsinline=1",
+        "verificationStatus": "legacy",
+        "lastValidationDate": "2026-12-03T14:36:59.948Z",
+        "playbackVerifiedAt": "2026-12-03T14:37:00.664Z"
+      },
+      "metadataRetrievedAt": "2026-12-03T14:36:59.948Z",
+      "candidateReviews": {
+        "knB5Q4FN4ck": {
+          "verificationStatus": "legacy",
+          "reviewedAt": "2026-12-03T14:37:00.664Z",
+          "checks": {
+            "exactExerciseMatch": true,
+            "equipmentVariation": true,
+            "technique": true,
+            "embedPlayback": true
+          },
+          "rejectionReason": null
+        }
+      }
     },
     "single arm dumbbell row": {
       "exerciseId": "ex-22de8ac6fb8ed7",
@@ -42168,19 +42355,19 @@
       ],
       "exerciseName": "Knee-to-Wall Ankle Mobility",
       "videoProvider": "youtube",
-      "videoId": null,
-      "videoUrl": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
-      "videoTitle": null,
-      "source": null,
-      "duration": null,
+      "videoId": "EjFesTySqNs",
+      "videoUrl": "https://www.youtube.com/watch?v=EjFesTySqNs",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/EjFesTySqNs?rel=0&playsinline=1",
+      "thumbnailUrl": "https://i.ytimg.com/vi/EjFesTySqNs/maxresdefault.jpg",
+      "videoTitle": "Ankle Dorsiflexion to Wall - Exercise Demonstration",
+      "source": "VTS Performance",
+      "duration": "PT35S",
       "backupVideo": null,
-      "verificationStatus": "pending-review",
+      "verificationStatus": "legacy",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-03T13:38:08.118Z",
+      "lastVerificationDate": "2026-12-03T14:39:25.043Z",
       "expiresAt": "2026-12-02T17:40:27.191Z",
-      "durationSeconds": null,
+      "durationSeconds": 35,
       "exercisePhases": [
         "stretch"
       ],
@@ -42219,6 +42406,41 @@
           ],
           "durationMinSeconds": 30,
           "durationMaxSeconds": 60
+        },
+        {
+          "provider": "youtube",
+          "videoId": "EjFesTySqNs",
+          "title": "Ankle Dorsiflexion to Wall - Exercise Demonstration",
+          "description": "Standing Ankle Dorsiflexion to Wall | Ankle Mobility & Knee Tracking | VTS\n\nThe standing ankle dorsiflexion to wall drill is a simple and effective way to improve ankle mobility while reinforcing proper knee alignment. This exercise helps increase dorsiflexion range of motion, which is essential for squatting, lunging, running, and jumping mechanics.\n\nStand facing a wall with one foot forward. Keep the entire front heel flat on the ground as you drive the knee toward the wall. The knee should track over the middle toes without collapsing inward. If you easily touch the wall, slide your foot slightly farther back to create more range demand. The goal is to reach the wall while maintaining heel contact and proper alignment.\n\nThis drill improves ankle mobility, supports knee stability, enhances lower body mechanics, and reduces compensatory movement patterns.\n\nDisclaimer: This video provides general exercise instruction and fitness education from a certified strength and conditioning specialist. It is not medical advice, physical therapy, diagnosis, or rehabilitation. If you are experiencing pain, have an injury, or a medical condition, consult a qualified healthcare provider before attempting these exercises. Always move within your limits and stop if pain occurs.\n\n#AnkleMobility #Dorsiflexion #MovementQuality #VTS #VirtualTrainingSystem #KneeTracking #FunctionalMovement #MobilityTraining",
+          "channel": "VTS Performance",
+          "channelId": "UCKQvNf1L5Lw2RYO7JtEHSNQ",
+          "publishedAt": "2026-02-22T04:28:22Z",
+          "duration": "PT35S",
+          "durationSeconds": 35,
+          "definition": "hd",
+          "language": "en",
+          "captionsAvailable": false,
+          "embeddingAvailable": true,
+          "privacyStatus": "public",
+          "regionRestricted": false,
+          "thumbnail": "https://i.ytimg.com/vi/EjFesTySqNs/maxresdefault.jpg",
+          "watchUrl": "https://www.youtube.com/watch?v=EjFesTySqNs",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/EjFesTySqNs?rel=0&cc_load_policy=1",
+          "metadataMatchScore": 0.875,
+          "metadataRetrievedAt": "2026-12-03T14:39:24.960Z",
+          "sourcePriority": "standard-source",
+          "instructionalTitleCue": true,
+          "contentReviewStatus": "pending-manual-review",
+          "narrationVerificationStatus": "pending",
+          "backgroundMusicVerificationStatus": "pending",
+          "techniqueReviewStatus": "pending",
+          "instructionalQualityScore": null,
+          "exercisePhases": [
+            "stretch"
+          ],
+          "durationMinSeconds": 30,
+          "durationMaxSeconds": 60,
+          "legacyRecovery": true
         }
       ],
       "contentReview": {
@@ -42241,15 +42463,42 @@
       "rejectionReason": null,
       "approvalStatus": "pending-manual-review",
       "videoLanguage": null,
-      "metadataVerified": false,
-      "embeddingAvailabilityStatus": "unavailable",
+      "metadataVerified": true,
+      "embeddingAvailabilityStatus": "available",
       "instructionalQualityScore": null,
       "alternativeVideo": null,
       "phaseDurationMinSeconds": 30,
       "exerciseCategory": "Lower Body",
       "equipmentGroup": "Calves & Ankles",
-      "currentVideo": null,
-      "lastSearchAt": "2026-12-03T13:38:08.118Z"
+      "currentVideo": {
+        "provider": "youtube",
+        "videoId": "EjFesTySqNs",
+        "title": "Ankle Dorsiflexion to Wall - Exercise Demonstration",
+        "channel": "VTS Performance",
+        "duration": "PT35S",
+        "durationSeconds": 35,
+        "thumbnail": "https://i.ytimg.com/vi/EjFesTySqNs/maxresdefault.jpg",
+        "watchUrl": "https://www.youtube.com/watch?v=EjFesTySqNs",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/EjFesTySqNs?rel=0&playsinline=1",
+        "verificationStatus": "legacy",
+        "lastValidationDate": "2026-12-03T14:39:24.960Z",
+        "playbackVerifiedAt": "2026-12-03T14:39:25.043Z"
+      },
+      "lastSearchAt": "2026-12-03T13:38:08.118Z",
+      "metadataRetrievedAt": "2026-12-03T14:39:24.960Z",
+      "candidateReviews": {
+        "EjFesTySqNs": {
+          "verificationStatus": "legacy",
+          "reviewedAt": "2026-12-03T14:39:25.043Z",
+          "checks": {
+            "exactExerciseMatch": true,
+            "equipmentVariation": true,
+            "technique": true,
+            "embedPlayback": true
+          },
+          "rejectionReason": null
+        }
+      }
     },
     "heel drop stretch": {
       "exerciseId": "ex-1bde97a3c7d9a3",
