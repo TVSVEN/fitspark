@@ -5526,7 +5526,43 @@
       ],
       "phaseDurationMinSeconds": 30,
       "phaseDurationMaxSeconds": 90,
-      "candidateVideos": [],
+      "candidateVideos": [
+        {
+          "provider": "youtube",
+          "videoId": "INdCOr0c_LI",
+          "title": "How to do Side Lying Leg Raises",
+          "description": "How to do Side Lying Leg Raises:\n\n1. Whichever side you choose to\n2. That side flat on the ground\n3. Have your feet together\n4. Keep your core tight\n5. Emphasize on the movement and take your time\n6. Instead of just going up and down\n7. Inhale on the way down\n8. Exhale on the way up",
+          "channel": "Rogith23",
+          "channelId": "UCHpvqkkcZuQw6r-K6PrXKbg",
+          "publishedAt": "2022-07-06T22:34:31Z",
+          "duration": "PT18S",
+          "durationSeconds": 18,
+          "definition": "hd",
+          "language": "en",
+          "captionsAvailable": false,
+          "embeddingAvailable": true,
+          "privacyStatus": "public",
+          "regionRestricted": false,
+          "thumbnail": "https://i.ytimg.com/vi/INdCOr0c_LI/maxresdefault.jpg",
+          "watchUrl": "https://www.youtube.com/watch?v=INdCOr0c_LI",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/INdCOr0c_LI?rel=0&cc_load_policy=1",
+          "metadataMatchScore": 1,
+          "metadataRetrievedAt": "2026-12-03T14:14:28.362Z",
+          "sourcePriority": "standard-source",
+          "instructionalTitleCue": true,
+          "contentReviewStatus": "pending-manual-review",
+          "narrationVerificationStatus": "pending",
+          "backgroundMusicVerificationStatus": "pending",
+          "techniqueReviewStatus": "pending",
+          "instructionalQualityScore": null,
+          "exercisePhases": [
+            "workout"
+          ],
+          "durationMinSeconds": 30,
+          "durationMaxSeconds": 90,
+          "legacyRecovery": true
+        }
+      ],
       "contentReview": {
         "exactExerciseMatch": "pending",
         "humanInstructor": "pending",
@@ -5545,21 +5581,21 @@
         "durationAppropriate": "pending"
       },
       "videoProvider": "youtube",
-      "videoId": null,
-      "videoUrl": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
-      "videoTitle": null,
-      "source": null,
-      "duration": null,
-      "durationSeconds": null,
+      "videoId": "INdCOr0c_LI",
+      "videoUrl": "https://www.youtube.com/watch?v=INdCOr0c_LI",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/INdCOr0c_LI?rel=0&playsinline=1",
+      "thumbnailUrl": "https://i.ytimg.com/vi/INdCOr0c_LI/maxresdefault.jpg",
+      "videoTitle": "How to do Side Lying Leg Raises",
+      "source": "Rogith23",
+      "duration": "PT18S",
+      "durationSeconds": 18,
       "backupVideo": null,
-      "verificationStatus": "missing",
-      "approvalStatus": "missing",
-      "metadataVerified": false,
-      "embeddingAvailabilityStatus": "unavailable",
+      "verificationStatus": "legacy",
+      "approvalStatus": "pending-manual-review",
+      "metadataVerified": true,
+      "embeddingAvailabilityStatus": "available",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-02T13:35:18.284Z",
+      "lastVerificationDate": "2026-12-03T14:14:28.878Z",
       "expiresAt": "2026-12-02T17:40:06.284Z",
       "videoLanguage": null,
       "rejectionReason": null,
@@ -5567,7 +5603,34 @@
       "alternativeVideo": null,
       "exerciseCategory": "Lower Body",
       "equipmentGroup": "Bodyweight",
-      "currentVideo": null
+      "currentVideo": {
+        "provider": "youtube",
+        "videoId": "INdCOr0c_LI",
+        "title": "How to do Side Lying Leg Raises",
+        "channel": "Rogith23",
+        "duration": "PT18S",
+        "durationSeconds": 18,
+        "thumbnail": "https://i.ytimg.com/vi/INdCOr0c_LI/maxresdefault.jpg",
+        "watchUrl": "https://www.youtube.com/watch?v=INdCOr0c_LI",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/INdCOr0c_LI?rel=0&playsinline=1",
+        "verificationStatus": "legacy",
+        "lastValidationDate": "2026-12-03T14:14:28.362Z",
+        "playbackVerifiedAt": "2026-12-03T14:14:28.878Z"
+      },
+      "metadataRetrievedAt": "2026-12-03T14:14:28.362Z",
+      "candidateReviews": {
+        "INdCOr0c_LI": {
+          "verificationStatus": "legacy",
+          "reviewedAt": "2026-12-03T14:14:28.878Z",
+          "checks": {
+            "exactExerciseMatch": true,
+            "equipmentVariation": true,
+            "technique": true,
+            "embedPlayback": true
+          },
+          "rejectionReason": null
+        }
+      }
     },
     "lateral band walks": {
       "exerciseId": "ex-679ef6ae0db25a",
@@ -28548,19 +28611,19 @@
       ],
       "exerciseName": "Wide-Stance Squat",
       "videoProvider": "youtube",
-      "videoId": null,
-      "videoUrl": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
-      "videoTitle": null,
-      "source": null,
-      "duration": null,
+      "videoId": "spTEel3M9qo",
+      "videoUrl": "https://www.youtube.com/watch?v=spTEel3M9qo",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/spTEel3M9qo?rel=0&playsinline=1",
+      "thumbnailUrl": "https://i.ytimg.com/vi/spTEel3M9qo/hqdefault.jpg",
+      "videoTitle": "Wide stance squat",
+      "source": "Dan Q | Train Like An Athlete",
+      "duration": "PT32S",
       "backupVideo": null,
-      "verificationStatus": "pending-review",
+      "verificationStatus": "legacy",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-03T13:37:54.023Z",
+      "lastVerificationDate": "2026-12-03T14:14:29.074Z",
       "expiresAt": "2026-12-02T17:40:09.348Z",
-      "durationSeconds": null,
+      "durationSeconds": 32,
       "exercisePhases": [
         "workout"
       ],
@@ -28586,7 +28649,7 @@
           "watchUrl": "https://www.youtube.com/watch?v=spTEel3M9qo",
           "embedUrl": "https://www.youtube-nocookie.com/embed/spTEel3M9qo?rel=0&cc_load_policy=1",
           "metadataMatchScore": 1,
-          "metadataRetrievedAt": "2026-12-03T13:37:54.022Z",
+          "metadataRetrievedAt": "2026-12-03T14:14:28.814Z",
           "sourcePriority": "standard-source",
           "instructionalTitleCue": false,
           "contentReviewStatus": "pending-manual-review",
@@ -28598,7 +28661,8 @@
             "workout"
           ],
           "durationMinSeconds": 30,
-          "durationMaxSeconds": 90
+          "durationMaxSeconds": 90,
+          "legacyRecovery": true
         }
       ],
       "contentReview": {
@@ -28621,14 +28685,27 @@
       "rejectionReason": null,
       "approvalStatus": "pending-manual-review",
       "videoLanguage": null,
-      "metadataVerified": false,
-      "embeddingAvailabilityStatus": "unavailable",
+      "metadataVerified": true,
+      "embeddingAvailabilityStatus": "available",
       "instructionalQualityScore": null,
       "alternativeVideo": null,
       "phaseDurationMinSeconds": 30,
       "exerciseCategory": "Lower Body, Legs",
       "equipmentGroup": "Squats",
-      "currentVideo": null,
+      "currentVideo": {
+        "provider": "youtube",
+        "videoId": "spTEel3M9qo",
+        "title": "Wide stance squat",
+        "channel": "Dan Q | Train Like An Athlete",
+        "duration": "PT32S",
+        "durationSeconds": 32,
+        "thumbnail": "https://i.ytimg.com/vi/spTEel3M9qo/hqdefault.jpg",
+        "watchUrl": "https://www.youtube.com/watch?v=spTEel3M9qo",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/spTEel3M9qo?rel=0&playsinline=1",
+        "verificationStatus": "legacy",
+        "lastValidationDate": "2026-12-03T14:14:28.814Z",
+        "playbackVerifiedAt": "2026-12-03T14:14:29.074Z"
+      },
       "candidateReviews": {
         "3c7LmiWblyg": {
           "verificationStatus": "rejected",
@@ -28637,9 +28714,21 @@
             "exactExerciseMatch": false
           },
           "rejectionReason": "Shows a barbell split-stance squat jump, with different stance and movement."
+        },
+        "spTEel3M9qo": {
+          "verificationStatus": "legacy",
+          "reviewedAt": "2026-12-03T14:14:29.074Z",
+          "checks": {
+            "exactExerciseMatch": true,
+            "equipmentVariation": true,
+            "technique": true,
+            "embedPlayback": true
+          },
+          "rejectionReason": null
         }
       },
-      "lastSearchAt": "2026-12-03T13:37:54.023Z"
+      "lastSearchAt": "2026-12-03T13:37:54.023Z",
+      "metadataRetrievedAt": "2026-12-03T14:14:28.814Z"
     },
     "narrow stance squat": {
       "exerciseId": "ex-14655226dbecd0",
@@ -35127,7 +35216,7 @@
       "backupVideo": null,
       "verificationStatus": "missing",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-02T13:35:28.879Z",
+      "lastVerificationDate": "2026-12-03T14:14:29.155Z",
       "expiresAt": "2026-12-02T17:40:16.879Z",
       "durationSeconds": null,
       "exercisePhases": [
@@ -35162,7 +35251,17 @@
       "phaseDurationMinSeconds": 30,
       "exerciseCategory": "Lower Body",
       "equipmentGroup": "Squats",
-      "currentVideo": null
+      "currentVideo": null,
+      "candidateReviews": {
+        "KZaCVtOPaB0": {
+          "verificationStatus": "rejected",
+          "reviewedAt": "2026-12-03T14:14:29.155Z",
+          "checks": {
+            "equipmentVariation": false
+          },
+          "rejectionReason": "The load is held in a goblet position rather than demonstrating the front-squat variation."
+        }
+      }
     },
     "goblet squats": {
       "exerciseId": "ex-ccedc16e12bcbb",
@@ -40021,24 +40120,60 @@
       ],
       "exerciseName": "Deep Squat Stretch",
       "videoProvider": "youtube",
-      "videoId": null,
-      "videoUrl": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
-      "videoTitle": null,
-      "source": null,
-      "duration": null,
+      "videoId": "d1NlGdk4US0",
+      "videoUrl": "https://www.youtube.com/watch?v=d1NlGdk4US0",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/d1NlGdk4US0?rel=0&playsinline=1",
+      "thumbnailUrl": "https://i.ytimg.com/vi/d1NlGdk4US0/maxresdefault.jpg",
+      "videoTitle": "Anyone can Deep Squat!",
+      "source": "MovementbyDavid",
+      "duration": "PT1M4S",
       "backupVideo": null,
-      "verificationStatus": "missing",
+      "verificationStatus": "legacy",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-02T13:35:37.725Z",
+      "lastVerificationDate": "2026-12-03T14:14:57.574Z",
       "expiresAt": "2026-12-02T17:40:25.725Z",
-      "durationSeconds": null,
+      "durationSeconds": 64,
       "exercisePhases": [
         "stretch"
       ],
       "phaseDurationMaxSeconds": 60,
-      "candidateVideos": [],
+      "candidateVideos": [
+        {
+          "provider": "youtube",
+          "videoId": "d1NlGdk4US0",
+          "title": "Anyone can Deep Squat!",
+          "description": "Anyone can Deep Squat! #stayflexy",
+          "channel": "MovementbyDavid",
+          "channelId": "UCM2ra7Od2jliHB9TLPKt76w",
+          "publishedAt": "2026-11-05T16:12:48Z",
+          "duration": "PT1M4S",
+          "durationSeconds": 64,
+          "definition": "hd",
+          "language": "en",
+          "captionsAvailable": false,
+          "embeddingAvailable": true,
+          "privacyStatus": "public",
+          "regionRestricted": false,
+          "thumbnail": "https://i.ytimg.com/vi/d1NlGdk4US0/maxresdefault.jpg",
+          "watchUrl": "https://www.youtube.com/watch?v=d1NlGdk4US0",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/d1NlGdk4US0?rel=0&cc_load_policy=1",
+          "metadataMatchScore": 0.6666666666666666,
+          "metadataRetrievedAt": "2026-12-03T14:14:57.511Z",
+          "sourcePriority": "standard-source",
+          "instructionalTitleCue": false,
+          "contentReviewStatus": "pending-manual-review",
+          "narrationVerificationStatus": "pending",
+          "backgroundMusicVerificationStatus": "pending",
+          "techniqueReviewStatus": "pending",
+          "instructionalQualityScore": null,
+          "exercisePhases": [
+            "stretch"
+          ],
+          "durationMinSeconds": 30,
+          "durationMaxSeconds": 60,
+          "legacyRecovery": true
+        }
+      ],
       "contentReview": {
         "exactExerciseMatch": "pending",
         "humanInstructor": "pending",
@@ -40057,16 +40192,43 @@
         "durationAppropriate": "pending"
       },
       "rejectionReason": null,
-      "approvalStatus": "missing",
+      "approvalStatus": "pending-manual-review",
       "videoLanguage": null,
-      "metadataVerified": false,
-      "embeddingAvailabilityStatus": "unavailable",
+      "metadataVerified": true,
+      "embeddingAvailabilityStatus": "available",
       "instructionalQualityScore": null,
       "alternativeVideo": null,
       "phaseDurationMinSeconds": 30,
       "exerciseCategory": "Lower Body",
       "equipmentGroup": "Glutes & Hips",
-      "currentVideo": null
+      "currentVideo": {
+        "provider": "youtube",
+        "videoId": "d1NlGdk4US0",
+        "title": "Anyone can Deep Squat!",
+        "channel": "MovementbyDavid",
+        "duration": "PT1M4S",
+        "durationSeconds": 64,
+        "thumbnail": "https://i.ytimg.com/vi/d1NlGdk4US0/maxresdefault.jpg",
+        "watchUrl": "https://www.youtube.com/watch?v=d1NlGdk4US0",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/d1NlGdk4US0?rel=0&playsinline=1",
+        "verificationStatus": "legacy",
+        "lastValidationDate": "2026-12-03T14:14:57.511Z",
+        "playbackVerifiedAt": "2026-12-03T14:14:57.574Z"
+      },
+      "metadataRetrievedAt": "2026-12-03T14:14:57.511Z",
+      "candidateReviews": {
+        "d1NlGdk4US0": {
+          "verificationStatus": "legacy",
+          "reviewedAt": "2026-12-03T14:14:57.574Z",
+          "checks": {
+            "exactExerciseMatch": true,
+            "equipmentVariation": true,
+            "technique": true,
+            "embedPlayback": true
+          },
+          "rejectionReason": null
+        }
+      }
     },
     "standing quad stretch": {
       "exerciseId": "ex-75e6a84b986265",
@@ -42490,7 +42652,7 @@
       "backupVideo": null,
       "verificationStatus": "missing",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-02T13:35:40.626Z",
+      "lastVerificationDate": "2026-12-03T14:14:29.120Z",
       "expiresAt": "2026-12-02T17:40:28.626Z",
       "durationSeconds": null,
       "exercisePhases": [
@@ -42525,7 +42687,17 @@
       "phaseDurationMinSeconds": 30,
       "exerciseCategory": "Shoulders & Arms",
       "equipmentGroup": "",
-      "currentVideo": null
+      "currentVideo": null,
+      "candidateReviews": {
+        "WfGzG6g1un0": {
+          "verificationStatus": "rejected",
+          "reviewedAt": "2026-12-03T14:14:29.120Z",
+          "checks": {
+            "exactExerciseMatch": false
+          },
+          "rejectionReason": "The demonstrator rotates the forearms outward against the band, demonstrating external rotation."
+        }
+      }
     },
     "shoulder pass throughs": {
       "exerciseId": "ex-e35b4a3a621e3e",
@@ -58454,24 +58626,60 @@
       ],
       "exerciseName": "Wrist Roller",
       "videoProvider": "youtube",
-      "videoId": null,
-      "videoUrl": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
-      "videoTitle": null,
-      "source": null,
-      "duration": null,
+      "videoId": "VPFQSgAiXco",
+      "videoUrl": "https://www.youtube.com/watch?v=VPFQSgAiXco",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/VPFQSgAiXco?rel=0&playsinline=1",
+      "thumbnailUrl": "https://i.ytimg.com/vi/VPFQSgAiXco/maxresdefault.jpg",
+      "videoTitle": "How To Do The WRIST ROLLER EXERCISE | Exercise Demonstration Video and Guide",
+      "source": "Live Lean TV Daily Exercises",
+      "duration": "PT37S",
       "backupVideo": null,
-      "verificationStatus": "missing",
+      "verificationStatus": "legacy",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-02T13:36:02.096Z",
+      "lastVerificationDate": "2026-12-03T14:14:28.934Z",
       "expiresAt": "2026-12-02T17:40:50.096Z",
-      "durationSeconds": null,
+      "durationSeconds": 37,
       "exercisePhases": [
         "workout"
       ],
       "phaseDurationMaxSeconds": 90,
-      "candidateVideos": [],
+      "candidateVideos": [
+        {
+          "provider": "youtube",
+          "videoId": "VPFQSgAiXco",
+          "title": "How To Do The WRIST ROLLER EXERCISE | Exercise Demonstration Video and Guide",
+          "description": "The Wrist Roller exercise is a fantastic move to build forearm strength. To get started:\n1. While standing, grip a wrist roller with an overhand grip, then extend your arms in front of you, so they are parallel to the floor.\n2. Flex and extend to rotate one wrist at a time as you roll the rope around the wrist roller to bring the weight up.\n3. Once the weight has reached the wrist roller, in a slow and controlled manner, reverse the movement by rotating your wrists downward, while keeping your arms extended and parallel to the floor. \n4. Repeat for reps.\n\nHere's a link to purchase a wrist roller from Amazon: https://www.liveleantv.com/wristroller\n\nDISCOVER THE WORKOUT PROGRAM SUITED FOR YOUR GOALS\r\nLive Lean Program Selector Quiz: http://www.liveleantv.com/quiz\r\n\r\nDon't forget to subscribe and check out our main channel: http://www.youtube.com/liveleantv\r\n\r\nFacebook: http://www.facebook.com/LiveLeanTV\r\nInstagram: http://www.instagram.com/LiveLeanTV\r\nTwitter: http://www.twitter.com/LiveLeanTV\r\nSnapchat: http://www.snapchat.com/add/LiveLeanTV",
+          "channel": "Live Lean TV Daily Exercises",
+          "channelId": "UCHcFIpm8rD9IrlDrw4Ted-Q",
+          "publishedAt": "2021-05-03T21:12:09Z",
+          "duration": "PT37S",
+          "durationSeconds": 37,
+          "definition": "hd",
+          "language": "en",
+          "captionsAvailable": false,
+          "embeddingAvailable": true,
+          "privacyStatus": "public",
+          "regionRestricted": false,
+          "thumbnail": "https://i.ytimg.com/vi/VPFQSgAiXco/maxresdefault.jpg",
+          "watchUrl": "https://www.youtube.com/watch?v=VPFQSgAiXco",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/VPFQSgAiXco?rel=0&cc_load_policy=1",
+          "metadataMatchScore": 1,
+          "metadataRetrievedAt": "2026-12-03T14:14:28.363Z",
+          "sourcePriority": "standard-source",
+          "instructionalTitleCue": true,
+          "contentReviewStatus": "pending-manual-review",
+          "narrationVerificationStatus": "pending",
+          "backgroundMusicVerificationStatus": "pending",
+          "techniqueReviewStatus": "pending",
+          "instructionalQualityScore": null,
+          "exercisePhases": [
+            "workout"
+          ],
+          "durationMinSeconds": 30,
+          "durationMaxSeconds": 90,
+          "legacyRecovery": true
+        }
+      ],
       "contentReview": {
         "exactExerciseMatch": "pending",
         "humanInstructor": "pending",
@@ -58489,17 +58697,44 @@
         "equipmentVariation": "pending",
         "durationAppropriate": "pending"
       },
-      "approvalStatus": "missing",
+      "approvalStatus": "pending-manual-review",
       "videoLanguage": null,
-      "metadataVerified": false,
-      "embeddingAvailabilityStatus": "unavailable",
+      "metadataVerified": true,
+      "embeddingAvailabilityStatus": "available",
       "instructionalQualityScore": null,
       "alternativeVideo": null,
       "phaseDurationMinSeconds": 30,
       "rejectionReason": null,
       "exerciseCategory": "Shoulders & Arms",
       "equipmentGroup": "",
-      "currentVideo": null
+      "currentVideo": {
+        "provider": "youtube",
+        "videoId": "VPFQSgAiXco",
+        "title": "How To Do The WRIST ROLLER EXERCISE | Exercise Demonstration Video and Guide",
+        "channel": "Live Lean TV Daily Exercises",
+        "duration": "PT37S",
+        "durationSeconds": 37,
+        "thumbnail": "https://i.ytimg.com/vi/VPFQSgAiXco/maxresdefault.jpg",
+        "watchUrl": "https://www.youtube.com/watch?v=VPFQSgAiXco",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/VPFQSgAiXco?rel=0&playsinline=1",
+        "verificationStatus": "legacy",
+        "lastValidationDate": "2026-12-03T14:14:28.363Z",
+        "playbackVerifiedAt": "2026-12-03T14:14:28.934Z"
+      },
+      "metadataRetrievedAt": "2026-12-03T14:14:28.363Z",
+      "candidateReviews": {
+        "VPFQSgAiXco": {
+          "verificationStatus": "legacy",
+          "reviewedAt": "2026-12-03T14:14:28.934Z",
+          "checks": {
+            "exactExerciseMatch": true,
+            "equipmentVariation": true,
+            "technique": true,
+            "embedPlayback": true
+          },
+          "rejectionReason": null
+        }
+      }
     },
     "finger extensions": {
       "exerciseId": "ex-92e9a8c2277124",
@@ -60295,19 +60530,19 @@
       ],
       "exerciseName": "Biceps Wall Stretch",
       "videoProvider": "youtube",
-      "videoId": null,
-      "videoUrl": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
-      "videoTitle": null,
-      "source": null,
-      "duration": null,
+      "videoId": "6YipJJ3i0As",
+      "videoUrl": "https://www.youtube.com/watch?v=6YipJJ3i0As",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/6YipJJ3i0As?rel=0&playsinline=1",
+      "thumbnailUrl": "https://i.ytimg.com/vi/6YipJJ3i0As/maxresdefault.jpg",
+      "videoTitle": "Brisbane Massage - Bicep Stretch on wall",
+      "source": "Knead Massage & Natural Therapies - Remedial Massage Brisbane",
+      "duration": "PT59S",
       "backupVideo": null,
-      "verificationStatus": "pending-review",
+      "verificationStatus": "legacy",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-03T13:37:56.677Z",
+      "lastVerificationDate": "2026-12-03T14:14:29.020Z",
       "expiresAt": "2026-12-02T17:40:51.617Z",
-      "durationSeconds": null,
+      "durationSeconds": 59,
       "exercisePhases": [
         "stretch"
       ],
@@ -60333,7 +60568,7 @@
           "watchUrl": "https://www.youtube.com/watch?v=6YipJJ3i0As",
           "embedUrl": "https://www.youtube-nocookie.com/embed/6YipJJ3i0As?rel=0&cc_load_policy=1",
           "metadataMatchScore": 1,
-          "metadataRetrievedAt": "2026-12-03T13:37:56.677Z",
+          "metadataRetrievedAt": "2026-12-03T14:14:28.654Z",
           "sourcePriority": "standard-source",
           "instructionalTitleCue": false,
           "contentReviewStatus": "pending-manual-review",
@@ -60345,7 +60580,8 @@
             "stretch"
           ],
           "durationMinSeconds": 30,
-          "durationMaxSeconds": 60
+          "durationMaxSeconds": 60,
+          "legacyRecovery": true
         },
         {
           "provider": "youtube",
@@ -60401,15 +60637,28 @@
       },
       "approvalStatus": "pending-manual-review",
       "videoLanguage": null,
-      "metadataVerified": false,
-      "embeddingAvailabilityStatus": "unavailable",
+      "metadataVerified": true,
+      "embeddingAvailabilityStatus": "available",
       "instructionalQualityScore": null,
       "alternativeVideo": null,
       "phaseDurationMinSeconds": 30,
       "rejectionReason": null,
       "exerciseCategory": "Shoulders & Arms, Upper Body",
       "equipmentGroup": "",
-      "currentVideo": null,
+      "currentVideo": {
+        "provider": "youtube",
+        "videoId": "6YipJJ3i0As",
+        "title": "Brisbane Massage - Bicep Stretch on wall",
+        "channel": "Knead Massage & Natural Therapies - Remedial Massage Brisbane",
+        "duration": "PT59S",
+        "durationSeconds": 59,
+        "thumbnail": "https://i.ytimg.com/vi/6YipJJ3i0As/maxresdefault.jpg",
+        "watchUrl": "https://www.youtube.com/watch?v=6YipJJ3i0As",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/6YipJJ3i0As?rel=0&playsinline=1",
+        "verificationStatus": "legacy",
+        "lastValidationDate": "2026-12-03T14:14:28.654Z",
+        "playbackVerifiedAt": "2026-12-03T14:14:29.020Z"
+      },
       "candidateReviews": {
         "mn2qfN6QRDk": {
           "verificationStatus": "rejected",
@@ -60418,9 +60667,21 @@
             "exactExerciseMatch": false
           },
           "rejectionReason": "The video shows the wall sleeper stretch, which is a shoulder rotation stretch."
+        },
+        "6YipJJ3i0As": {
+          "verificationStatus": "legacy",
+          "reviewedAt": "2026-12-03T14:14:29.020Z",
+          "checks": {
+            "exactExerciseMatch": true,
+            "equipmentVariation": true,
+            "technique": true,
+            "embedPlayback": true
+          },
+          "rejectionReason": null
         }
       },
-      "lastSearchAt": "2026-12-03T13:37:56.677Z"
+      "lastSearchAt": "2026-12-03T13:37:56.677Z",
+      "metadataRetrievedAt": "2026-12-03T14:14:28.654Z"
     },
     "triceps": {
       "exerciseId": "ex-927581d588c031",
@@ -62409,7 +62670,7 @@
       "backupVideo": null,
       "verificationStatus": "missing",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-02T13:36:06.812Z",
+      "lastVerificationDate": "2026-12-03T14:14:57.661Z",
       "expiresAt": "2026-12-02T17:40:54.812Z",
       "durationSeconds": null,
       "exercisePhases": [
@@ -62444,7 +62705,18 @@
       "phaseDurationMinSeconds": 30,
       "exerciseCategory": "Upper Body",
       "equipmentGroup": "",
-      "currentVideo": null
+      "currentVideo": null,
+      "candidateReviews": {
+        "X3Lict1J6bg": {
+          "verificationStatus": "rejected",
+          "reviewedAt": "2026-12-03T14:14:57.661Z",
+          "checks": {
+            "humanInstructor": false,
+            "notAIGenerated": false
+          },
+          "rejectionReason": "The embedded player discloses AI content and the clip shows a synthetic demonstrator."
+        }
+      }
     },
     "chest openers": {
       "exerciseId": "ex-0d9c12893c9161",
@@ -65003,19 +65275,19 @@
       ],
       "exerciseName": "Commando Plank",
       "videoProvider": "youtube",
-      "videoId": null,
-      "videoUrl": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
-      "videoTitle": null,
-      "source": null,
-      "duration": null,
+      "videoId": "hD0JzzfaXB4",
+      "videoUrl": "https://www.youtube.com/watch?v=hD0JzzfaXB4",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/hD0JzzfaXB4?rel=0&playsinline=1",
+      "thumbnailUrl": "https://i.ytimg.com/vi/hD0JzzfaXB4/maxresdefault.jpg",
+      "videoTitle": "How to setup, perform the Commando Plank",
+      "source": "AlphaFitCity.com",
+      "duration": "PT1M11S",
       "backupVideo": null,
-      "verificationStatus": "pending-review",
+      "verificationStatus": "legacy",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-03T13:37:41.225Z",
+      "lastVerificationDate": "2026-12-03T14:14:28.970Z",
       "expiresAt": "2026-12-02T17:40:59.320Z",
-      "durationSeconds": null,
+      "durationSeconds": 71,
       "exercisePhases": [
         "workout"
       ],
@@ -65109,7 +65381,7 @@
           "watchUrl": "https://www.youtube.com/watch?v=hD0JzzfaXB4",
           "embedUrl": "https://www.youtube-nocookie.com/embed/hD0JzzfaXB4?rel=0&cc_load_policy=1",
           "metadataMatchScore": 1,
-          "metadataRetrievedAt": "2026-12-03T13:37:41.224Z",
+          "metadataRetrievedAt": "2026-12-03T14:14:28.524Z",
           "sourcePriority": "standard-source",
           "instructionalTitleCue": true,
           "contentReviewStatus": "pending-manual-review",
@@ -65121,7 +65393,8 @@
             "workout"
           ],
           "durationMinSeconds": 30,
-          "durationMaxSeconds": 90
+          "durationMaxSeconds": 90,
+          "legacyRecovery": true
         },
         {
           "provider": "youtube",
@@ -65178,15 +65451,42 @@
       "rejectionReason": null,
       "approvalStatus": "pending-manual-review",
       "videoLanguage": null,
-      "metadataVerified": false,
-      "embeddingAvailabilityStatus": "unavailable",
+      "metadataVerified": true,
+      "embeddingAvailabilityStatus": "available",
       "instructionalQualityScore": null,
       "alternativeVideo": null,
       "phaseDurationMinSeconds": 30,
       "exerciseCategory": "Upper Body",
       "equipmentGroup": "",
-      "currentVideo": null,
-      "lastSearchAt": "2026-12-03T13:37:41.225Z"
+      "currentVideo": {
+        "provider": "youtube",
+        "videoId": "hD0JzzfaXB4",
+        "title": "How to setup, perform the Commando Plank",
+        "channel": "AlphaFitCity.com",
+        "duration": "PT1M11S",
+        "durationSeconds": 71,
+        "thumbnail": "https://i.ytimg.com/vi/hD0JzzfaXB4/maxresdefault.jpg",
+        "watchUrl": "https://www.youtube.com/watch?v=hD0JzzfaXB4",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/hD0JzzfaXB4?rel=0&playsinline=1",
+        "verificationStatus": "legacy",
+        "lastValidationDate": "2026-12-03T14:14:28.524Z",
+        "playbackVerifiedAt": "2026-12-03T14:14:28.970Z"
+      },
+      "lastSearchAt": "2026-12-03T13:37:41.225Z",
+      "metadataRetrievedAt": "2026-12-03T14:14:28.524Z",
+      "candidateReviews": {
+        "hD0JzzfaXB4": {
+          "verificationStatus": "legacy",
+          "reviewedAt": "2026-12-03T14:14:28.970Z",
+          "checks": {
+            "exactExerciseMatch": true,
+            "equipmentVariation": true,
+            "technique": true,
+            "embedPlayback": true
+          },
+          "rejectionReason": null
+        }
+      }
     },
     "renegade rows": {
       "exerciseId": "ex-d8667d800c43d0",
