@@ -2502,24 +2502,60 @@
       ],
       "exerciseName": "Scapular Push-ups",
       "videoProvider": "youtube",
-      "videoId": null,
-      "videoUrl": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
-      "videoTitle": null,
-      "source": null,
-      "duration": null,
+      "videoId": "S9NhochxIhY",
+      "videoUrl": "https://www.youtube.com/watch?v=S9NhochxIhY",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/S9NhochxIhY?rel=0&playsinline=1",
+      "thumbnailUrl": "https://i.ytimg.com/vi/S9NhochxIhY/maxresdefault.jpg",
+      "videoTitle": "Scapular Stabilization Serratus Push Ups",
+      "source": "Physical Therapy First",
+      "duration": "PT36S",
       "backupVideo": null,
-      "verificationStatus": "missing",
+      "verificationStatus": "legacy",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-03T13:37:53.031Z",
+      "lastVerificationDate": "2026-12-03T17:06:34.010Z",
       "expiresAt": "2026-12-02T20:03:41.637Z",
-      "durationSeconds": null,
+      "durationSeconds": 36,
       "exercisePhases": [
         "warm-up"
       ],
       "phaseDurationMaxSeconds": 45,
-      "candidateVideos": [],
+      "candidateVideos": [
+        {
+          "provider": "youtube",
+          "videoId": "S9NhochxIhY",
+          "title": "Scapular Stabilization Serratus Push Ups",
+          "description": "Physical Therapy First demonstration of Scapular Stabilization Serratus Push Ups\n\n🧾 What you’ll see\nA demonstration of Scapular Stabilization “Serratus Push Ups” (often called a push-up plus / scapular push-up). From a strong plank with elbows straight, the shoulder blades glide together and apart while the trunk stays braced—training the serratus anterior and shoulder-blade control.\n\nSetup\n• Start in a high plank on hands and toes (or modify on knees).\n• Hands under shoulders, fingers spread, elbows straight but not locked.\n• Feet hip-width apart for stability.\n• Head neutral, eyes down; ribs stacked over pelvis; core and glutes lightly engaged.\n\nMovement\n1) Scapular retraction (chest sinks slightly)\n   • Keep elbows straight.\n   • Let your shoulder blades gently move toward each other so your chest drops a small amount between the shoulders.\n   • Do NOT bend the elbows like a full push-up.\n\n2) Scapular protraction “plus” (push the floor away)\n   • Press the floor away through your palms to spread the shoulder blades apart.\n   • Your upper back rounds slightly as the shoulder blades glide forward.\n   • Maintain a straight line from head to heels (no low-back sag or hip pike).\n\n3) Repeat\n   • Move slowly and smoothly between retraction and protraction for the prescribed reps, breathing normally throughout.\n\nReset\n• Drop knees down to rest.\n• Shake out shoulders/wrists, re-set posture, then repeat as directed.\n\n🎯 Coaching cues\n• “Elbows stay straight—this is a shoulder blade drill, not a push-up.”\n• “Push the floor away at the top to feel the serratus.”\n• “Ribs down, glutes on—no sagging through the low back.”\n• “Neck long, shoulders away from ears.”\n\n💪 Why it helps\n• Improves serratus anterior activation and scapular control, supporting healthier shoulder mechanics and stability.\n• Useful for posture, overhead control, and shoulder rehab programs when prescribed by a clinician.\n\n📋 Dosage (general guideline)\n• Often 1–3 sets of 8–15 controlled reps, focusing on quality over speed.\n• Choose a range that stays comfortable and pain-limited.\n\n⬇️ Regressions\n• Perform on knees.\n• Reduce range of motion (smaller scapular glide).\n• Use an incline (hands on a bench or wall) if needed.\n\n⚡ Progressions\n• Narrow base of support (feet closer) while keeping control.\n• Add a brief hold at end-range protraction (“plus”) for 1–2 seconds.\n• Add a light resistance band around the upper back (only if cleared).\n\n❌ Common errors\n• Bending elbows and turning it into a full push-up.\n• Shrugging shoulders toward ears or tensing the neck.\n• Letting the low back sag or hips pike up.\n• Moving too fast or bouncing at end range.\n\n🚨 Disclaimer\nThis exercise demonstration and description are for general educational purposes only and are not a substitute for individualized evaluation or treatment. Stop if you experience sharp pain, dizziness, numbness/tingling, or worsening symptoms, and consult a licensed healthcare professional.\n\n\nhttps://physicaltherapyfirst.com",
+          "channel": "Physical Therapy First",
+          "channelId": "UCgGUNyIiXcUQZw77QLLjfdw",
+          "publishedAt": "2024-02-14T06:01:45Z",
+          "duration": "PT36S",
+          "durationSeconds": 36,
+          "definition": "hd",
+          "language": "en",
+          "captionsAvailable": false,
+          "embeddingAvailable": true,
+          "privacyStatus": "public",
+          "regionRestricted": false,
+          "thumbnail": "https://i.ytimg.com/vi/S9NhochxIhY/maxresdefault.jpg",
+          "watchUrl": "https://www.youtube.com/watch?v=S9NhochxIhY",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/S9NhochxIhY?rel=0&cc_load_policy=1",
+          "metadataMatchScore": 1,
+          "metadataRetrievedAt": "2026-12-03T17:06:33.623Z",
+          "sourcePriority": "standard-source",
+          "instructionalTitleCue": false,
+          "contentReviewStatus": "pending-manual-review",
+          "narrationVerificationStatus": "pending",
+          "backgroundMusicVerificationStatus": "pending",
+          "techniqueReviewStatus": "pending",
+          "instructionalQualityScore": null,
+          "exercisePhases": [
+            "warm-up"
+          ],
+          "durationMinSeconds": 30,
+          "durationMaxSeconds": 45,
+          "legacyRecovery": true
+        }
+      ],
       "contentReview": {
         "exactExerciseMatch": "pending",
         "humanInstructor": "pending",
@@ -2537,10 +2573,10 @@
         "equipmentVariation": "pending",
         "durationAppropriate": "pending"
       },
-      "approvalStatus": "missing",
+      "approvalStatus": "pending-manual-review",
       "videoLanguage": null,
-      "metadataVerified": false,
-      "embeddingAvailabilityStatus": "unavailable",
+      "metadataVerified": true,
+      "embeddingAvailabilityStatus": "available",
       "instructionalQualityScore": null,
       "alternativeVideo": null,
       "phaseDurationMinSeconds": 30,
@@ -2549,8 +2585,21 @@
       "equipmentGroup": "General warm-ups",
       "channelId": null,
       "definition": null,
-      "metadataRetrievedAt": null,
-      "currentVideo": null,
+      "metadataRetrievedAt": "2026-12-03T17:06:33.623Z",
+      "currentVideo": {
+        "provider": "youtube",
+        "videoId": "S9NhochxIhY",
+        "title": "Scapular Stabilization Serratus Push Ups",
+        "channel": "Physical Therapy First",
+        "duration": "PT36S",
+        "durationSeconds": 36,
+        "thumbnail": "https://i.ytimg.com/vi/S9NhochxIhY/maxresdefault.jpg",
+        "watchUrl": "https://www.youtube.com/watch?v=S9NhochxIhY",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/S9NhochxIhY?rel=0&playsinline=1",
+        "verificationStatus": "legacy",
+        "lastValidationDate": "2026-12-03T17:06:33.623Z",
+        "playbackVerifiedAt": "2026-12-03T17:06:34.010Z"
+      },
       "candidateReviews": {
         "JilBkjwhFHc": {
           "verificationStatus": "rejected",
@@ -2559,6 +2608,17 @@
             "exactExerciseMatch": false
           },
           "rejectionReason": "Demonstrates the wall-supported variation rather than the floor version."
+        },
+        "S9NhochxIhY": {
+          "verificationStatus": "legacy",
+          "reviewedAt": "2026-12-03T17:06:34.010Z",
+          "checks": {
+            "exactExerciseMatch": true,
+            "equipmentVariation": true,
+            "technique": true,
+            "embedPlayback": true
+          },
+          "rejectionReason": null
         }
       },
       "lastSearchAt": "2026-12-03T13:37:53.031Z"
