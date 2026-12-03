@@ -345,3 +345,40 @@ test('functional reviews keep same-name canonical variants separate', async t =>
   assert.equal(await detail(other), null);
   assert.equal((await update({ verificationStatus: 'legacy', contentReview: checks })).response.status, 409);
 });
+
+test('functional relevance distinguishes equipment, aliases, routines and uncertain evidence', async () => {
+  const { rankExerciseVideo } = await import('./exercise-video-relevance.mjs');
+  const arm = { name: 'Arm Swings', equipmentGroup: 'General warm-ups' };
+  const row = { name: 'Single-Arm Cable Row', equipmentGroup: 'Machines/Cables' };
+  assert.equal(rankExerciseVideo(arm, [], { title: 'Sandbag Training Exercises: Lunge and Single-arm Swing Shuffle', channel: 'Rehab My Patient' }).confidence, 'mismatch');
+  assert.equal(rankExerciseVideo(row, [], { title: 'Single Arm Dumbbell Row' }).confidence, 'mismatch');
+  assert.equal(rankExerciseVideo(row, ['One Arm Cable Row'], { title: 'One Arm Cable Row | Technique' }).confidence, 'high');
+  assert.equal(rankExerciseVideo(arm, [], { title: 'Full Body Workout Challenge With Arm Swings' }).confidence, 'possible');
+  assert.equal(rankExerciseVideo(arm, [], { title: 'Movement Basics', description: 'Arm swings are included.' }).confidence, 'possible');
+  assert.equal(rankExerciseVideo(arm, [], { title: 'Movement Basics' }).confidence, 'low');
+});
+
+test('functional manual submissions stage pending metadata without assigning a demonstration', async t => {
+  const mock = await startYouTubeMock(t);
+  const token = 'functional-submit-test';
+  const headers = { 'x-fitspark-review-token': token };
+  const {base} = await startApp(t, { FITSPARK_YOUTUBE_API_KEY: 'mock-key',
+    FITSPARK_YOUTUBE_API_BASE: mock.url, FITSPARK_VIDEO_REVIEW_TOKEN: token });
+  const path = '/api/admin/exercise-videos';
+  const id = 'ex-45b98628cd20c0';
+  const videoId = 'Replace001A';
+  const submit = (url, exercise = id) => json(base, path, { method: 'POST', headers, body: {
+    exerciseName: 'Arm Circles – Forward', functionalExerciseId: exercise,
+    videoUrl: url, legacyRecovery: true, submitFunctionalCandidate: true,
+  } });
+  assert.equal((await submit('https://www.youtube.com/shorts/' + videoId)).response.status, 400);
+  assert.equal((await submit('https://youtu.be/' + videoId, 'ex-1159e7ef449156')).response.status, 409);
+  assert.equal((await submit('https://youtu.be/' + videoId)).response.status, 200);
+  assert.equal((await submit('https://youtu.be/' + videoId)).response.status, 409);
+  const queue = await json(base, path + '?queue=functional', { headers });
+  const result = queue.data.exercises.find(exercise => exercise.id === id).candidates.find(candidate => candidate.videoId === videoId);
+  assert.equal(result.freshLegacyMetadata, true);
+  assert.deepEqual(result.checks, {});
+  assert.equal((await json(base, '/api/exercises/' + id)).data.video, null);
+  assert.equal(mock.counts.search, 0);
+});

@@ -1,3 +1,4 @@
+import { rankExerciseVideo, publisherTieBreak, videoConfidenceOrder } from './exercise-video-relevance.mjs';
 import { homeCategories, homeEquipment, selectHomeExercises } from '../../apps/web/src/lib/home-workout.mjs';
 import http from 'node:http';
 import { randomBytes, scrypt as scryptCb, timingSafeEqual, createHash } from 'node:crypto';
@@ -314,12 +315,16 @@ function functionalReviewEntry(identity) {
       || candidate.automatedEvidence === 'Failed current public/embed metadata'
       || records.some(item => item.candidateReviews?.[videoId])) return;
     const existing = candidates.get(videoId);
-    if (existing && existing.score >= score) return;
+    if (existing && existing.score >= score) {
+      existing.description ||= candidate.description;
+      existing.evidence ||= candidate.phase10Evidence || candidate.automatedEvidence;
+      return;
+    }
     candidates.set(videoId, {
-      videoId, score, title: candidate.title, channel: candidate.channel || (candidate.source === 'sitemap' ? 'Rehab My Patient' : candidate.source) || '',
+      videoId, score, title: candidate.title, description: candidate.description || existing?.description, channel: candidate.channel || (candidate.source === 'sitemap' ? 'Rehab My Patient' : candidate.source) || '',
       watchUrl: 'https://www.youtube.com/watch?v=' + videoId,
       embedUrl: 'https://www.youtube-nocookie.com/embed/' + videoId + '?rel=0&playsinline=1',
-      evidence: candidate.phase10Evidence || candidate.automatedEvidence || '',
+      evidence: candidate.phase10Evidence || candidate.automatedEvidence || existing?.evidence || '',
       checks: record?.reviewDrafts?.[videoId] || {},
       freshLegacyMetadata: record.candidateVideos.some(item => item.videoId === videoId && item.legacyRecovery && hasFreshVideoMetadata(item))
     });
@@ -336,7 +341,11 @@ function functionalReviewEntry(identity) {
   return { id: exercise.id, name: exercise.name, reviewName: record.exerciseName, equipment: exercise.equipmentGroup,
     scopeLabel: scoped ? [exercise.equipmentGroup, exercise.section, exercise.id].filter(Boolean).join(' · ') : null,
     description: exercise.description, instructions: exercise.instructions, aliases: identity.aliases,
-    candidates: [...candidates.values()].sort((a, b) => b.score - a.score) };
+    candidates: [...candidates.values()].map(({ description, ...candidate }) => ({
+      ...candidate, ...rankExerciseVideo(exercise, identity.aliases, { ...candidate, description })
+    })).sort((a, b) => videoConfidenceOrder.indexOf(a.confidence) - videoConfidenceOrder.indexOf(b.confidence)
+      || Number(b.exactTitle) - Number(a.exactTitle)
+      || publisherTieBreak(b.channel) - publisherTieBreak(a.channel) || b.score - a.score) };
 }
 
 function videoReviewPriority(record, candidate) {
@@ -713,9 +722,16 @@ async function api(req,res,url) {
         let parsed,id;try{parsed=new URL(v.videoUrl);const host=parsed.hostname.toLowerCase().replace(/^www\./,'');if(host==='youtu.be')id=parsed.pathname.split('/').filter(Boolean)[0];else if(host==='youtube.com'||host==='m.youtube.com'||host==='youtube-nocookie.com'){if(/^\/shorts\//i.test(parsed.pathname))return send(res,400,{error:'Shorts are not accepted. Enter a standard YouTube video URL.'});id=parsed.searchParams.get('v')||parsed.pathname.match(/^\/(?:embed|live)\/([\w-]{11})/)?.[1]}else return send(res,400,{error:'Enter a standard YouTube video URL.'})}catch{return send(res,400,{error:'Enter a valid YouTube video URL.'})}
         if(!/^[\w-]{11}$/.test(id||''))return send(res,400,{error:'The YouTube URL does not contain a valid video ID.'});
         const identity = typeof v.functionalExerciseId === 'string' ? exerciseIdentities.get(v.functionalExerciseId) : null;
-        if (typeof v.functionalExerciseId === 'string') {
+        const canStageFunctional = () => {
           const entry = identity && functionalReviewEntry(identity);
-          if (!v.legacyRecovery || entry?.reviewName !== catalogName || !entry.candidates.some(item => item.videoId === id)) {
+          if (!v.legacyRecovery || !entry || entry.reviewName !== catalogName) return false;
+          const alreadyPending = entry.candidates.some(item => item.videoId === id);
+          if (v.submitFunctionalCandidate !== true) return alreadyPending;
+          const { records } = functionalReviewTarget(identity);
+          return !alreadyPending && records.every(item => !item.candidateReviews?.[id]);
+        };
+        if (typeof v.functionalExerciseId === 'string') {
+          if (!canStageFunctional()) {
             return send(res, 409, { error: 'This candidate is no longer pending for the selected canonical exercise.' });
           }
         }
@@ -723,11 +739,13 @@ async function api(req,res,url) {
         try{
           const context=exerciseVideoContext(v.exerciseName),result=await exerciseVideoFinder.lookup(id,context,{legacyRecovery:v.legacyRecovery===true});if(!result.configured)return send(res,503,{error:'The YouTube Data API key is not configured on the FitSpark server.'});if(!result.candidate)return send(res,422,{error:result.unavailable?'YouTube could not find this video or it is unavailable.':'This video failed exercise match, phase duration, quality, language or embedding metadata checks.'});
           const target = identity && functionalReviewTarget(identity);
-          const entry = identity && functionalReviewEntry(identity);
-          if (identity && !entry?.candidates.some(item => item.videoId === id)) {
+          if (identity && !canStageFunctional()) {
             return send(res, 409, { error: 'This candidate has already been reviewed.' });
           }
           const candidate = result.candidate, record = target?.record || sameExerciseVideoRecord(v.exerciseName);
+          if (v.submitFunctionalCandidate === true && /#shorts?\b|\breels?\b/i.test(candidate.title || '')) {
+            return send(res, 422, { error: 'Submit a standard YouTube video outside Shorts and Reels.' });
+          }
           stageExerciseVideoCandidates(record, [candidate]);
           persistFunctionalTarget(identity, target);
           await persistExerciseVideoDb();

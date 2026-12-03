@@ -1,3 +1,4 @@
+import './functional-video-review.css';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../app/ui';
 import { api } from '../lib/api';
@@ -16,7 +17,10 @@ const checklist = [
 ] as const;
 
 type Checks = Record<string, boolean>;
+const confidenceLabels = { high: 'High-confidence match', possible: 'Possible match', low: 'Low-confidence match', mismatch: 'Clear mismatch' } as const;
 type Candidate = {
+  confidence: keyof typeof confidenceLabels;
+  explanation: string;
   videoId: string;
   title: string;
   channel: string;
@@ -53,6 +57,10 @@ export default function FunctionalVideoReview({ token }: { token: string }) {
       return [];
     }
   });
+  const [confidence, setConfidence] = useState<'default' | 'high' | 'mismatch'>('default');
+  const [compact, setCompact] = useState(false);
+  const [allMissing, setAllMissing] = useState(false);
+  const [manualUrl, setManualUrl] = useState('');
   const [showDeferred, setShowDeferred] = useState(false);
   const [preview, setPreview] = useState('');
   const [reason, setReason] = useState('');
@@ -73,10 +81,15 @@ export default function FunctionalVideoReview({ token }: { token: string }) {
     void load().catch(problem => setError(String(problem.message || problem))).finally(() => setBusy(false));
   }, [token]);
 
-  const ready = exercises.filter(item => item.candidates.length);
-  const queue = showDeferred ? ready : ready.filter(item => !deferred.includes(item.id));
+  function visibleCandidates(item: Exercise) {
+    return item.candidates.filter(video => confidence === 'default' ? video.confidence !== 'mismatch' : video.confidence === confidence);
+  }
+  const ready = exercises.filter(item => visibleCandidates(item).length);
+  const inView = allMissing ? exercises : ready;
+  const queue = showDeferred ? inView : inView.filter(item => !deferred.includes(item.id));
   const active = queue.find(item => item.id === activeId) || queue[0];
-  const candidate = active?.candidates.find(item => item.videoId === candidateId) || active?.candidates[0];
+  const options = active ? visibleCandidates(active) : [];
+  const candidate = options.find(item => item.videoId === candidateId) || options[0];
   const key = active && candidate ? active.id + ':' + candidate.videoId : '';
   const answers = drafts[key] ?? candidate?.checks ?? {};
   const complete = checklist.every(([check]) => answers[check] === true);
@@ -86,6 +99,7 @@ export default function FunctionalVideoReview({ token }: { token: string }) {
     setCandidateId(videoId);
     setPreview('');
     setReason('');
+    setManualUrl('');
   }
 
   function rememberDeferred(ids: string[]) {
@@ -150,7 +164,8 @@ export default function FunctionalVideoReview({ token }: { token: string }) {
       }
       await review(exercise, video, action, answers, reason);
       const updated = await load();
-      const remaining = action === 'rejected' && updated.find(item => item.id === exercise.id)?.candidates[0];
+      const updatedExercise = updated.find(item => item.id === exercise.id);
+      const remaining = action === 'rejected' && updatedExercise && visibleCandidates(updatedExercise)[0];
       if (remaining) select(exercise.id, remaining.videoId);
       else select(next?.id);
       if (action === 'legacy') {
@@ -164,6 +179,32 @@ export default function FunctionalVideoReview({ token }: { token: string }) {
       setStatus(action === 'legacy' ? 'Functional demonstration approved.' : 'Candidate rejected.');
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : 'Could not save this review.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function submitCandidate(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!active || !manualUrl.trim() || busy) return;
+    const exercise = active;
+    setBusy(true);
+    setError('');
+    setStatus('');
+    try {
+      const result = await api<{ updated: { videoId: string }[] }>(endpoint, {
+        method: 'POST', headers,
+        body: JSON.stringify({ exerciseName: exercise.reviewName, functionalExerciseId: exercise.id,
+          videoUrl: manualUrl.trim(), legacyRecovery: true, submitFunctionalCandidate: true }),
+      });
+      const videoId = result.updated[0].videoId;
+      const updated = await load();
+      const video = updated.find(item => item.id === exercise.id)?.candidates.find(item => item.videoId === videoId);
+      setConfidence(video?.confidence === 'mismatch' ? 'mismatch' : 'default');
+      select(exercise.id, videoId);
+      setStatus('Video added for human review.');
+    } catch (problem) {
+      setError(problem instanceof Error ? problem.message : 'Could not submit this video.');
     } finally {
       setBusy(false);
     }
@@ -185,10 +226,20 @@ export default function FunctionalVideoReview({ token }: { token: string }) {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  return <section aria-label="Functional review queue">
+  return <section aria-label="Functional review queue" className={compact ? 'functional-video-compact' : undefined}>
     <div className="exercise-admin-toolbar">
-      <span>{exercises.length} missing · {ready.length} ready for review · {ready.reduce((count, item) => count + item.candidates.length, 0)} reviewable assignments</span>
-      {queue.length > 0 && <label>Exercise <select value={active?.id} disabled={busy} onChange={event => select(event.target.value)}>
+      <span>{exercises.length} missing · {ready.length} ready for review · {ready.reduce((count, item) => count + visibleCandidates(item).length, 0)} assignments in this view</span>
+      <label>Candidate filter <select aria-label="Candidate filter" value={confidence} onChange={event => {
+        setConfidence(event.target.value as typeof confidence);
+        select(active?.id);
+      }}>
+        <option value="default">Review queue</option>
+        <option value="high">High-confidence candidates only</option>
+        <option value="mismatch">Archived clear mismatches</option>
+      </select></label>
+      <label><input type="checkbox" checked={compact} onChange={event => setCompact(event.target.checked)}/> Compact review</label>
+      <label><input type="checkbox" checked={allMissing} onChange={event => setAllMissing(event.target.checked)}/> Include exercises without candidates in this view</label>
+      {queue.length > 0 && <label>Exercise <select aria-label="Exercise" value={active?.id} disabled={busy} onChange={event => select(event.target.value)}>
         {queue.map(item => <option key={item.id} value={item.id}>{item.name}{item.scopeLabel ? ' · ' + item.scopeLabel : ''}</option>)}
       </select></label>}
       {ready.some(item => deferred.includes(item.id)) &&
@@ -203,21 +254,26 @@ export default function FunctionalVideoReview({ token }: { token: string }) {
     </div>
     {status && <p className="exercise-admin-notice" role="status">{status}</p>}
     {error && <p className="form-error exercise-admin-alert" role="alert">{error}</p>}
-    {active && candidate ? <article className="exercise-admin-card">
+    {active ? <article className="exercise-admin-card">
       <header><div><h3>{active.name}</h3><small>{active.scopeLabel || active.equipment || 'Equipment not specified in catalog'}</small></div></header>
       {active.description && <p>{active.description}</p>}
-      {active.instructions.length > 0 && <ol>{active.instructions.map((step, index) => <li key={index}>{step}</li>)}</ol>}
+      {active.instructions.length > 0 && <details open={!compact}><summary>Movement instructions</summary>
+        <ol>{active.instructions.map((step, index) => <li key={index}>{step}</li>)}</ol>
+      </details>}
       {active.aliases.length > 1 && <p>Also listed as {active.aliases.filter(alias => alias !== active.name).join(', ')}</p>}
+      {candidate ? <>
       <div className="exercise-admin-candidate-tools">
-        <label>Candidate <select value={candidate.videoId} disabled={busy} onChange={event => select(active.id, event.target.value)}>
-          {active.candidates.map(item => <option key={item.videoId} value={item.videoId}>{item.title}</option>)}
+        <label>Candidate <select aria-label="Candidate" value={candidate.videoId} disabled={busy} onChange={event => select(active.id, event.target.value)}>
+          {options.map(item => <option key={item.videoId} value={item.videoId}>{confidenceLabels[item.confidence]} · {item.title}</option>)}
         </select></label>
         <a ref={watchLink} href={candidate.watchUrl} target="_blank" rel="noreferrer">Watch on YouTube</a>
         <Button variant="outline" onClick={() => setPreview(preview === key ? '' : key)}>{preview === key ? 'Close preview' : 'Open FitSpark preview'}</Button>
         <ExerciseVideoAttribution channel={candidate.channel}/>
       </div>
+      <p><strong>{confidenceLabels[candidate.confidence]}</strong> · {candidate.explanation}</p>
       {candidate.channel && <p>{candidate.channel}</p>}
       {candidate.evidence && <p className="tiny-note">{candidate.evidence}</p>}
+      <div className="functional-video-content">
       {preview === key && <div className="exercise-admin-player"><iframe title={candidate.title}
         src={candidate.embedUrl} allow="autoplay; encrypted-media; picture-in-picture"
         referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/></div>}
@@ -228,6 +284,7 @@ export default function FunctionalVideoReview({ token }: { token: string }) {
           <span>{label}</span>
         </label>)}
       </fieldset>
+      </div>
       <div className="exercise-admin-actions">
         <Button variant="lime" disabled={busy || !complete} onClick={() => void act('legacy')}>Approve functional demo</Button>
         <Button variant="outline" disabled={busy} onClick={() => void act('skip')}>Skip for later</Button>
@@ -236,6 +293,12 @@ export default function FunctionalVideoReview({ token }: { token: string }) {
         <Button variant="outline" disabled={busy || !reason.trim()} onClick={() => void act('rejected')}>Reject candidate</Button>
       </div>
       <p className="tiny-note">W opens YouTube, A approves, R rejects, and S skips. Watch the movement on YouTube or in the preview, then confirm playback in FitSpark before approving.</p>
+      </> : <p>No candidates for this exercise in the current view.</p>}
+      <form className="exercise-admin-manual-url" onSubmit={submitCandidate}>
+        <label>Submit a YouTube video URL <input type="url" value={manualUrl}
+          placeholder="https://www.youtube.com/watch?v=…" onChange={event => setManualUrl(event.target.value)}/></label>
+        <Button type="submit" variant="outline" disabled={busy || !manualUrl.trim()}>Add for review</Button>
+      </form>
     </article> : <p>{busy ? 'Loading functional queue…' : 'No exercises with reviewable leads in this view.'}</p>}
   </section>;
 }

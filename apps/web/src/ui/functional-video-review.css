@@ -1,0 +1,34 @@
+.functional-video-content {
+  min-width: 0;
+}
+
+.functional-video-compact .exercise-admin-card {
+  gap: .65rem;
+}
+
+.functional-video-compact .exercise-admin-checklist label {
+  margin: .25rem 0;
+  padding: .3rem .5rem;
+}
+
+.functional-video-content .exercise-admin-player {
+  width: 100%;
+}
+
+.functional-video-compact .exercise-admin-checklist {
+  margin: 0;
+  padding: .5rem .75rem;
+}
+
+@media (min-width: 1050px) {
+  .functional-video-compact .functional-video-content:has(.exercise-admin-player) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+    gap: .75rem;
+  }
+
+  .functional-video-compact .exercise-admin-checklist {
+    min-width: 0;
+  }
+}
