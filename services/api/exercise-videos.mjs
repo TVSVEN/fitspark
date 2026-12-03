@@ -8,7 +8,7 @@ export function youtubeDurationSeconds(duration){
 }
 
 const normalizePhase=value=>/warm/i.test(String(value||''))?'warm-up':/stretch|cool/i.test(String(value||''))?'stretch':/workout|exercise/i.test(String(value||''))?'workout':'';
-const preferredInstructorSource=(channel,channelId,allowedChannelIds=new Set())=>allowedChannelIds.has(String(channelId||''))||/(scott\s*herman|muscle\s*(?:&|and)\s*strength|renaissance\s*periodization|jeff\s*nippard|athlean\s*x|jeremy\s*ethier|e3\s*rehab|squat\s*university|ace\s*fitness|nasm)/i.test(String(channel||''));
+const preferredInstructorSource=(channel,channelId,allowedChannelIds=new Set())=>allowedChannelIds.has(String(channelId||''))||/(scott\s*herman|muscle\s*(?:&|and)\s*strength|renaissance\s*periodization|jeff\s*nippard|athlean\s*x|jeremy\s*ethier|physiotutors|e3\s*rehab|squat\s*university|ace\s*fitness|nasm)/i.test(String(channel||''));
 const titleInstructionalCue=title=>/(how to|proper form|exercise demo|exercise tutorial|technique|form guide|correctly perform)/i.test(String(title||''));
 export function exerciseVideoCandidatePriority(channel,title){return (preferredInstructorSource(channel)?2:0)+(titleInstructionalCue(title)?1:0)}
 export function exerciseVideoDurationRange(phases=[]){
@@ -31,7 +31,7 @@ export function exerciseVideoMatchScore(exercise,title,description=''){
 const candidateIsEligible=(item,exercise)=>{
   const restriction=item?.contentDetails?.regionRestriction||{},allowed=restriction.allowed||[],blocked=restriction.blocked||[],length=youtubeDurationSeconds(item?.contentDetails?.duration);
   const language=String(item?.snippet?.defaultAudioLanguage||item?.snippet?.defaultLanguage||'').toLowerCase();
-  return Boolean(item?.status?.embeddable&&['public','unlisted'].includes(item.status?.privacyStatus)&&length>=30&&length<=(exercise.durationMaxSeconds||60)&&item?.contentDetails?.definition==='hd'&&exerciseVideoMatchScore(exercise,item.snippet?.title,'')>=.75&&!/(?:#shorts?\b|\bshorts?\b|\breels?\b|\bmontage\b|\bcompilation\b|\bfull\s+workout\b|\bworkout\s+music\b|\bmotivation(?:al)?\b|\breaction\b)/i.test(item.snippet?.title||'')&&!/(?:\bshorts?\b|\breels?\b|tiktok)/i.test(item.snippet?.channelTitle||'')&&(!language||language==='en'||language.startsWith('en-'))&&!blocked.includes('IN')&&(!allowed.length||allowed.includes('IN')));
+  return Boolean(item?.status?.embeddable&&['public','unlisted'].includes(item.status?.privacyStatus)&&length>=30&&length<=(exercise.durationMaxSeconds||60)&&item?.contentDetails?.definition==='hd'&&discoveryMatch(exercise,item.snippet?.title)>=.75&&!/(?:#shorts?\b|\bshorts?\b|\breels?\b|\bmontage\b|\bcompilation\b|\bfull\s+workout\b|\bworkout\s+music\b|\bmotivation(?:al)?\b|\breaction\b)/i.test(item.snippet?.title||'')&&!/(?:\bshorts?\b|\breels?\b|tiktok)/i.test(item.snippet?.channelTitle||'')&&(!language||language==='en'||language.startsWith('en-'))&&!blocked.includes('IN')&&(!allowed.length||allowed.includes('IN')));
 };
 
 export function redactVideoDescriptionContacts(description) {
@@ -58,53 +58,106 @@ const searchAliases = new Map([
   ['side-lying leg raises', ['side-lying hip abduction']],
   ['reverse leg curl', ['Nordic hamstring curl']],
   ['wall tibialis raises', ['wall-supported tibialis raise']],
-  ['wrist extensor stretch', ['forearm extensor stretch']]
+  ['wrist extensor stretch', ['forearm extensor stretch']],
+  ['commando plank', ['up down plank', 'plank up down']],
+  ['seated cable row', ['seated cable rowing']],
+  ['single-arm cable row', ['one-arm cable row', 'single arm cable row']],
+  ['prone y-t-w raises', ['prone y t w raises']]
 ]);
+
+export function discoveryMatch(exercise, title, description='') {
+  const names = [exercise.name, ...(searchAliases.get(exercise.name.toLowerCase()) || [])];
+  return Math.max(...names.map(name=>exerciseVideoMatchScore(name,title,description)));
+}
 
 export function exerciseVideoSearchQuery(exercise) {
   const name = exercise.name.replace(/["|]/g, ' ').trim();
-  const equipment = exercise.equipmentGroup && !/not specified/i.test(exercise.equipmentGroup) ? exercise.equipmentGroup : '';
+  const equipment = [...new Set(exercise.equipmentGroup?.match(/\b(?:barbell|dumbbells?|bench|cable|machine|resistance band|kettlebell|bodyweight)\b/gi) || [])].join(' ');
   const phase = exercise.phases?.includes('warm-up') ? 'warm-up' : exercise.phases?.includes('stretch') ? 'stretch' : '';
   const alternatives = searchAliases.get(name.toLowerCase()) || [];
-  const qualifiers = [equipment, phase, 'exercise technique tutorial English instructor', '-shorts'].filter(Boolean).join(' ');
+  if(exercise.searchStrategy==='instructional'){
+    return [name,...alternatives].map(term => `"${term}" ${equipment} proper form -shorts`.replace(/ +/g,' ')).join('|');
+  }
+  const qualifiers = [equipment, phase, 'exercise demonstration', '-shorts'].filter(Boolean).join(' ');
   return [name, ...alternatives].map(term => `"${term}" ${qualifiers}`).join('|');
 }
 
 export function createYouTubeVideoFinder({apiKey='',fetchImpl=fetch,baseUrl='https://www.googleapis.com/youtube/v3',ttlMs=24*60*60*1000,now=Date.now,candidateLimit=5,trustedChannelIds=[],beforeSearch=()=>{}}={}){
   const trustedIds=new Set(trustedChannelIds.map(value=>String(value).trim()).filter(Boolean));
-  const cache=new Map(),inFlight=new Map();
+  const cache=new Map(),inFlight=new Map(),metadata=new Map();
+  let uploadsCache;
   async function fetchJson(path,params){
     const url=new URL(`${baseUrl}/${path}`);for(const [key,value]of Object.entries({...params,key:apiKey}))url.searchParams.set(key,String(value));
     const response=await fetchImpl(url,{headers:{accept:'application/json'},signal:AbortSignal.timeout(12000)}),data=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(data.error?.message||`YouTube returned ${response.status}.`);return data;
   }
+  async function detailsFor(ids) {
+    const missing = ids.filter(id=>!(metadata.get(id)?.expiresAt > now()));
+    for(let offset=0;offset<missing.length;offset+=50){
+      const batch=missing.slice(offset,offset+50);
+      const result=await fetchJson('videos',{part:'snippet,status,contentDetails',id:batch.join(',')});
+      const found=new Map((result.items||[]).map(item=>[item.id,item]));
+      for(const id of batch)metadata.set(id,{item:found.get(id),expiresAt:now()+ttlMs});
+    }
+    const items=ids.map(id=>metadata.get(id)?.item).filter(Boolean);
+    while(metadata.size>1500)metadata.delete(metadata.keys().next().value);
+    return items;
+  }
+  async function preferredUploads() {
+    const ids=[...trustedIds].filter(id=>/^UC[\w-]{22}$/.test(id)).slice(0,8);
+    if(!ids.length)return [];
+    if(uploadsCache?.expiresAt>now())return uploadsCache.promise;
+    const promise=(async()=>{
+      const channels=await fetchJson('channels',{part:'contentDetails',id:ids.join(',')});
+      const lists=(channels.items||[]).map(item=>item.contentDetails?.relatedPlaylists?.uploads).filter(Boolean);
+      const pages=[];
+      for(const playlistId of new Set(lists))pages.push(await fetchJson('playlistItems',{part:'snippet,contentDetails',playlistId,maxResults:50}));
+      return pages.flatMap(page=>page.items||[]);
+    })();
+    uploadsCache={promise,expiresAt:now()+ttlMs};
+    return promise;
+  }
+  function rankedCandidates(items,exercise) {
+    const rejected = new Set(exercise.excludedVideoIds);
+    return items.filter(item=>!rejected.has(item.id)&&candidateIsEligible(item,exercise)).map(item=>({
+      item,score:discoveryMatch(exercise,item.snippet?.title,item.snippet?.description),
+      preferred:preferredInstructorSource(item.snippet?.channelTitle,item.snippet?.channelId,trustedIds),
+      instructional:titleInstructionalCue(item.snippet?.title)
+    })).sort((a,b)=>b.score-a.score||Number(b.preferred)-Number(a.preferred)||Number(b.instructional)-Number(a.instructional))
+      .slice(0,candidateLimit).map(entry=>toCandidate(entry.item,entry.score,exercise,trustedIds));
+  }
   async function find(exercises,{forceRefresh=false}={}){
     const items=exercises.map(item=>typeof item==='string'?{name:item}:item).filter(item=>item?.name&&String(item.name).trim()).map(item=>({...item,name:String(item.name).trim()}));
     const byName=new Map();for(const item of items){const key=item.name.toLowerCase(),existing=byName.get(key);if(existing){existing.phases=[...new Set([...(existing.phases||[]),...(item.phases||[]),...(item.phase?[item.phase]:[])])];existing.durationMaxSeconds=Math.min(existing.durationMaxSeconds||60,item.durationMaxSeconds||60)}else byName.set(key,{...item,phases:[...new Set([...(item.phases||[]),...(item.phase?[item.phase]:[])])]})}const unique=[...byName.values()];
     if(!apiKey)return {configured:false,videos:Object.fromEntries(unique.map(item=>[item.name,null])),candidates:Object.fromEntries(unique.map(item=>[item.name,[]]))};
-    if(forceRefresh)for(const item of unique)cache.delete(item.name.toLowerCase());
-    const missing=unique.filter(item=>{const entry=cache.get(item.name.toLowerCase());return !entry||entry.expiresAt<=now()});
+    const keyFor=item=>JSON.stringify([exerciseVideoSearchQuery(item),item.durationMaxSeconds,item.phases,item.excludedVideoIds]);
+    if(forceRefresh)for(const item of unique)cache.delete(keyFor(item));
+    const missing=unique.filter(item=>{const entry=cache.get(keyFor(item));return !entry||entry.expiresAt<=now()});
     for(const exercise of missing){
-      const key=exercise.name.toLowerCase();let work=inFlight.get(key);
+      const key=keyFor(exercise);let work=inFlight.get(key);
       if(!work){
         work=(async()=>{
           const query = exerciseVideoSearchQuery(exercise);
+          const uploads=await preferredUploads().catch(()=>[]);
+          const preferredIds=[...new Set(uploads.filter(item=>discoveryMatch(exercise,item.snippet?.title)>=.75)
+            .map(item=>item.contentDetails?.videoId).filter(id=>/^[\w-]{11}$/.test(id||'')))].slice(0,25);
+          const preferred=rankedCandidates(await detailsFor(preferredIds),exercise);
+          if(preferred.length)return preferred;
           await beforeSearch();
           const search=await fetchJson('search',{part:'snippet',q:query,type:'video',videoEmbeddable:'true',videoSyndicated:'true',videoDefinition:'high',videoDuration:'short',safeSearch:'strict',maxResults:50,relevanceLanguage:'en',regionCode:'IN'});
           const ids=[...new Set((search.items||[]).map(item=>item.id?.videoId).filter(id=>/^[\w-]{11}$/.test(id||'')))];
-          const details=ids.length?await fetchJson('videos',{part:'snippet,status,contentDetails',id:ids.join(',')}):{items:[]};
-          return (details.items||[]).filter(item=>candidateIsEligible(item,exercise)).map(item=>({item,score:exerciseVideoMatchScore(exercise,item.snippet?.title,item.snippet?.description),sourcePriority:preferredInstructorSource(item.snippet?.channelTitle,item.snippet?.channelId,trustedIds)?1:0,titlePriority:titleInstructionalCue(item.snippet?.title)?1:0})).filter(entry=>entry.score>=.75).sort((a,b)=>b.sourcePriority-a.sourcePriority||b.titlePriority-a.titlePriority||b.score-a.score||a.item.snippet.title.localeCompare(b.item.snippet.title)).slice(0,candidateLimit).map(entry=>toCandidate(entry.item,entry.score,exercise,trustedIds));
+          return rankedCandidates(await detailsFor(ids),exercise);
         })();inFlight.set(key,work);
       }
       try{const found=await work;cache.set(key,{value:found,expiresAt:now()+(found.length?ttlMs:Math.min(ttlMs,10*60*1000))})}
       finally{inFlight.delete(key)}
     }
-    const candidates=Object.fromEntries(unique.map(item=>[item.name,cache.get(item.name.toLowerCase())?.value||[]]));
+    const candidates=Object.fromEntries(unique.map(item=>[item.name,cache.get(keyFor(item))?.value||[]]));
     return {configured:true,candidates,videos:Object.fromEntries(unique.map(item=>[item.name,candidates[item.name][0]||null]))};
   }
   function evaluateLookup(item, exercise, legacyRecovery) {
     if(!item)return {configured:true,candidate:null,unavailable:true};
-    const score=exerciseVideoMatchScore(exercise,item.snippet?.title,item.snippet?.description);
+    const score=discoveryMatch(exercise,item.snippet?.title,item.snippet?.description);
     const region=item.contentDetails?.regionRestriction;
     const eligible=legacyRecovery
       ? item.status?.privacyStatus==='public' && item.status.embeddable===true

@@ -5,7 +5,7 @@ import { promisify } from 'node:util';
 import { readFile, mkdir, rename, writeFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createYouTubeVideoFinder, exerciseVideoSearchQuery, exerciseVideoDurationRange, exerciseVideoMatchScore, youtubeDurationSeconds } from './exercise-videos.mjs';
+import { createYouTubeVideoFinder, discoveryMatch, exerciseVideoSearchQuery, exerciseVideoDurationRange, exerciseVideoMatchScore, youtubeDurationSeconds } from './exercise-videos.mjs';
 import { createGymPlaceSearch } from './gym-places.mjs';
 import { catalogIdentities, createExerciseSearch } from './exercise-search.mjs';
 import { canonicalExerciseKey, canonicalExerciseList, canonicalExerciseName } from '../../apps/web/src/lib/exercise-identity.mjs';
@@ -130,7 +130,8 @@ function exerciseVideoContext(name,requestedPhase=''){
 }
 function usableExerciseVideoCandidate(name,item,context,record){
   const length=youtubeDurationSeconds(item?.duration);
-  return /^[\w-]{11}$/.test(item?.videoId || '')&&length>=context.durationMinSeconds&&length<=context.durationMaxSeconds&&item?.embeddingAvailable===true&&exerciseVideoMatchScore(name,item?.title,'')>=.75&&!/(?:#shorts?\b|\bshorts?\b|\breels?\b|tiktok)/i.test(`${item?.title||''} ${item?.channel||''}`)&&!(record?.verificationStatus==='rejected'&&item?.videoId===record.videoId);
+  const match = record ? exerciseVideoMatchScore(name,item?.title) : discoveryMatch(context,item?.title);
+  return /^[\w-]{11}$/.test(item?.videoId || '')&&length>=context.durationMinSeconds&&length<=context.durationMaxSeconds&&item?.embeddingAvailable===true&&match>=.75&&!/(?:#shorts?\b|\bshorts?\b|\breels?\b|tiktok)/i.test(`${item?.title||''} ${item?.channel||''}`)&&!(record?.verificationStatus==='rejected'&&item?.videoId===record.videoId);
 }
 function exerciseVideoResponse(item, verificationStatus) {
   if (!/^[\w-]{11}$/.test(item?.videoId || '')) return null;
@@ -206,7 +207,10 @@ function primaryVideoForExercise(exercise, phase) {
 function stageExerciseVideoCandidates(record, discovered) {
   const candidates = new Map((record.candidateVideos || []).map(item => [item.videoId, item]));
   for (const item of discovered) {
-    if (/^[\w-]{11}$/.test(item.videoId || '')) candidates.set(item.videoId, item);
+    if (/^[\w-]{11}$/.test(item.videoId || '')) {
+      candidates.set(item.videoId, item);
+      if(record.unavailableCandidates)delete record.unavailableCandidates[item.videoId];
+    }
   }
   record.candidateVideos = [...candidates.values()];
   record.lastVerificationDate = new Date().toISOString();
@@ -253,12 +257,14 @@ function candidatesForReview(record) {
   for (const candidate of record.candidateVideos) {
     options.set(candidate.videoId, { ...options.get(candidate.videoId), ...candidate });
   }
-  return [...options.values()];
+  return [...options.values()].map(item=>hasFreshVideoMetadata(record.unavailableCandidates?.[item.videoId])
+    ? {...item,metadataUnavailable:true} : item);
 }
 
 function pendingVideoCandidates(record) {
   return candidatesForReview(record).filter(item => item.videoId !== record.currentVideo?.videoId
     && !record.candidateReviews?.[item.videoId] && !['unavailable', 'player-error'].includes(item.playbackStatus)
+    && !hasFreshVideoMetadata(record.unavailableCandidates?.[item.videoId])
     && (!item.archived || item.embeddingAvailable === true))
     .sort((a,b)=>videoReviewPriority(record,b)-videoReviewPriority(record,a));
 }
@@ -288,10 +294,19 @@ function reliableVideoReviewChecks(record, candidate) {
   return inferred;
 }
 
+function videoSearchContext(record) {
+  return { ...exerciseVideoContext(record.exerciseName),
+    searchStrategy: record.lastSearchAt && record.lastSearchStrategy !== 'instructional' ? 'instructional' : 'standard',
+    excludedVideoIds: Object.entries(record.candidateReviews || {}).filter(([,review])=>review.rejectionReason).map(([id])=>id).sort()
+  };
+}
+
 async function researchVideoCandidates(record) {
-  const found = await exerciseVideoFinder.find([exerciseVideoContext(record.exerciseName)]);
+  const context = videoSearchContext(record);
+  const found = await exerciseVideoFinder.find([context]);
   stageExerciseVideoCandidates(record, found.candidates[record.exerciseName] || []);
   record.lastSearchAt = new Date().toISOString();
+  record.lastSearchStrategy = context.searchStrategy;
   await persistExerciseVideoDb();
 }
 
@@ -491,7 +506,7 @@ function nextVideoSearchAt(record) {
 async function api(req,res,url) {
   const path=url.pathname;
   if(req.method!=='GET'&&!checkOrigin(req))return send(res,403,{error:'Request origin rejected.'});
-  if(req.method==='GET'&&path==='/api/health')return send(res,200,{status:'ok',apiVersion:34,storage:'local-json-development',warning:'Not production storage',exerciseVideoProvider:'youtube',exerciseVideoConfigured:Boolean(process.env.FITSPARK_YOUTUBE_API_KEY),gymProvider:gymPlaceSearch.provider==='Google Maps Demo Key'?'google-maps-demo':'openstreetmap'});
+  if(req.method==='GET'&&path==='/api/health')return send(res,200,{status:'ok',apiVersion:35,storage:'local-json-development',warning:'Not production storage',exerciseVideoProvider:'youtube',exerciseVideoConfigured:Boolean(process.env.FITSPARK_YOUTUBE_API_KEY),gymProvider:gymPlaceSearch.provider==='Google Maps Demo Key'?'google-maps-demo':'openstreetmap'});
   if(req.method==='GET'&&path==='/api/gyms/status')return send(res,200,{configured:gymPlaceSearch.configured,provider:gymPlaceSearch.provider,message:process.env.FITSPARK_GOOGLE_PLACES_SERVER_KEY?'Google Maps Demo Key is active for prototype searches. Daily usage limits apply; no billing account is configured.':'Search uses community-mapped OpenStreetMap data. No API key or billing setup is required; coverage may be incomplete.'});
   if(req.method==='GET'&&path==='/api/gyms/search'){
     const ip=req.socket.remoteAddress||'unknown',now=Date.now(),recent=(gymSearchLimits.get(ip)||[]).filter(time=>now-time<60_000);
@@ -606,10 +621,16 @@ async function api(req,res,url) {
           if (!refreshed) return send(res, 503, {error:'The YouTube Data API key is not configured on the FitSpark server.'});
           const updated = refreshed.map(({candidate}, index) => {
             const { record,videoId } = pending[index];
-            if (candidate) stageExerciseVideoCandidates(record, [candidate]);
+            if (candidate) {
+              if(record.unavailableCandidates)delete record.unavailableCandidates[videoId];
+              if(v.checkAvailabilityOnly!==true)stageExerciseVideoCandidates(record, [candidate]);
+            } else {
+              record.unavailableCandidates ??= {};
+              record.unavailableCandidates[videoId] = {metadataRetrievedAt:new Date().toISOString()};
+            }
             return {exerciseName:record.exerciseName,videoId,available:Boolean(candidate)};
           });
-          if (updated.some(item => item.available)) await persistExerciseVideoDb();
+          if (updated.length) await persistExerciseVideoDb();
           return send(res, 200, {updated, reused:pairs.size-pending.length});
         } catch {
           return send(res, 502, {error:'YouTube metadata for the archive could not be refreshed.'});
@@ -682,7 +703,7 @@ async function api(req,res,url) {
           candidateVideos, suggestedChecks, priority: priorities.get(exerciseVideoKey(name)),
           recoveryQueue, professionalQueue, searchQueued, nextSearchAt: nextVideoSearchAt(record),
           pendingCandidateIds: pending.map(item => item.videoId),
-          searchQuery: searchQueued ? exerciseVideoSearchQuery(exerciseVideoContext(name)) : null };
+          searchQuery: searchQueued ? exerciseVideoSearchQuery(videoSearchContext(record)) : null };
       });
       const statusCounts = records.reduce((out, item) => {
         out[item.verificationStatus] = (out[item.verificationStatus] || 0) + 1;

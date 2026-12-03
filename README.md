@@ -99,3 +99,9 @@ Open the protected review page and use **Missing · archive motion review** or *
 Use **Legacy · professional review** for the installed demo and **Legacy · professional replacement** when its duration fails the phase limit. Record each check as **Pass**, **Fail**, or **Pending**, then select **Save review checks** to resume later. Select the installed video or an alternative from the candidate picker. **Approve video** requires all professional checks and eligible metadata. A saved draft leaves the installed video active.
 
 Expand **Equivalent exercise mappings** to see the saved pair decisions. Reopen or reload the review page after the midnight Pacific quota reset and select **Search next 12 missing** to resume the missing-video search queue.
+
+### Video discovery and review
+
+Set the optional `FITSPARK_TRUSTED_YOUTUBE_CHANNEL_IDS` in the local API environment to a comma-separated list of verified source channel IDs. FitSpark checks a bounded page of recent public uploads from those channels before spending a search request. Upload and video metadata are cached in memory. Saved leads, rejection decisions, search timestamps and the last query strategy survive a restart.
+
+The protected review screen shows the remaining search allowance and puts measured or reused checks in a collapsible section. A saved check can still be corrected. Full professional approval requires every check to pass.

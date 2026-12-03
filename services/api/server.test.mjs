@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
-import { exerciseVideoCandidatePriority, exerciseVideoDurationRange, exerciseVideoMatchScore, redactVideoDescriptionContacts, youtubeDurationSeconds } from './exercise-videos.mjs';
+import { createYouTubeVideoFinder, exerciseVideoCandidatePriority, exerciseVideoDurationRange, exerciseVideoMatchScore, exerciseVideoSearchQuery, redactVideoDescriptionContacts, youtubeDurationSeconds } from './exercise-videos.mjs';
 
 test('exercise video duration limits follow all applicable phases',()=>{
   assert.deepEqual(exerciseVideoDurationRange(['Warm-up']),{minSeconds:30,maxSeconds:45,phases:['warm-up']});
@@ -21,6 +21,34 @@ test('exercise video duration limits follow all applicable phases',()=>{
 });
 
 const project = fileURLToPath(new URL('../../', import.meta.url));
+test('video discovery reuses preferred-channel uploads and excludes rejected clips before spending a search slot',async()=>{
+  const calls=[];
+  const channel='UC'+'a'.repeat(22), videoId='12345678901';
+  const exercise={name:'Commando Plank',phases:['workout'],durationMaxSeconds:90};
+  const finder=createYouTubeVideoFinder({
+    apiKey:'fixture-key',trustedChannelIds:[channel],beforeSearch:()=>calls.push('reserve'),
+    fetchImpl:async url=>{
+      const type=url.pathname.split('/').at(-1);
+      calls.push(type);
+      const items={
+        channels:[{contentDetails:{relatedPlaylists:{uploads:'fixture-uploads'}}}],
+        playlistItems:[{snippet:{title:'Up down plank'},contentDetails:{videoId}}],
+        videos:[{id:videoId,snippet:{title:'Up down plank',channelId:channel},
+          contentDetails:{duration:'PT75S',definition:'hd'},status:{embeddable:true,privacyStatus:'public'}}],
+        search:[{id:{videoId}}]
+      }[type];
+      return new Response(JSON.stringify({items}));
+    }
+  });
+  const first=await finder.find([exercise]);
+  assert.equal(first.candidates[exercise.name][0].videoId,videoId);
+  assert.deepEqual(calls,['channels','playlistItems','videos']);
+  const retry={...exercise,searchStrategy:'instructional',excludedVideoIds:[videoId]};
+  assert.notEqual(exerciseVideoSearchQuery(retry),exerciseVideoSearchQuery(exercise));
+  assert.deepEqual((await finder.find([retry])).candidates[exercise.name],[]);
+  assert.deepEqual(calls,['channels','playlistItems','videos','reserve','search']);
+});
+
 async function freePort() {
   const s=createServer(); await new Promise(resolve=>s.listen(0,'127.0.0.1',resolve)); const p=s.address().port; await new Promise(resolve=>s.close(resolve)); return p;
 }
