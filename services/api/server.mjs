@@ -1,3 +1,4 @@
+import { assessReadiness, readinessFields, trainingGuidance } from './training-guidance.mjs';
 import { rankExerciseVideo, publisherTieBreak, videoConfidenceOrder } from './exercise-video-relevance.mjs';
 import { homeCategories, homeEquipment, homeExerciseAllowed, selectHomeExercises } from '../../apps/web/src/lib/home-workout.mjs';
 import http from 'node:http';
@@ -41,6 +42,12 @@ let persistChain = Promise.resolve();
 let exerciseVideoPersistChain = Promise.resolve();
 let youtubeQuotaPersistChain = Promise.resolve();
 const failCounts = new Map();
+function recentLoginFailures(ip) {
+  const record = failCounts.get(ip);
+  if (record?.expiresAt > Date.now()) return record.count;
+  failCounts.delete(ip);
+  return 0;
+}
 if(process.env.FITSPARK_DISABLE_LOCAL_ENV!=='1'){
   try{const config=await readFile(join(root,'services','api','.env'),'utf8');for(const line of config.split(/\r?\n/)){const match=line.match(/^\s*([A-Z][A-Z0-9_]*)\s*=\s*(.*?)\s*$/);if(match&&(!Object.hasOwn(process.env,match[1])||!process.env[match[1]]))process.env[match[1]]=match[2].replace(/^['"]|['"]$/g,'')}}catch(e){if(e.code!=='ENOENT')throw e}
 }
@@ -139,7 +146,7 @@ async function loadStore() {
   searchExercises = createExerciseSearch(activeExerciseCatalog, exerciseIdentities);
 }
 function persist() {
-  persistChain = persistChain.then(async () => {
+  persistChain = persistChain.catch(() => {}).then(async () => {
     const temp = `${storePath}.tmp`; await writeFile(temp, JSON.stringify(store, null, 2), { mode: 0o600 }); await rename(temp, storePath);
   });
   return persistChain;
@@ -527,6 +534,15 @@ function assessmentErrors(v) {
   if(typeof v.restrictions!=='string'||v.restrictions.length>240)e.restrictions='Food preferences must be under 240 characters.';
   return e;
 }
+function currentTrainingGuidance(user) {
+  if (user.assessment?.seriousInjuries === 'Yes') return { action:'recover', reason:'FitSpark needs qualified guidance before suggesting training changes for your reported injury.' };
+  const recent = user.readinessCheckIns?.at(-1);
+  const now = Date.now();
+  const age = now - Date.parse(recent?.updatedAt);
+  const calendarDistance = Math.abs(now - Date.parse(`${recent?.date}T12:00:00Z`));
+  const readiness = age >= 0 && age < 24 * 3600000 && calendarDistance < 36 * 3600000 ? recent : null;
+  return trainingGuidance(user.workoutHistory, readiness, {now});
+}
 function buildPlan(user) {
   const a=user.assessment;if(!a)return null;
   const currentWeek=Number(user.plan?.weekNumber??(user.plan?1:0));
@@ -606,8 +622,9 @@ function buildPlan(user) {
       {name:'Stretch / cool-down',exercises:stretch}
     ]};
   });
-  const recentFeedback=(user.workoutHistory||[]).filter(item=>item.feedback).slice(0,3).map(item=>item.feedback),recentPain=recentFeedback.slice(0,2).some(item=>item.discomfort),hardReports=recentFeedback.filter(item=>item.difficulty==='too-hard').length>=2,holdProgression=recentPain||hardReports,weeklyProgressionPercent=holdProgression?0:12;
-  const progressionNote=recentPain?'Progression is held because recent feedback reported discomfort. Stop movements that cause pain and seek qualified guidance if it persists.':hardReports?'Progression is held because multiple recent sessions were rated too difficult. Consider recovery or a lighter session.':recentFeedback.filter(item=>item.difficulty==='too-easy').length>=2?'Recent sessions were repeatedly rated too easy; the regular block progression is available when your form remains comfortable.':'Movement changes are limited to one exercise per phase at each two-week block.';
+  const guidance = currentTrainingGuidance(user);
+  const weeklyProgressionPercent = 0;
+  const progressionNote = guidance.reason;
   return {id:randomBytes(12).toString('hex'),goal:a.goal,fitnessLevel:a.fitnessLevel,workoutDays:a.workoutDays,days,createdAt:new Date().toISOString(),version:(user.plan?.version||0)+1,weekNumber,progressionBlock,weeklyProgressionPercent,progressionNote,
     explanation:`Week ${weekNumber} follows your ${a.goal.toLowerCase()} goal and selected workout days. The exercise mix stays consistent within each two-week block, then changes slightly. Workout difficulty advances by about 12% at the start of a block unless recent feedback suggests holding progression. ${progressionNote} This is general guidance, not medical advice.`};
 }
@@ -648,7 +665,7 @@ function nextVideoSearchAt(record) {
 async function api(req,res,url) {
   const path=url.pathname;
   if(req.method!=='GET'&&!checkOrigin(req))return send(res,403,{error:'Request origin rejected.'});
-  if(req.method==='GET'&&path==='/api/health')return send(res,200,{status:'ok',apiVersion:38,storage:'local-json-development',warning:'Not production storage',exerciseVideoProvider:'youtube',exerciseVideoConfigured:Boolean(process.env.FITSPARK_YOUTUBE_API_KEY),gymProvider:gymPlaceSearch.provider==='Google Maps Demo Key'?'google-maps-demo':'openstreetmap'});
+  if(req.method==='GET'&&path==='/api/health')return send(res,200,{status:'ok',apiVersion:39,storage:'local-json-development',warning:'Not production storage',exerciseVideoProvider:'youtube',exerciseVideoConfigured:Boolean(process.env.FITSPARK_YOUTUBE_API_KEY),gymProvider:gymPlaceSearch.provider==='Google Maps Demo Key'?'google-maps-demo':'openstreetmap'});
   if(req.method==='GET'&&path==='/api/gyms/status')return send(res,200,{configured:gymPlaceSearch.configured,provider:gymPlaceSearch.provider,message:process.env.FITSPARK_GOOGLE_PLACES_SERVER_KEY?'Google Maps Demo Key is active for prototype searches. Daily usage limits apply; no billing account is configured.':'Search uses community-mapped OpenStreetMap data. No API key or billing setup is required; coverage may be incomplete.'});
   if(req.method==='GET'&&path==='/api/gyms/search'){
     const ip=req.socket.remoteAddress||'unknown',now=Date.now(),recent=(gymSearchLimits.get(ip)||[]).filter(time=>now-time<60_000);
@@ -1006,7 +1023,7 @@ async function api(req,res,url) {
     }
   }
   if(req.method==='POST'&&path==='/api/auth/register') {
-    const ip=req.socket.remoteAddress||'unknown';const count=failCounts.get(ip)||0;if(count>=20)return send(res,429,{error:'Please wait before trying again.'});
+    const ip=req.socket.remoteAddress||'unknown';const count=recentLoginFailures(ip);if(count>=20)return send(res,429,{error:'Please wait before trying again.'});
     const v=await body(req);const fullName=typeof v.fullName==='string'?v.fullName.trim():'';const email=typeof v.email==='string'?v.email.trim().toLowerCase():'';const password=v.password;
     const errors={};if(fullName.length<2||fullName.length>80)errors.fullName='Enter your full name (2–80 characters).';if(!emailValid(email))errors.email='Enter a valid email address.';if(typeof password!=='string'||password.length<10||password.length>128)errors.password='Use a password between 10 and 128 characters.';
     const profile={dateOfBirth:v.dateOfBirth||'',gender:v.gender||'',heightCm:v.heightCm||'',weightKg:v.weightKg||''};Object.assign(errors,validateProfile(profile));
@@ -1015,11 +1032,11 @@ async function api(req,res,url) {
     const salt=randomBytes(16).toString('hex');const passwordHash=(await scrypt(password,salt,64)).toString('hex');const user={id:newId(),fullName,email,passwordHash,passwordSalt:salt,createdAt:new Date().toISOString(),profile,assessment:null};store.users.push(user);await createSession(user,res);failCounts.delete(ip);return send(res,201,{user:safeUser(user)});
   }
   if(req.method==='POST'&&path==='/api/auth/login') {
-    const v=await body(req);const email=typeof v.email==='string'?v.email.trim().toLowerCase():'';const ip=req.socket.remoteAddress||'unknown';const count=failCounts.get(ip)||0;
+    const v=await body(req);const email=typeof v.email==='string'?v.email.trim().toLowerCase():'';const ip=req.socket.remoteAddress||'unknown';const count=recentLoginFailures(ip);
     if(count>=10)return send(res,429,{error:'Too many sign-in attempts. Try again later.'});
     const user=store.users.find(u=>u.email===email);let ok=false;
     if(user&&typeof v.password==='string'){const candidate=await scrypt(v.password,user.passwordSalt,64);ok=timingSafeEqual(candidate,Buffer.from(user.passwordHash,'hex'));}
-    if(!ok){failCounts.set(ip,count+1);return send(res,401,{error:'Email or password is incorrect.'});}
+    if(!ok){failCounts.set(ip,{count:count+1,expiresAt:Date.now()+15*60_000});return send(res,401,{error:'Email or password is incorrect.'});}
     failCounts.delete(ip);await createSession(user,res);return send(res,200,{user:safeUser(user)});
   }
   if(req.method==='POST'&&path==='/api/auth/logout') {
@@ -1052,7 +1069,7 @@ async function api(req,res,url) {
       if(!user.plan)return send(res,409,{error:'Complete your fitness assessment to generate a plan.'});
       const incomplete=!catalogScenario&&user.plan.days?.some(d=>d.status==='planned'&&(d.phases?.length!==3||d.phases[0]?.exercises?.length<3||d.phases[0]?.exercises?.length>6||d.phases[1]?.exercises?.length<8||d.phases[1]?.exercises?.length>11||d.phases[2]?.exercises?.length<3||d.phases[2]?.exercises?.length>5));
       if(incomplete&&user.assessment){user.plan=buildPlan(user);await persist();}
-      return send(res,200,{plan:user.plan});
+      return send(res,200,{plan:user.plan,guidance:currentTrainingGuidance(user)});
     }
     if(req.method==='PUT'&&path==='/api/me/plan'){
       const v=await body(req);if(!v||!Array.isArray(v.days)||v.days.length!==7)return send(res,400,{error:'Invalid weekly plan.'});
@@ -1122,22 +1139,99 @@ async function api(req,res,url) {
     }
     if(req.method==='GET'&&path==='/api/me/activities')return send(res,200,{activities:user.activities||[]});
     if(req.method==='GET'&&path==='/api/me/workouts/history')return send(res,200,{history:user.workoutHistory||[]});
+    if (path === '/api/me/progress/goal') {
+      if (req.method === 'GET') return send(res,200,{goal:user.weeklyWorkoutGoal || null});
+      if (req.method === 'DELETE') {
+        delete user.weeklyWorkoutGoal;
+        await persist();
+        return send(res,200,{goal:null});
+      }
+      if (req.method === 'PUT') {
+        const value = await body(req);
+        if (!Number.isInteger(value?.target) || value.target < 1 || value.target > 7 ||
+            (value.targetDate && !validDate(value.targetDate))) return send(res,400,{error:'Choose 1–7 workout days and a valid optional target date.'});
+        user.weeklyWorkoutGoal = {target:value.target,targetDate:value.targetDate || null};
+        await persist();
+        return send(res,200,{goal:user.weeklyWorkoutGoal});
+      }
+    }
+    if (path === '/api/me/readiness') {
+      const date = url.searchParams.get('date');
+      if (!validDate(date)) return send(res,400,{error:'Choose a valid check-in date.'});
+      const entries = user.readinessCheckIns || [];
+      const current = () => entries.find(item => item.date === date) || null;
+      if (req.method === 'PUT') {
+        const value = await body(req);
+        const entry = {date, updatedAt: new Date().toISOString()};
+        for (const key of ['sleepHours', ...readinessFields]) {
+          const input = value?.[key];
+          if (input == null) continue;
+          if (!Number.isFinite(input) || (key === 'sleepHours' ? input < 0 || input > 24 : !Number.isInteger(input) || input < 1 || input > 5)) {
+            return send(res,400,{error:'Check sleep hours and the 1–5 ratings.'});
+          }
+          entry[key] = input;
+        }
+        if (Object.keys(entry).length === 2) return send(res,400,{error:'Enter at least one readiness response.'});
+        const index = entries.findIndex(item => item.date === date);
+        if (index < 0) entries.push(entry);
+        else entries[index] = entry;
+        entries.sort((a,b) => a.date.localeCompare(b.date));
+        user.readinessCheckIns = entries;
+        await persist();
+      }
+      if (req.method === 'DELETE') {
+        user.readinessCheckIns = entries.filter(item => item.date !== date);
+        await persist();
+        return send(res,200,{ok:true});
+      }
+      if (req.method === 'GET' || req.method === 'PUT') {
+        return send(res,200,{entry:current(), classification:assessReadiness(current()),
+          history:entries.slice(-14).map(item => ({date:item.date,...assessReadiness(item)})),
+          guidance:currentTrainingGuidance(user)});
+      }
+    }
     if(req.method==='GET'&&path==='/api/me/nutrition'){
       const date=url.searchParams.get('date')||'';if(!validDate(date))return send(res,400,{error:'Choose a valid nutrition date.'});
-      return send(res,200,{selections:user.nutritionSelections||{},logs:(user.nutritionLogs||[]).filter(x=>x.date===date),water:(user.waterEntries||[]).filter(x=>x.date===date),waterGoalMl:user.waterGoalMl||2000});
+      const weekStart = new Date(Date.parse(date+'T00:00:00Z') - 6*86400000).toISOString().slice(0,10);
+      const weekMeals = (user.nutritionLogs || []).filter(item => item.date >= weekStart && item.date <= date);
+      const weekWater = (user.waterEntries || []).filter(item => item.date >= weekStart && item.date <= date);
+      return send(res,200,{preferences:user.nutritionPreferences || {}, trainingDay:user.plan?.days?.some(day => day.day === new Date(date+'T00:00:00Z').toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}) && ['planned','completed'].includes(day.status)) || false,
+        week:{mealDays:new Set(weekMeals.map(item=>item.date)).size,waterDays:new Set(weekWater.map(item=>item.date)).size,
+          calories:weekMeals.reduce((total,item)=>total+item.calories,0)},selections:user.nutritionSelections||{},logs:(user.nutritionLogs||[]).filter(x=>x.date===date),water:(user.waterEntries||[]).filter(x=>x.date===date),waterGoalMl:user.waterGoalMl||2000});
     }
     if(req.method==='PUT'&&path==='/api/me/nutrition'){
-      const v=await body(req);const date=v.date,meal=['Breakfast','Lunch','Snack','Dinner'].includes(v.meal)?v.meal:'';const mealId=typeof v.mealId==='string'&&v.mealId.length<=140?v.mealId:'';
+      const v=await body(req);
+      if (!v || typeof v !== 'object' || Array.isArray(v)) return send(res,400,{error:'Choose valid nutrition settings.'});
+      if (Object.hasOwn(v,'preferences')) {
+        const preferences=v.preferences;
+        if (!preferences || typeof preferences.pauseEstimates !== 'boolean' || typeof preferences.includeSnack !== 'boolean'
+            || !['assessment','Eggetarian'].includes(preferences.diet)) return send(res,400,{error:'Choose valid meal preferences.'});
+        user.nutritionPreferences={pauseEstimates:preferences.pauseEstimates,includeSnack:preferences.includeSnack,diet:preferences.diet};
+        await persist();
+        return send(res,200,{preferences:user.nutritionPreferences});
+      }
+      const date=v.date,meal=['Breakfast','Lunch','Snack','Dinner'].includes(v.meal)?v.meal:'';const mealId=typeof v.mealId==='string'&&v.mealId.length<=140?v.mealId:'';
       if(!validDate(date)||!meal||!mealId)return send(res,400,{error:'Choose a valid date, meal, and option.'});user.nutritionSelections=user.nutritionSelections||{};user.nutritionSelections[date]={...(user.nutritionSelections[date]||{}),[meal]:mealId};await persist();return send(res,200,{selections:user.nutritionSelections[date]});
     }
-    if(req.method==='POST'&&path==='/api/me/nutrition/logs'){
+    const nutritionLogMatch=path.match(/^\/api\/me\/nutrition\/logs\/([a-f0-9]{32})$/);
+    if((req.method==='POST'&&path==='/api/me/nutrition/logs')||(req.method==='PUT'&&nutritionLogMatch)){
       const v=await body(req),meal=['Breakfast','Lunch','Snack','Dinner'].includes(v.meal)?v.meal:'';
       if(!validDate(v.date)||!meal||typeof v.mealId!=='string'||v.mealId.length>140||typeof v.name!=='string'||!v.name.trim()||v.name.length>120)return send(res,400,{error:'Choose a valid meal to log.'});
       const fields=['calories','proteinG','carbsG','fatG'];if(fields.some(k=>!Number.isFinite(v[k])||v[k]<0||v[k]>2500))return send(res,400,{error:'Enter valid estimated nutrition values.'});
-      user.nutritionLogs=user.nutritionLogs||[];if(user.nutritionLogs.filter(x=>x.date===v.date).length>=24)return send(res,429,{error:'This date already has the maximum number of meal logs.'});
-      const entry={id:newId(),date:v.date,meal,mealId:v.mealId,name:v.name.trim(),calories:Math.round(v.calories),proteinG:Math.round(v.proteinG),carbsG:Math.round(v.carbsG),fatG:Math.round(v.fatG),loggedAt:new Date().toISOString()};user.nutritionLogs.unshift(entry);await persist();return send(res,201,{entry});
+      user.nutritionLogs ||= [];
+      const prior=nutritionLogMatch && user.nutritionLogs.find(item=>item.id===nutritionLogMatch[1]&&item.date===v.date);
+      if(nutritionLogMatch&&!prior)return send(res,404,{error:'Meal log not found.'});
+      if(!prior&&user.nutritionLogs.filter(x=>x.date===v.date).length>=24)return send(res,429,{error:'This date already has the maximum number of meal logs.'});
+      if(!prior&&v.mealId!=='custom'){
+        const existing=user.nutritionLogs.find(item=>item.date===v.date&&item.meal===meal&&item.mealId===v.mealId);
+        if(existing)return send(res,200,{entry:existing});
+      }
+      const entry={id:prior?.id||newId(),date:v.date,meal,mealId:v.mealId,name:v.name.trim(),calories:Math.round(v.calories),proteinG:Math.round(v.proteinG),carbsG:Math.round(v.carbsG),fatG:Math.round(v.fatG),loggedAt:prior?.loggedAt||new Date().toISOString()};
+      if(prior)user.nutritionLogs[user.nutritionLogs.indexOf(prior)]=entry;
+      else user.nutritionLogs.unshift(entry);
+      await persist();
+      return send(res,prior?200:201,{entry});
     }
-    const nutritionLogMatch=path.match(/^\/api\/me\/nutrition\/logs\/([a-f0-9]{32})$/);
     if(req.method==='DELETE'&&nutritionLogMatch){const date=url.searchParams.get('date')||'';user.nutritionLogs=user.nutritionLogs||[];const before=user.nutritionLogs.length;user.nutritionLogs=user.nutritionLogs.filter(x=>!(x.id===nutritionLogMatch[1]&&x.date===date));if(before===user.nutritionLogs.length)return send(res,404,{error:'Meal log not found.'});await persist();return send(res,200,{ok:true});}
     if(req.method==='PUT'&&path==='/api/me/nutrition/water/goal'){
       const v=await body(req);if(!Number.isInteger(v.goalMl)||v.goalMl<500||v.goalMl>7000)return send(res,400,{error:'Choose a hydration goal from 500 to 7,000 ml.'});user.waterGoalMl=v.goalMl;await persist();return send(res,200,{waterGoalMl:user.waterGoalMl});

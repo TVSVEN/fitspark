@@ -55,6 +55,24 @@ The bundled API is explicitly a local development adapter that stores data in a 
 
 ## Checks
 
+### Adaptive training and recovery
+
+Open the optional readiness check-in from Overview. Sleep and 1–5 ratings are stored per account and local calendar date. The rule checks short sleep, low positive ratings and high stress, fatigue or soreness. Missing responses stay unknown. The result is a self-reported check-in, with the contributing factors shown in the recommendation.
+
+Training Plan generation uses recent completed sessions, feedback and a recent readiness entry. Reported discomfort takes priority. Repeated complete, easy workouts with comparable recorded exercise entries can produce a suggestion to add one repetition at the same load. New plans keep a steady prescribed dose until the user chooses to adjust. The existing move and lighter-session controls support schedule changes, and a planned day can be skipped. Guided Workout keeps rest state when reloaded in the same tab and lets the user extend rest by 30 seconds.
+
+### Nutrition and progress
+
+Nutrition keeps the existing Indian meal catalog, dietary checks, substitutions and water logs. It adds preferences for an optional snack, an egg-inclusive diet and pausing targets. The seven-day view uses manually saved meal ideas and combines repeated shopping ingredients by meal count. Food logs accept editable user-entered estimates. Daily nutrition and hydration totals appear on Overview. Progress adds exercise-chart date filters and one editable weekly workout-days goal.
+
+The existing adult energy estimate uses [Mifflin–St Jeor](https://pubmed.ncbi.nlm.nih.gov/2305711/) with app-selected activity factors and small goal adjustments. Meal macros are existing recipe approximations. A source-validated ingredient database, gram-level grocery totals and individualized medical nutrition planning remain outside this implementation.
+
+### Storage and provider limits
+
+The React/Vite interface uses the existing Node HTTP API and local JSON store. Readiness, goals, meals and preferences are account-scoped and reuse atomic store writes. In-progress guided sessions use browser-tab storage. Keep API keys in the local server configuration. A public hosted deployment would require a production storage and security review.
+
+Gym search preserves Bengaluru bounds, strict PIN matching and the existing distinction between straight-line and driving distances. When the provider omits locality components, an exact formatted-address segment may confirm a locality. Pagination remains available after pages whose results are filtered out. Coverage still depends on providers and their quotas.
+
 ```powershell
 cd apps/web
 npm run build

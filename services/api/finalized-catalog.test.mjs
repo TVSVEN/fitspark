@@ -67,12 +67,20 @@ test('the production catalog persists and keeps saved exercise identities addres
     assert.equal((await request('/me/plan', 'PUT', saved)).status, 200);
   }
   const storedPlan = (await request('/me/plan')).value.plan;
+  const checkIn = '/me/readiness?date=2026-11-24';
+  assert.equal((await request(checkIn, 'PUT', { sleepHours: 5, fatigue: 5 })).status, 200);
+  const nutritionPreferences = { pauseEstimates: true, includeSnack: false, diet: 'Eggetarian' };
+  assert.equal((await request('/me/nutrition', 'PUT', { preferences: nutritionPreferences })).status, 200);
+  assert.equal((await request('/me/progress/goal', 'PUT', { target: 3 })).status, 200);
   assert.equal((await request('/me/activities','POST',{ exercise: 'Historical exercise', minutes: 12, sets: 1, reps: 8 })).status, 201);
   await stop();
   await copyFile(new URL('exercise-catalog-finalization.json', data), join(directory, 'exercise-catalog-finalization.json'));
   await start();
   assert.deepEqual((await request('/me/plan')).value.plan, storedPlan);
   assert.equal((await request('/me/activities')).value.activities[0].exercise, 'Historical exercise');
+  assert.equal((await request(checkIn)).value.entry.sleepHours, 5);
+  assert.deepEqual((await request('/me/nutrition?date=2026-11-24')).value.preferences, nutritionPreferences);
+  assert.equal((await request('/me/progress/goal')).value.goal.target, 3);
 
   async function list(view) {
     const entries = [];

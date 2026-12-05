@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { assessReadiness, trainingGuidance } from './training-guidance.mjs';
 import { createYouTubeVideoFinder, exerciseVideoCandidatePriority, exerciseVideoDurationRange, exerciseVideoMatchScore, exerciseVideoSearchQuery, redactVideoDescriptionContacts, youtubeDurationSeconds } from './exercise-videos.mjs';
 
 test('exercise video duration limits follow all applicable phases',()=>{
@@ -75,7 +76,7 @@ async function startYouTubeMock(t){
   return {url:`http://127.0.0.1:${address.port}/youtube/v3`,counts};
 }
 async function startGoogleMapsMock(t){
-  const server=createHttpServer((req,res)=>{let raw='';req.on('data',chunk=>raw+=chunk);req.on('end',()=>{const url=new URL(req.url,'http://localhost');res.setHeader('content-type','application/json');if(url.pathname==='/nominatim/search'){res.end(JSON.stringify([{lat:'12.96',lon:'77.75',display_name:'Whitefield, Bengaluru, Karnataka, India',address:{suburb:'Whitefield',city:'Bengaluru',postcode:'560066'}}]));return}if(url.pathname==='/places:searchText'){const request=JSON.parse(raw||'{}');if(request.pageToken)res.end(JSON.stringify({places:[{id:'gym-2',displayName:{text:'Independent Strength'},formattedAddress:'Brookefield, Bengaluru',location:{latitude:12.97,longitude:77.72},rating:4.4,userRatingCount:61}]}));else res.end(JSON.stringify({places:[{id:'gym-1',displayName:{text:'Fitness Chain'},formattedAddress:'Whitefield, Bengaluru',location:{latitude:12.96,longitude:77.75},rating:4.6,userRatingCount:230}],nextPageToken:'next-page'}));return}if(url.pathname==='/routes:computeRoutes'){res.end(JSON.stringify({routes:[{distanceMeters:8200,duration:'700s'}]}));return}res.writeHead(404);res.end('{}')})});
+  const server=createHttpServer((req,res)=>{let raw='';req.on('data',chunk=>raw+=chunk);req.on('end',()=>{const url=new URL(req.url,'http://localhost');res.setHeader('content-type','application/json');if(url.pathname==='/nominatim/search'){res.end(JSON.stringify([{lat:'12.96',lon:'77.75',display_name:'Whitefield, Bengaluru, Karnataka, India',address:{suburb:'Whitefield',city:'Bengaluru',postcode:'560066'}}]));return}if(url.pathname==='/places:searchText'){const request=JSON.parse(raw||'{}');if(request.pageToken)res.end(JSON.stringify({places:[{id:'gym-2',displayName:{text:'Independent Strength'},formattedAddress:'Whitefield, Bengaluru',location:{latitude:12.97,longitude:77.72},rating:4.4,userRatingCount:61}]}));else res.end(JSON.stringify({places:[{id:'gym-1',displayName:{text:'Fitness Chain'},formattedAddress:'Whitefield, Bengaluru',location:{latitude:12.96,longitude:77.75},rating:4.6,userRatingCount:230}],nextPageToken:'next-page'}));return}if(url.pathname==='/routes:computeRoutes'){res.end(JSON.stringify({routes:[{distanceMeters:8200,duration:'700s'}]}));return}res.writeHead(404);res.end('{}')})});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const address=server.address();t.after(async()=>new Promise(resolve=>server.close(resolve)));return `http://127.0.0.1:${address.port}`;
 }
 async function json(base,path,{method='GET',body,cookie,headers={}}={}) {
@@ -83,6 +84,46 @@ async function json(base,path,{method='GET',body,cookie,headers={}}={}) {
   return {response,data:await response.json(),cookie:response.headers.get('set-cookie')?.split(';')[0]};
 }
 const registration=(email,fullName='Test User')=>({fullName,email,password:'correct-horse-battery'});
+
+test('guidance requires repeated comparable workouts and prioritizes recovery', () => {
+  const now = Date.parse('2026-11-24T12:00:00Z');
+  const workout = {completedAt:'2026-11-22T12:00:00Z', completionPercent:100,
+    feedback:{difficulty:'too-easy',completedAll:true}, exerciseLogs:[{exercise:'Air Squat',setLogs:[{reps:10}]}]};
+  assert.equal(assessReadiness(null).level,'Unknown');
+  assert.equal(assessReadiness({sleepHours:8}).level,'Moderate readiness');
+  assert.equal(trainingGuidance([workout],null,{now}).action,'maintain');
+  const earlier = {...workout,completedAt:'2026-11-20T12:00:00Z'};
+  assert.equal(trainingGuidance([workout,earlier],null,{now}).action,'progress');
+  assert.equal(trainingGuidance([workout,earlier],{sleepHours:4,energy:1,soreness:4},{now}).action,'lighter');
+  assert.equal(trainingGuidance([{...workout,feedback:{discomfort:true}},earlier],null,{now}).action,'recover');
+});
+
+test('readiness and nutrition preferences validate input and stay account scoped', async t => {
+  const {base}=await startApp(t);
+  const first=(await json(base,'/api/auth/register',{method:'POST',body:registration('readiness-one@example.test')})).cookie;
+  const second=(await json(base,'/api/auth/register',{method:'POST',body:registration('readiness-two@example.test')})).cookie;
+  const path='/api/me/readiness?date=2026-11-24';
+  assert.equal((await json(base,path,{method:'PUT',cookie:first,body:{sleepHours:25}})).response.status,400);
+  const check=await json(base,path,{method:'PUT',cookie:first,body:{sleepHours:4,energy:2,fatigue:5}});
+  assert.equal(check.data.classification.level,'Consider additional recovery');
+  assert.equal((await json(base,path,{cookie:second})).data.entry,null);
+  assert.equal((await json(base,path,{method:'DELETE',cookie:first})).response.status,200);
+  assert.equal((await json(base,path,{cookie:first})).data.entry,null);
+  const preferences={pauseEstimates:true,includeSnack:false,diet:'Eggetarian'};
+  assert.equal((await json(base,'/api/me/nutrition',{method:'PUT',cookie:first,body:{preferences}})).response.status,200);
+  assert.deepEqual((await json(base,'/api/me/nutrition?date=2026-11-24',{cookie:first})).data.preferences,preferences);
+  assert.deepEqual((await json(base,'/api/me/nutrition?date=2026-11-24',{cookie:second})).data.preferences,{});
+  const food={date:'2026-11-24',meal:'Lunch',mealId:'custom',name:'Rice and dal',calories:410,proteinG:19,carbsG:64,fatG:9};
+  const entry=(await json(base,'/api/me/nutrition/logs',{method:'POST',cookie:first,body:food})).data.entry;
+  const editPath=`/api/me/nutrition/logs/${entry.id}`;
+  assert.equal((await json(base,editPath,{method:'PUT',cookie:second,body:food})).response.status,404);
+  assert.equal((await json(base,editPath,{method:'PUT',cookie:first,body:{...food,calories:440}})).data.entry.calories,440);
+  assert.equal((await json(base,'/api/me/nutrition?date=2026-11-24',{cookie:first})).data.week.calories,440);
+  const goalPath='/api/me/progress/goal';
+  assert.equal((await json(base,goalPath,{method:'PUT',cookie:first,body:{target:9}})).response.status,400);
+  assert.equal((await json(base,goalPath,{method:'PUT',cookie:first,body:{target:3}})).data.goal.target,3);
+  assert.equal((await json(base,goalPath,{cookie:second})).data.goal,null);
+});
 
 test('registration, persistent session, profile and account isolation',async t=>{
   const {base}=await startApp(t);

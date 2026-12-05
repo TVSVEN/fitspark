@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$minimumApiVersion = 38
+$minimumApiVersion = 39
 $nodeHome = Join-Path $env:LOCALAPPDATA 'nvm\v24.15.0'
 $node = Join-Path $nodeHome 'node.exe'
 $npm = Join-Path $nodeHome 'npm.cmd'

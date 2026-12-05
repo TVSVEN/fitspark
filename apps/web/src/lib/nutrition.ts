@@ -30,13 +30,13 @@ export const mealCatalog:MealOption[]=[
 
 export function mealById(id:string){return mealCatalog.find(m=>m.id===id)}
 export function mealForPreference(meal:MealOption,pref:string,restrictions:string){
-  const dietaryOk=pref==='Vegan'?meal.diet==='Vegan':pref==='Vegetarian'?meal.diet!=='Non-vegetarian':true;
+  const dietaryOk=pref==='Vegan'?meal.diet==='Vegan':pref==='Vegetarian'?meal.diet!=='Non-vegetarian':pref==='Eggetarian'?meal.diet!=='Non-vegetarian'||/\beggs?\b/i.test(meal.ingredients.join(' ')):true;
   if(!dietaryOk)return false;
   const text=`${meal.name} ${meal.ingredients.join(' ')}`.toLowerCase();
   const note=restrictions.toLowerCase();
   const rules:[RegExp,RegExp][]=[[/\b(dairy|milk|lactose|curd|yogurt|paneer)\b/,/\b(milk|curd|yogurt|paneer|dairy)\b/],[/\b(peanut|groundnut)\b/,/\b(peanut|groundnut)\b/],[/\b(tree nut|nuts?|almond|cashew|walnut|pistachio)\b/,/\b(almond|cashew|walnut|pistachio|nuts?)\b/],[/\b(egg|eggs)\b/,/\beggs?\b/],[/\b(gluten|wheat)\b/,/\b(roti|pita|wheat|gluten|oats)\b/],[/\b(soy|soya)\b/,/\b(soy|tofu)\b/],[/\b(fish)\b/,/\bfish\b/],[/\b(shellfish|prawn|shrimp)\b/,/\b(shellfish|prawn|shrimp)\b/],[/\b(sesame|til)\b/,/\b(sesame|til)\b/]];
   if(rules.some(([mention,food])=>mention.test(note)&&food.test(text)))return false;
-  const exclusions=note.split(/[,;\n]+/).map(x=>x.trim()).filter(x=>x.length>2&&!/^(no|avoid|allergy|allergic|intolerant|intolerance|not|with|without|and|or|to|foods?)$/.test(x));
+  const exclusions=note.split(/[,;\n]+/).map(x=>x.trim().replace(/^(?:no|avoid|allergic to|intolerant to|without)\s+/i,'')).filter(x=>x.length>2&&!/^(no|avoid|allergy|allergic|intolerant|intolerance|not|with|without|and|or|to|foods?)$/.test(x));
   return !exclusions.some(term=>text.includes(term));
 }
 
