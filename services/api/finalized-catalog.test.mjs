@@ -130,7 +130,8 @@ test('the production catalog persists and keeps saved exercise identities addres
   }
   const totals = {};
   for (const workoutLocation of ['Gym', 'Home']) {
-    const generation = await request('/me/assessment', 'PUT', { ...assessment, workoutLocation, equipment: ['No equipment'] });
+    assert.equal((await request('/me/assessment', 'PUT', { ...assessment, workoutLocation, equipment: ['No equipment'] })).status,200);
+    const generation = await request('/me/plan/generate','POST',{});
     assert.equal(generation.status, 200);
     let backed = 0, planned = 0, completeDays = 0;
     for (const day of generation.value.plan.days.filter(day => day.status === 'planned')) {

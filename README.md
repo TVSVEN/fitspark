@@ -57,6 +57,8 @@ The bundled API is explicitly a local development adapter that stores data in a 
 
 ### Adaptive training and recovery
 
+Training Plan displays Monday–Sunday in the browser’s local timezone. Each saved week has dated workout instances. Moving an instance preserves its identity, and finishing near midnight records both the originally scheduled date and the actual completion date. Previous weeks are read-only. Older logged activities with valid timestamps remain visible as historical records. Where they lack a saved schedule link, FitSpark displays them separately from weekly completion totals.
+
 Open the optional readiness check-in from Overview. Sleep and 1–5 ratings are stored per account and local calendar date. The rule checks short sleep, low positive ratings and high stress, fatigue or soreness. Missing responses stay unknown. The result is a self-reported check-in, with the contributing factors shown in the recommendation.
 
 Training Plan generation uses recent completed sessions, feedback and a recent readiness entry. Reported discomfort takes priority. Repeated complete, easy workouts with comparable recorded exercise entries can produce a suggestion to add one repetition at the same load. New plans keep a steady prescribed dose until the user chooses to adjust. The existing move and lighter-session controls support schedule changes, and a planned day can be skipped. Guided Workout keeps rest state when reloaded in the same tab and lets the user extend rest by 30 seconds.

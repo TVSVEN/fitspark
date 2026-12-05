@@ -79,7 +79,7 @@ export function useExerciseVideos(exercises: ExerciseVideoReference[]) {
   return { videoFor: (reference: ExerciseVideoReference) => videos[referenceKey(reference)], catalog, verification, configured, loading, error };
 }
 
-export function ExerciseVideoRows({phase,names,beginner,day,phaseIndex,categories,saving,onReplace,onRemove,onAdd,min,max}:{phase:string;names:string[];beginner:boolean;day:number;phaseIndex:number;categories:string[];saving:boolean;onReplace:(day:number,phase:number,exercise:number,replacement:string)=>void;onRemove:(day:number,phase:number,exercise:number)=>void;onAdd:(day:number,phase:number,name:string)=>void;min:number;max:number}) {
+export function ExerciseVideoRows({phase,names,beginner,day,phaseIndex,categories,saving,readOnly,onReplace,onRemove,onAdd,min,max}:{phase:string;names:string[];beginner:boolean;day:number;phaseIndex:number;categories:string[];saving:boolean;readOnly?:boolean;onReplace:(day:number,phase:number,exercise:number,replacement:string)=>void;onRemove:(day:number,phase:number,exercise:number)=>void;onAdd:(day:number,phase:number,name:string)=>void;min:number;max:number}) {
   const {videoFor,catalog,verification,configured,loading,error}=useExerciseVideos(names.map(name=>({name,phase})));
   const [preview,setPreview]=useState<string|null>(null);
   return <div className="plan-exercise-list">
@@ -92,14 +92,14 @@ export function ExerciseVideoRows({phase,names,beginner,day,phaseIndex,categorie
         <div className="plan-exercise-info"><b>{canonicalExerciseName(name)}</b><span>{dose} <i>·</i> {phase}</span><small>{detail?.equipmentGroup&&detail.equipmentGroup!=='Not specified in source'?`Equipment · ${detail.equipmentGroup} · `:''}{video?`${demonstrationStatus(video)} · ${video.channel} · ${video.durationSeconds??'--'}s`:error?'Demo lookup unavailable':verification[name]==='archived'?'Archived movement · choose Replace':verification[name]==='pending-review'?'Demo awaiting admin review':loading?'Finding a demo…':configured?'No suitable demo found yet':'Server video key required'}</small><Link className="plan-exercise-progress-link" to={`/strength?exercise=${encodeURIComponent(name)}`}>View exercise progress ↗</Link></div>
         <div className="plan-exercise-actions">
           {video?<button className="plan-video-button" type="button" onClick={()=>setPreview(preview===rowKey?null:rowKey)} aria-expanded={preview===rowKey}><Play size={14}/>{preview===rowKey?'Close demo':'Watch demo'}</button>:<span className="plan-video-unavailable"><VideoOff size={15}/>{verification[name]==='pending-review'?'Awaiting review':null}</span>}
-          <span className="plan-exercise-edit"><ExerciseChooser label="Replace" reference={name} exclude={names} categories={categories} phase={phase} onChoose={value=>onReplace(day,phaseIndex,index,value)}/></span>
-          <button className="plan-exercise-remove" type="button" disabled={saving||names.length<=min} onClick={()=>onRemove(day,phaseIndex,index)} aria-label={`Remove ${name}`}>×</button>
+          {!readOnly&&<><span className="plan-exercise-edit"><ExerciseChooser label="Replace" reference={name} exclude={names} categories={categories} phase={phase} onChoose={value=>onReplace(day,phaseIndex,index,value)}/></span>
+          <button className="plan-exercise-remove" type="button" disabled={saving||names.length<=min} onClick={()=>onRemove(day,phaseIndex,index)} aria-label={`Remove ${name}`}>×</button></>}
         </div>
         {preview===rowKey&&video&&<div className="plan-video-preview"><iframe key={video.videoId} src={video.embedUrl+'&autoplay=1'} title={`${name} demonstration by ${video.channel}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><ExerciseVideoAttribution channel={video.channel}/><a href={video.watchUrl} target="_blank" rel="noreferrer">Open on YouTube</a></div>}
       </article>;
     })}
-    <div className="plan-phase-add">
+    {!readOnly&&<div className="plan-phase-add">
       <ExerciseChooser label="+ Add exercise" reference="" exclude={names} categories={categories} phase={phase} disabled={saving||names.length>=max} onChoose={value=>onAdd(day,phaseIndex,value)}/>
-    </div>
+    </div>}
   </div>;
 }

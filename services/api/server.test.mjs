@@ -8,7 +8,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import { assessReadiness, trainingGuidance } from './training-guidance.mjs';
+import { localDate, weekOf, shiftDate } from './workout-calendar.mjs';
 import { createYouTubeVideoFinder, exerciseVideoCandidatePriority, exerciseVideoDurationRange, exerciseVideoMatchScore, exerciseVideoSearchQuery, redactVideoDescriptionContacts, youtubeDurationSeconds } from './exercise-videos.mjs';
 
 test('exercise video duration limits follow all applicable phases',()=>{
@@ -53,20 +55,40 @@ test('video discovery reuses preferred-channel uploads and excludes rejected cli
 async function freePort() {
   const s=createServer(); await new Promise(resolve=>s.listen(0,'127.0.0.1',resolve)); const p=s.address().port; await new Promise(resolve=>s.close(resolve)); return p;
 }
-async function startApp(t,extraEnv={},archive,searchRequests) {
+async function startApp(t,extraEnv={},archive,searchRequests,initialDate) {
   const port=await freePort();const dataDir=await mkdtemp(join(tmpdir(),'fitspark-api-'));
   if (archive) await writeFile(join(dataDir, 'exercise-video-archive.json'), JSON.stringify(archive));
   if (searchRequests != null) {
     const day = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     await writeFile(join(dataDir, 'youtube-quota.json'), JSON.stringify({day,searchRequests}));
   }
-  const child=spawn(process.execPath,['services/api/server.mjs'],{cwd:project,env:{...process.env,PORT:String(port),FITSPARK_DATA_DIR:dataDir,FITSPARK_DISABLE_LOCAL_ENV:'1',...extraEnv},stdio:['ignore','pipe','pipe']});
-  let output='';child.stdout.on('data',b=>output+=b);child.stderr.on('data',b=>output+=b);
-  const base=`http://127.0.0.1:${port}`;let ready=false;
-  for(let i=0;i<100&&!ready;i++){if(child.exitCode!==null)break;try{const r=await fetch(`${base}/api/health`);ready=r.ok}catch{}if(!ready)await delay(50)}
-  assert.ok(ready,`Server failed to start: ${output}`);
-  t.after(async()=>{child.kill();await new Promise(resolve=>child.once('exit',resolve));await rm(dataDir,{recursive:true,force:true})});
-  return {base,child};
+  const clockPath=join(dataDir,'clock.txt');
+  const setClock=value=>writeFile(clockPath,value);
+  const preload=[];
+  if(initialDate) {
+    await setClock(initialDate);
+    const module=join(dataDir,'clock.mjs');
+    await writeFile(module,`import { readFileSync } from 'node:fs';
+      const OriginalDate=Date, clock=()=>OriginalDate.parse(readFileSync(${JSON.stringify(clockPath)},'utf8'));
+      globalThis.Date=class extends OriginalDate { constructor(...args){ super(...(args.length?args:[clock()])); } static now(){return clock();} };`);
+    preload.push('--import',pathToFileURL(module).href);
+  }
+  const base=`http://127.0.0.1:${port}`;
+  let child;
+  const launch=async()=>{
+    child=spawn(process.execPath,[...preload,'services/api/server.mjs'],{cwd:project,env:{...process.env,PORT:String(port),FITSPARK_DATA_DIR:dataDir,FITSPARK_DISABLE_LOCAL_ENV:'1',...extraEnv},stdio:['ignore','pipe','pipe']});
+    let output='',ready=false;
+    child.stdout.on('data',b=>output+=b);child.stderr.on('data',b=>output+=b);
+    for(let i=0;i<100&&!ready;i++){if(child.exitCode!==null)break;try{const r=await fetch(`${base}/api/health`);ready=r.ok}catch{}if(!ready)await delay(50)}
+    assert.ok(ready,`Server failed to start: ${output}`);
+  };
+  const stop=async()=>{
+    if(!child||child.exitCode!==null||child.signalCode)return;
+    const exited=new Promise(resolve=>child.once('exit',resolve));child.kill();await exited;
+  };
+  t.after(async()=>{await stop();await rm(dataDir,{recursive:true,force:true})});
+  await launch();
+  return {base,child,setClock,restart:async()=>{await stop();await launch();}};
 }
 async function startYouTubeMock(t){
   const counts={search:0,videos:0,queries:[],mode:'normal'};
@@ -84,6 +106,88 @@ async function json(base,path,{method='GET',body,cookie,headers={}}={}) {
   return {response,data:await response.json(),cookie:response.headers.get('set-cookie')?.split(';')[0]};
 }
 const registration=(email,fullName='Test User')=>({fullName,email,password:'correct-horse-battery'});
+
+test('calendar dates use local Monday boundaries across daylight saving changes',()=>{
+  const zone='America/New_York';
+  assert.equal(weekOf(localDate(new Date('2026-03-09T03:59:59Z'),zone)),'2026-03-02');
+  assert.equal(weekOf(localDate(new Date('2026-03-09T04:00:00Z'),zone)),'2026-03-09');
+  assert.equal(shiftDate('2026-12-31',1),'2027-01-01');
+});
+
+test('dated schedules isolate weeks and users across local midnight, moves and login', async t=>{
+  const {base,setClock,restart}=await startApp(t,{},undefined,undefined,'2026-12-28T12:00:00Z');
+  const zone='Asia/Kolkata';
+  const call=(path,options={})=>json(base,`${path}${path.includes('?')?'&':'?'}tz=${encodeURIComponent(zone)}`,options);
+  const account=registration('calendar@example.test');
+  let cookie=(await call('/api/auth/register',{method:'POST',body:account})).cookie;
+  const other=(await call('/api/auth/register',{method:'POST',body:registration('calendar-other@example.test')})).cookie;
+  const assessment={gender:'Female',age:22,weightKg:62,heightFeet:5,heightInches:4,bodyType:'Athletic',goal:'Gain Muscle',workoutDays:['Mon','Wed','Sun'],fitnessLevel:"I've been off fitness for last 6 months",squatCount:'6-15',pushupCount:'1-5',pullupCount:'0',seriousInjuries:'No',workoutLocation:'Gym'};
+  assert.equal((await call('/api/me/assessment',{method:'PUT',cookie,body:assessment})).response.status,200);
+  assert.equal((await call('/api/me/assessment',{method:'PUT',cookie:other,body:assessment})).response.status,200);
+  const plan=async(week='',session=cookie)=>(await call('/api/me/plan'+(week?'?week='+week:''),{cookie:session})).data.plan;
+  const ref=(schedule,day)=>({weekStart:schedule.weekStart,instanceId:day.instanceId,scheduledDate:day.scheduledDate});
+  const start=(reference,session=cookie)=>call('/api/me/workouts/start',{method:'POST',cookie:session,body:reference});
+  const complete=(reference,id,day,percent=100)=>call('/api/me/workouts/complete',{method:'POST',cookie,body:{...reference,sessionId:id,
+    completionPercent:percent,exercisesSkipped:0,setsCompleted:20,exercisesCompleted:percent===100?day.phases.reduce((n,p)=>n+p.exercises.length,0):1}});
+  let schedule=await plan(), monday=schedule.days[0];
+  assert.equal(schedule.weekStart,'2026-12-28');
+  assert.equal(schedule.weekEnd,'2027-01-03');
+  assert.equal(monday.displayStatus,'Start Workout');
+  assert.equal(schedule.days[2].displayStatus,'Upcoming');
+  assert.equal((await start(ref(schedule,monday),other)).response.status,409);
+  assert.equal((await start(ref(schedule,monday))).response.status,200);
+  assert.equal((await plan()).days[0].displayStatus,'In Progress');
+  assert.equal((await complete(ref(schedule,monday),'monday-session',monday)).data.plan.completedCount,1);
+  assert.equal((await complete(ref(schedule,monday),'new-retry-id',monday)).data.history.length,1);
+  assert.equal((await plan('',other)).completedCount,0);
+
+  await setClock('2027-01-01T08:00:00Z');
+  schedule=await plan();
+  const missed=schedule.days[2], friday=schedule.days[4];
+  assert.equal(missed.displayStatus,'Missed');
+  schedule.days[2]={...friday,day:'Wed'};
+  schedule.days[4]={...missed,day:'Fri'};
+  const moved=await call('/api/me/plan',{method:'PUT',cookie,body:schedule});
+  assert.equal(moved.response.status,200);
+  schedule=moved.data.plan;
+  assert.equal(schedule.days[2].displayStatus,'Rescheduled');
+  assert.equal(schedule.days[4].instanceId,missed.instanceId);
+  assert.equal(schedule.days[4].scheduledDate,'2027-01-01');
+  assert.equal((await start(ref(schedule,missed))).response.status,409);
+  assert.equal((await start(ref(schedule,schedule.days[4]))).response.status,200);
+  assert.equal((await complete(ref(schedule,schedule.days[4]),'friday-session',schedule.days[4])).data.plan.completedCount,2);
+
+  await setClock('2027-01-03T18:28:00Z');
+  schedule=await plan();
+  const sunday=schedule.days[6], sundayRef=ref(schedule,sunday);
+  assert.equal((await start(sundayRef)).response.status,200);
+  assert.equal((await complete(sundayRef,'sunday-partial',sunday,25)).data.plan.days[6].displayStatus,'In Progress');
+  await setClock('2027-01-03T18:32:00Z');
+  const next=await plan();
+  assert.equal(next.weekStart,'2027-01-04');
+  assert.equal(next.completedCount,0);
+  assert.notEqual(next.days[0].instanceId,monday.instanceId);
+  assert.equal((await plan('2027-01-11')).completedCount,0);
+  const midnight=await complete(sundayRef,'sunday-finished',sunday);
+  assert.equal(midnight.data.workout.scheduledDate,'2027-01-03');
+  assert.equal(midnight.data.workout.completedDate,'2027-01-04');
+  assert.equal(midnight.data.workout.weekStart,'2026-12-28');
+  assert.equal((await plan('2026-12-28')).completedCount,3);
+  assert.equal((await plan()).completedCount,0);
+  assert.equal((await call('/api/me/plan',{method:'PUT',cookie,body:midnight.data.plan})).response.status,409);
+  await restart();
+  assert.equal((await plan()).completedCount,0);
+  assert.equal((await plan('2026-12-28')).completedCount,3);
+  await call('/api/auth/logout',{method:'POST',cookie,body:{}});
+  cookie=(await call('/api/auth/login',{method:'POST',body:account})).cookie;
+  assert.equal((await plan()).completedCount,0);
+  assert.equal((await plan('2026-12-28')).completedCount,3);
+  const otherWeek=await plan('',other);
+  otherWeek.days[0].status='skipped';
+  const skipped=await call('/api/me/plan',{method:'PUT',cookie:other,body:otherWeek});
+  assert.equal(skipped.data.plan.days[0].displayStatus,'Skipped');
+  assert.equal((await plan()).days[0].displayStatus,'Start Workout');
+});
 
 test('guidance requires repeated comparable workouts and prioritizes recovery', () => {
   const now = Date.parse('2026-11-24T12:00:00Z');
@@ -140,7 +244,7 @@ test('registration, persistent session, profile and account isolation',async t=>
 });
 
 test('assessment validation and activity persistence are user scoped',async t=>{
-  const {base}=await startApp(t);const account=await json(base,'/api/auth/register',{method:'POST',body:registration('fit@example.test')});
+  const {base}=await startApp(t,{},undefined,undefined,'2026-11-23T12:00:00Z');const account=await json(base,'/api/auth/register',{method:'POST',body:registration('fit@example.test')});
   const invalid=await json(base,'/api/me/assessment',{method:'PUT',cookie:account.cookie,body:{fitnessLevel:'Expert'}});assert.equal(invalid.response.status,400);
   const assessment=await json(base,'/api/me/assessment',{method:'PUT',cookie:account.cookie,body:{gender:'Female',age:22,weightKg:62,heightFeet:5,heightInches:4,bodyType:'Athletic',goal:'Gain Muscle',workoutDays:['Mon','Wed','Fri'],fitnessLevel:"I've been off fitness for last 6 months",squatCount:'6-15',pushupCount:'1-5',pullupCount:'0',seriousInjuries:'No'}});
   assert.equal(assessment.response.status,200);assert.equal(assessment.data.user.assessment.goal,'Gain Muscle');
@@ -160,8 +264,10 @@ test('assessment validation and activity persistence are user scoped',async t=>{
   const water=await json(base,'/api/me/nutrition/water',{method:'POST',cookie:account.cookie,body:{date:'2026-11-23',amountMl:350}});assert.equal(water.response.status,201);
   const nutritionDay=await json(base,'/api/me/nutrition?date=2026-11-23',{cookie:account.cookie});assert.equal(nutritionDay.data.logs[0].name,'Dal, rice and seasonal vegetables');assert.equal(nutritionDay.data.water[0].amountMl,350);assert.equal(nutritionDay.data.waterGoalMl,2500);
   const guidedDay=plannedDays[0],guidedWorkout=guidedDay.phases.find(p=>p.name==='Workout').exercises.length,guidedTotal=guidedDay.phases.reduce((sum,p)=>sum+p.exercises.length,0);
-  const sessionId='progress-check-session-01',completed=await json(base,'/api/me/workouts/complete',{method:'POST',cookie:account.cookie,body:{sessionId,day:guidedDay.day,minutes:26,exercisesCompleted:guidedTotal,exercisesSkipped:0,setsCompleted:guidedWorkout*3+guidedTotal-guidedWorkout,completionPercent:100,exerciseLogs:[{exercise:guidedDay.phases[1].exercises[0],setsCompleted:1,setLogs:[{setNumber:1,reps:10,weightKg:10}]}]}});assert.equal(completed.response.status,200);assert.equal(completed.data.history.length,1);assert.equal(completed.data.history[0].setsCompleted,guidedWorkout*3+guidedTotal-guidedWorkout);assert.equal(completed.data.history[0].completionPercent,100);assert.equal(completed.data.workout.exerciseLogs[0].setLogs[0].reps,10);
-  const duplicateWorkout=await json(base,'/api/me/workouts/complete',{method:'POST',cookie:account.cookie,body:{sessionId,day:guidedDay.day,minutes:26,exercisesCompleted:guidedTotal,exercisesSkipped:0,setsCompleted:guidedWorkout*3+guidedTotal-guidedWorkout,completionPercent:100}});assert.equal(duplicateWorkout.data.history.length,1,'retries do not duplicate a completed session');
+  const reference={weekStart:plan.data.plan.weekStart,instanceId:guidedDay.instanceId,scheduledDate:guidedDay.scheduledDate};
+  assert.equal((await json(base,'/api/me/workouts/start',{method:'POST',cookie:account.cookie,body:reference})).response.status,200);
+  const sessionId='progress-check-session-01',completed=await json(base,'/api/me/workouts/complete',{method:'POST',cookie:account.cookie,body:{sessionId,...reference,minutes:26,exercisesCompleted:guidedTotal,exercisesSkipped:0,setsCompleted:guidedWorkout*3+guidedTotal-guidedWorkout,completionPercent:100,exerciseLogs:[{exercise:guidedDay.phases[1].exercises[0],setsCompleted:1,setLogs:[{setNumber:1,reps:10,weightKg:10}]}]}});assert.equal(completed.response.status,200);assert.equal(completed.data.history.length,1);assert.equal(completed.data.history[0].setsCompleted,guidedWorkout*3+guidedTotal-guidedWorkout);assert.equal(completed.data.history[0].completionPercent,100);assert.equal(completed.data.workout.exerciseLogs[0].setLogs[0].reps,10);
+  const duplicateWorkout=await json(base,'/api/me/workouts/complete',{method:'POST',cookie:account.cookie,body:{sessionId,...reference,minutes:26,exercisesCompleted:guidedTotal,exercisesSkipped:0,setsCompleted:guidedWorkout*3+guidedTotal-guidedWorkout,completionPercent:100}});assert.equal(duplicateWorkout.data.history.length,1,'retries do not duplicate a completed session');
   const feedback=await json(base,'/api/me/workouts/feedback',{method:'POST',cookie:account.cookie,body:{workoutId:completed.data.workout.id,difficulty:'too-hard',energy:2,satisfaction:3,discomfort:true,completedAll:false,challengingExercises:[],notes:'Joint discomfort'}});assert.equal(feedback.response.status,200);
   const weekTwo=await json(base,'/api/me/plan/generate',{method:'POST',cookie:account.cookie,body:{}});assert.equal(weekTwo.data.plan.weekNumber,2);assert.deepEqual(weekTwo.data.plan.days.find(d=>d.day===guidedDay.day).phases.map(p=>p.exercises),guidedDay.phases.map(p=>p.exercises),'exercise mix stays steady inside a two-week block');
   const weekThree=await json(base,'/api/me/plan/generate',{method:'POST',cookie:account.cookie,body:{}});assert.equal(weekThree.data.plan.weekNumber,3);assert.equal(weekThree.data.plan.weeklyProgressionPercent,0,'recent discomfort holds intensity progression');const changedDay=weekThree.data.plan.days.find(d=>d.day===guidedDay.day);for(let i=0;i<3;i++)assert.equal(changedDay.phases[i].exercises.filter(name=>!guidedDay.phases[i].exercises.includes(name)).length,1,'one exercise per phase changes at the next block');

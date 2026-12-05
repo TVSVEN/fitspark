@@ -1,3 +1,4 @@
+import { calendarView, localDate, scheduleWeek, shiftDate, weekdays, weekOf } from './workout-calendar.mjs';
 import { assessReadiness, readinessFields, trainingGuidance } from './training-guidance.mjs';
 import { rankExerciseVideo, publisherTieBreak, videoConfidenceOrder } from './exercise-video-relevance.mjs';
 import { homeCategories, homeEquipment, homeExerciseAllowed, selectHomeExercises } from '../../apps/web/src/lib/home-workout.mjs';
@@ -543,6 +544,26 @@ function currentTrainingGuidance(user) {
   const readiness = age >= 0 && age < 24 * 3600000 && calendarDistance < 36 * 3600000 ? recent : null;
   return trainingGuidance(user.workoutHistory, readiness, {now});
 }
+function workoutContext(req, user) {
+  const requested = new URL(req.url,'http://localhost').searchParams.get('tz');
+  let timeZone = user.workoutTimeZone || 'UTC';
+  if (typeof requested === 'string' && requested.length <= 100) {
+    try { timeZone = new Intl.DateTimeFormat('en', {timeZone:requested}).resolvedOptions().timeZone; } catch {}
+  }
+  const now = new Date();
+  const today = localDate(now,timeZone);
+  return {now,timeZone,today,currentWeek:weekOf(today)};
+}
+function storedSchedule(user, context, weekStart = context.currentWeek) {
+  user.workoutWeeks ||= {};
+  if (!user.workoutWeeks[weekStart] && weekStart === context.currentWeek) {
+    user.workoutWeeks[weekStart] = scheduleWeek(user.plan,weekStart,context.timeZone);
+  }
+  return user.workoutWeeks[weekStart];
+}
+function viewSchedule(user, plan, context) {
+  return calendarView(plan,user.workoutHistory || [],context.today);
+}
 function buildPlan(user) {
   const a=user.assessment;if(!a)return null;
   const currentWeek=Number(user.plan?.weekNumber??(user.plan?1:0));
@@ -665,7 +686,7 @@ function nextVideoSearchAt(record) {
 async function api(req,res,url) {
   const path=url.pathname;
   if(req.method!=='GET'&&!checkOrigin(req))return send(res,403,{error:'Request origin rejected.'});
-  if(req.method==='GET'&&path==='/api/health')return send(res,200,{status:'ok',apiVersion:39,storage:'local-json-development',warning:'Not production storage',exerciseVideoProvider:'youtube',exerciseVideoConfigured:Boolean(process.env.FITSPARK_YOUTUBE_API_KEY),gymProvider:gymPlaceSearch.provider==='Google Maps Demo Key'?'google-maps-demo':'openstreetmap'});
+  if(req.method==='GET'&&path==='/api/health')return send(res,200,{status:'ok',apiVersion:40,storage:'local-json-development',warning:'Not production storage',exerciseVideoProvider:'youtube',exerciseVideoConfigured:Boolean(process.env.FITSPARK_YOUTUBE_API_KEY),gymProvider:gymPlaceSearch.provider==='Google Maps Demo Key'?'google-maps-demo':'openstreetmap'});
   if(req.method==='GET'&&path==='/api/gyms/status')return send(res,200,{configured:gymPlaceSearch.configured,provider:gymPlaceSearch.provider,message:process.env.FITSPARK_GOOGLE_PLACES_SERVER_KEY?'Google Maps Demo Key is active for prototype searches. Daily usage limits apply; no billing account is configured.':'Search uses community-mapped OpenStreetMap data. No API key or billing setup is required; coverage may be incomplete.'});
   if(req.method==='GET'&&path==='/api/gyms/search'){
     const ip=req.socket.remoteAddress||'unknown',now=Date.now(),recent=(gymSearchLimits.get(ip)||[]).filter(time=>now-time<60_000);
@@ -1063,20 +1084,81 @@ async function api(req,res,url) {
       const v=await body(req);if(!Number.isFinite(v.heightCm)&&Number.isInteger(v.heightFeet)&&Number.isInteger(v.heightInches))v.heightCm=Math.round((v.heightFeet*12+v.heightInches)*2.54*10)/10;
       v.workoutLocation ||= 'Home';v.workoutDurationMinutes ||= 30;v.equipment ||= [];v.dietaryPreference ||= 'No preference';v.restrictions ??='';
       const errors=assessmentErrors(v);if(Object.keys(errors).length)return send(res,400,{error:'Complete the required assessment fields.',fields:errors});
-      user.assessment={...v,gender:v.gender||null,updatedAt:new Date().toISOString()};user.plan=buildPlan(user);await persist();return send(res,200,{user:safeUser(user),plan:user.plan});
+      const context = workoutContext(req,user);
+      user.assessment={...v,gender:v.gender||null,updatedAt:context.now.toISOString()};
+      user.plan=buildPlan(user);
+      user.workoutTimeZone=context.timeZone;
+      user.workoutWeeks ||= {};
+      const previous=user.workoutWeeks[context.currentWeek];
+      const schedule=scheduleWeek(user.plan,context.currentWeek,context.timeZone);
+      if(previous) {
+        schedule.days=schedule.days.map((day,index)=>{
+          const prior=previous.days[index];
+          return prior.scheduledDate<context.today||prior.startedAt||prior.status==='skipped'?prior:day;
+        });
+        schedule.workoutDays=schedule.days.filter(day=>day.instanceId&&day.status!=='skipped').map(day=>day.day);
+      }
+      user.workoutWeeks[context.currentWeek]=schedule;
+      await persist();
+      return send(res,200,{user:safeUser(user),plan:viewSchedule(user,schedule,context)});
     }
     if(req.method==='GET'&&path==='/api/me/plan'){
       if(!user.plan)return send(res,409,{error:'Complete your fitness assessment to generate a plan.'});
-      const incomplete=!catalogScenario&&user.plan.days?.some(d=>d.status==='planned'&&(d.phases?.length!==3||d.phases[0]?.exercises?.length<3||d.phases[0]?.exercises?.length>6||d.phases[1]?.exercises?.length<8||d.phases[1]?.exercises?.length>11||d.phases[2]?.exercises?.length<3||d.phases[2]?.exercises?.length>5));
-      if(incomplete&&user.assessment){user.plan=buildPlan(user);await persist();}
-      return send(res,200,{plan:user.plan,guidance:currentTrainingGuidance(user)});
+      const context = workoutContext(req,user);
+      const requested = url.searchParams.get('week') || context.currentWeek;
+      if (!validDate(requested) || requested !== weekOf(requested)) return send(res,400,{error:'Choose a Monday to view the training week.'});
+      const hadWeek = Boolean(user.workoutWeeks?.[requested]);
+      const stored = storedSchedule(user,context,requested);
+      if (!hadWeek && stored) {
+        user.workoutTimeZone=context.timeZone;
+        await persist();
+      }
+      const preview = requested >= context.currentWeek ? user.plan : {...user.plan,days:[],workoutDays:[]};
+      const legacyHistory = (user.workoutHistory || []).filter(item => {
+        if (item.instanceId || !Number.isFinite(Date.parse(item.completedAt))) return false;
+        return weekOf(validDate(item.completedDate)?item.completedDate:localDate(new Date(item.completedAt),context.timeZone)) === requested;
+      }).map(item => ({id:item.id,focus:item.focus,completionPercent:item.completionPercent,date:validDate(item.completedDate)?item.completedDate:localDate(new Date(item.completedAt),context.timeZone)}));
+      return send(res,200,{plan:viewSchedule(user,stored || scheduleWeek(preview,requested,context.timeZone),context),currentWeek:context.currentWeek,recordedWeek:Boolean(stored),legacyHistory,guidance:currentTrainingGuidance(user)});
     }
     if(req.method==='PUT'&&path==='/api/me/plan'){
-      const v=await body(req);if(!v||!Array.isArray(v.days)||v.days.length!==7)return send(res,400,{error:'Invalid weekly plan.'});
+      const v=await body(req),context=workoutContext(req,user);
+      const schedule=user.workoutWeeks?.[context.currentWeek];
+      if(!schedule||v?.weekStart!==context.currentWeek||!Array.isArray(v.days)||v.days.length!==7
+        ||v.days.some((day,index)=>day?.day!==weekdays[index]))return send(res,409,{error:'Refresh the current training week before making changes.'});
+      const priorView=viewSchedule(user,schedule,context);
+      const used = new Set();
+      for (const [index,day] of v.days.entries()) {
+        const priorDay=priorView.days[index];
+        const source=day.instanceId && priorView.days.find(item=>item.instanceId===day.instanceId);
+        const moved=source && source.day!==day.day;
+        if ((source && used.has(source.instanceId)) || (day.instanceId && !source)
+          || (['planned','skipped','completed'].includes(day.status) && !source)
+          || (source?.status==='completed' && (moved || day.status!=='completed'))
+          || (day.status==='completed' && source?.status!=='completed')
+          || (moved && (source.status!=='planned' || source.startedAt || priorDay.scheduledDate<context.today))
+          || ((priorDay.status==='completed'||priorDay.startedAt) && (source?.instanceId!==priorDay.instanceId || day.status!==priorDay.status))) {
+          return send(res,409,{error:'This workout changed or has already started. Refresh the week before editing.'});
+        }
+        if(source)used.add(source.instanceId);
+        if(source?.status==='completed'||source?.startedAt){
+          v.days[index]={...schedule.days[index]};
+          continue;
+        }
+        v.days[index]={day:priorDay.day,scheduledDate:priorDay.scheduledDate,status:day.status,
+          focus:source?.focus||'Rest & recovery',muscleGroups:source?.muscleGroups,phases:source?(day.status==='skipped'?source.phases:day.phases):[],
+          instanceId:source?.instanceId,movedTo:day.status==='rest'?priorDay.movedTo:undefined,rescheduledFrom:moved?(source.rescheduledFrom||source.scheduledDate):source?.rescheduledFrom};
+      }
+      for(const item of schedule.days){
+        if(item.instanceId&&!used.has(item.instanceId)) return send(res,400,{error:'Use Skip to remove a workout from the current week.'});
+        if(!item.instanceId)continue;
+        const destination=v.days.find(day=>day.instanceId===item.instanceId);
+        const previousSlot=v.days.find(day=>day.day===item.day);
+        if(destination.day!==item.day && previousSlot.status==='rest')previousSlot.movedTo=destination.scheduledDate;
+      }
       for (const day of v.days) {
-        if (!['planned','rest','completed'].includes(day.status) || !Array.isArray(day.phases)) return send(res,400,{error:'Invalid workout day.'});
+        if (!['planned','rest','skipped','completed'].includes(day.status) || !Array.isArray(day.phases)) return send(res,400,{error:'Invalid workout day.'});
         if (day.status !== 'planned') continue;
-        const prior = user.plan?.days.find(item => item.day === day.day);
+        const prior = schedule.days.find(item => item.instanceId === day.instanceId);
         const min = [3, 8, 3], max = [6, 11, 5];
         if (day.phases.length !== 3 || !day.phases.every((phase, i) => {
           if (!Array.isArray(phase.exercises) || !phase.exercises.every(name => typeof name === 'string' && name.trim().length >= 2 && name.length <= 100)) return false;
@@ -1092,7 +1174,7 @@ async function api(req,res,url) {
         return map.set(key,(map.get(key) || 0) + 1);
       },new Map());
       for (const day of v.days.filter(day => day.status === 'planned')) {
-        const previous = user.plan?.days.find(item => item.day === day.day);
+        const previous = schedule.days.find(item => item.instanceId === day.instanceId);
         for (const [index,phase] of day.phases.entries()) {
           const prior = counts(previous?.phases[index]?.exercises || []);
           if ([...counts(phase.exercises)].some(([key,total]) => total > Math.max(1,prior.get(key) || 0))) {
@@ -1107,23 +1189,36 @@ async function api(req,res,url) {
           })) return send(res,400,{error:'Choose an available catalog movement for this workout phase.'});
         }
       }
-      user.plan={...v,updatedAt:new Date().toISOString()};await persist();return send(res,200,{plan:user.plan});
+      schedule.days=v.days;schedule.workoutDays=v.days.filter(day=>day.instanceId&&day.status!=='skipped').map(day=>day.day);await persist();return send(res,200,{plan:viewSchedule(user,schedule,context)});
     }
-    if(req.method==='POST'&&path==='/api/me/workouts/complete'){
-      const v=await body(req),day=typeof v.day==='string'?v.day:'',measuredMinutes=Number.isInteger(v.minutes)&&v.minutes>=1&&v.minutes<=600?v.minutes:null;const target=user.plan?.days.find(d=>d.day===day);
-      if(!target||!['planned','completed'].includes(target.status))return send(res,409,{error:'That day has no scheduled workout to complete.'});
+    if(req.method==='POST'&&['/api/me/workouts/start','/api/me/workouts/complete'].includes(path)){
+      const v=await body(req),context=workoutContext(req,user);
+      const schedule=typeof v?.weekStart==='string'&&validDate(v.weekStart)?user.workoutWeeks?.[v.weekStart]:null;
+      const target=schedule?.days.find(item=>item.instanceId&&item.instanceId===v.instanceId&&item.scheduledDate===v.scheduledDate);
+      if(!target||target.status!=='planned'||target.catalogLimitation)return send(res,409,{error:'This scheduled workout is unavailable. Refresh your Training Plan.'});
+      const history=user.workoutHistory ||= [];
+      const matching=item=>item.instanceId===target.instanceId&&item.weekStart===schedule.weekStart&&item.scheduledDate===target.scheduledDate;
       const sessionId=typeof v.sessionId==='string'&&/^[a-zA-Z0-9:_-]{8,100}$/.test(v.sessionId)?v.sessionId:null;
-      const duplicate=sessionId&&(user.workoutHistory||[]).find(item=>item.sessionId===sessionId);
-      if(duplicate)return send(res,200,{plan:user.plan,history:user.workoutHistory,workout:duplicate});
-      const integerField=(key,max,fallback)=>v[key]===undefined?fallback:Number.isInteger(v[key])&&v[key]>=0&&v[key]<=max?v[key]:null;
-      const scheduledMovements=target.phases.reduce((sum,phase)=>sum+phase.exercises.length,0),workoutMovements=target.phases.find(phase=>phase.name==='Workout')?.exercises.length||0;
-      const exercisesCompleted=integerField('exercisesCompleted',30,scheduledMovements),exercisesSkipped=integerField('exercisesSkipped',30,0),setsCompleted=integerField('setsCompleted',200,workoutMovements*3),completionPercent=integerField('completionPercent',100,100);
-      if([exercisesCompleted,exercisesSkipped,setsCompleted,completionPercent].some(value=>value===null))return send(res,400,{error:'Include valid completed/skipped movement counts, completed sets, and completion percentage.'});
+      const duplicate=history.find(item=>matching(item)&&(item.completionPercent===100||sessionId&&item.sessionId===sessionId));
+      if(path.endsWith('/start')){
+        if(duplicate||(target.scheduledDate!==context.today&&!(target.startedAt&&context.now.getTime()-Date.parse(target.startedAt)<86400000)))return send(res,409,{error:'Only today’s unfinished workout can be started.'});
+        if(!target.startedAt){target.startedAt=context.now.toISOString();await persist();}
+        return send(res,200,{plan:viewSchedule(user,schedule,context)});
+      }
+      if(duplicate)return send(res,200,{plan:viewSchedule(user,schedule,context),history,workout:duplicate});
+      const elapsed=context.now.getTime()-Date.parse(target.startedAt);
+      if(!sessionId||!Number.isFinite(elapsed)||elapsed<0||elapsed>24*3600000)
+        return send(res,409,{error:'Start the scheduled workout before saving completion.'});
+      const day=target.day,measuredMinutes=Number.isInteger(v.minutes)&&v.minutes>=1&&v.minutes<=600?v.minutes:null;
+      const integerField=(key,max)=>Number.isInteger(v[key])&&v[key]>=0&&v[key]<=max?v[key]:null;
+      const scheduledMovements=target.phases.reduce((sum,phase)=>sum+phase.exercises.length,0);
+      const exercisesCompleted=integerField('exercisesCompleted',30),exercisesSkipped=integerField('exercisesSkipped',30),setsCompleted=integerField('setsCompleted',200),completionPercent=integerField('completionPercent',100);
+      if([exercisesCompleted,exercisesSkipped,setsCompleted,completionPercent].some(value=>value===null)||exercisesCompleted+exercisesSkipped>scheduledMovements||(completionPercent===100&&exercisesCompleted!==scheduledMovements))return send(res,400,{error:'Include valid completed/skipped movement counts, completed sets, and completion percentage.'});
       const allowedExercises=new Set(target.phases.find(phase=>phase.name==='Workout')?.exercises||[]),rawLogs=Array.isArray(v.exerciseLogs)?v.exerciseLogs:[];
       if(rawLogs.length>11||rawLogs.some(item=>!item||typeof item.exercise!=='string'||!allowedExercises.has(item.exercise)||!Number.isInteger(item.setsCompleted)||item.setsCompleted<0||item.setsCompleted>5||!Array.isArray(item.setLogs)||item.setLogs.length!==item.setsCompleted||item.setLogs.some((set,index)=>!set||set.setNumber!==index+1||(set.reps!==null&&(!Number.isInteger(set.reps)||set.reps<1||set.reps>1000))||(set.weightKg!==null&&(!Number.isFinite(set.weightKg)||set.weightKg<0||set.weightKg>500)))))return send(res,400,{error:'Exercise performance must match completed workout movements and contain valid set, repetition, and weight records.'});
-      const id=newId(),workout={id,sessionId,day,focus:target.focus,muscleGroups:target.muscleGroups||[],minutes:measuredMinutes||0,exercisesCompleted,exercisesSkipped,setsCompleted,completionPercent,exerciseLogs:rawLogs,feedback:null,completedAt:new Date().toISOString()};
-      target.status='completed';user.workoutHistory=user.workoutHistory||[];user.workoutHistory.unshift(workout);await persist();
-      return send(res,200,{plan:user.plan,history:user.workoutHistory,workout});
+      const id=newId(),workout={id,sessionId,day,instanceId:target.instanceId,scheduledDate:target.scheduledDate,weekStart:schedule.weekStart,timeZone:context.timeZone,completedDate:context.today,focus:target.focus,muscleGroups:target.muscleGroups||[],minutes:measuredMinutes||0,exercisesCompleted,exercisesSkipped,setsCompleted,completionPercent,exerciseLogs:rawLogs,feedback:null,completedAt:context.now.toISOString()};
+      history.unshift(workout);await persist();
+      return send(res,200,{plan:viewSchedule(user,schedule,context),history,workout});
     }
     if(req.method==='POST'&&path==='/api/me/workouts/feedback'){
       const v=await body(req),workoutId=typeof v.workoutId==='string'?v.workoutId:'',record=(user.workoutHistory||[]).find(item=>item.id===workoutId);
@@ -1135,7 +1230,12 @@ async function api(req,res,url) {
       record.feedback={difficulty,energy,satisfaction,discomfort,completedAll,challengingExercises:challenging,notes,submittedAt:new Date().toISOString()};await persist();return send(res,200,{workout:record});
     }
     if(req.method==='POST'&&path==='/api/me/plan/generate'){
-      if(!user.assessment)return send(res,409,{error:'Complete your fitness assessment to generate a plan.'});user.plan=buildPlan(user);await persist();return send(res,200,{plan:user.plan});
+      if(!user.assessment)return send(res,409,{error:'Complete your fitness assessment to generate a plan.'});
+      const context=workoutContext(req,user),next=shiftDate(context.currentWeek,7);
+      storedSchedule(user,context);
+      user.plan=buildPlan(user);
+      user.workoutWeeks[next]=scheduleWeek(user.plan,next,context.timeZone);
+      await persist();return send(res,200,{plan:viewSchedule(user,user.workoutWeeks[next],context)});
     }
     if(req.method==='GET'&&path==='/api/me/activities')return send(res,200,{activities:user.activities||[]});
     if(req.method==='GET'&&path==='/api/me/workouts/history')return send(res,200,{history:user.workoutHistory||[]});
@@ -1195,7 +1295,8 @@ async function api(req,res,url) {
       const weekStart = new Date(Date.parse(date+'T00:00:00Z') - 6*86400000).toISOString().slice(0,10);
       const weekMeals = (user.nutritionLogs || []).filter(item => item.date >= weekStart && item.date <= date);
       const weekWater = (user.waterEntries || []).filter(item => item.date >= weekStart && item.date <= date);
-      return send(res,200,{preferences:user.nutritionPreferences || {}, trainingDay:user.plan?.days?.some(day => day.day === new Date(date+'T00:00:00Z').toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}) && ['planned','completed'].includes(day.status)) || false,
+      const scheduledWeek=user.workoutWeeks?.[weekOf(date)];
+      return send(res,200,{preferences:user.nutritionPreferences || {}, trainingDay:scheduledWeek?.days.some(day=>day.scheduledDate===date&&day.status==='planned') || false,
         week:{mealDays:new Set(weekMeals.map(item=>item.date)).size,waterDays:new Set(weekWater.map(item=>item.date)).size,
           calories:weekMeals.reduce((total,item)=>total+item.calories,0)},selections:user.nutritionSelections||{},logs:(user.nutritionLogs||[]).filter(x=>x.date===date),water:(user.waterEntries||[]).filter(x=>x.date===date),waterGoalMl:user.waterGoalMl||2000});
     }
@@ -1246,7 +1347,8 @@ async function api(req,res,url) {
       const v=await body(req);if(typeof v.exercise!=='string'||v.exercise.length>100||!Number.isInteger(v.minutes)||v.minutes<1||v.minutes>600||!Number.isInteger(v.sets)||v.sets<1||v.sets>100||!Number.isInteger(v.reps)||v.reps<1||v.reps>1000)return send(res,400,{error:'Invalid activity record.'});
       const setLogs=Array.isArray(v.setLogs)?v.setLogs.slice(0,100).map((x,i)=>({setNumber:i+1,reps:Number(x.reps),weightKg:Number.isFinite(x.weightKg)&&x.weightKg>=0&&x.weightKg<=500?x.weightKg:null})):[];
       if(setLogs.some(x=>!Number.isInteger(x.reps)||x.reps<1||x.reps>1000)||setLogs.length&&setLogs.length!==v.sets)return send(res,400,{error:'Set records must match the completed set count.'});
-      user.activities=user.activities||[];const entry={id:newId(),exercise:v.exercise,minutes:v.minutes,sets:v.sets,reps:v.reps,weightKg:Number.isFinite(v.weightKg)&&v.weightKg>=0&&v.weightKg<=500?v.weightKg:null,setLogs,completedAt:new Date().toISOString()};user.activities.unshift(entry);await persist();return send(res,201,{activity:entry});
+      const context=workoutContext(req,user);
+      user.activities=user.activities||[];const entry={id:newId(),exercise:v.exercise,kind:v.kind==='workout'?'workout':undefined,minutes:v.minutes,sets:v.sets,reps:v.reps,weightKg:Number.isFinite(v.weightKg)&&v.weightKg>=0&&v.weightKg<=500?v.weightKg:null,setLogs,completedAt:context.now.toISOString(),completedDate:context.today};user.activities.unshift(entry);await persist();return send(res,201,{activity:entry});
     }
     return send(res,404,{error:'API route not found.'});
   }
