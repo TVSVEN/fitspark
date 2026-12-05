@@ -2,6 +2,12 @@ const STOP_WORDS = new Set(['a','an','the','and','or','of','to','for','with','ho
 const VARIATION_WORDS = new Set(['incline','decline','flat','seated','standing','lying','hammer','romanian','bulgarian','neutral','wide','close','single','double','one','arm','leg','machine','cable','barbell','dumbbell','kettlebell','band','bench','overhead','reverse','front','rear','sumo','conventional','standard','narrow','grip','assisted','weighted','bodyweight']);
 const tokens=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)?.filter(x=>x.length>1&&!STOP_WORDS.has(x)).map(x=>x.endsWith('s')&&x.length>4?x.slice(0,-1):x)||[];
 
+export function hasFunctionalVideoReview(video, record) {
+  const checks = record?.candidateReviews?.[video?.videoId]?.checks;
+  return Boolean(video?.playbackVerifiedAt && ['exactExerciseMatch', 'equipmentVariation', 'technique', 'embedPlayback']
+    .every(check => checks?.[check] === true));
+}
+
 export function youtubeDurationSeconds(duration){
   const match=/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?$/.exec(String(duration||''));
   return match?.slice(1).some(Boolean)?Number(match[1]||0)*3600+Number(match[2]||0)*60+Number(match[3]||0):null;

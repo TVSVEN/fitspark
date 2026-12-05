@@ -1,5 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$minimumApiVersion = 37
 $nodeHome = Join-Path $env:LOCALAPPDATA 'nvm\v24.15.0'
 $node = Join-Path $nodeHome 'node.exe'
 $npm = Join-Path $nodeHome 'npm.cmd'
@@ -39,7 +40,7 @@ if (Test-Path $apiEnvPath) {
   $googleKeyLine = Get-Content -LiteralPath $apiEnvPath | Where-Object { $_ -match '^FITSPARK_GOOGLE_PLACES_SERVER_KEY=(.+)$' } | Select-Object -First 1
   if ($googleKeyLine -and (($googleKeyLine -replace '^FITSPARK_GOOGLE_PLACES_SERVER_KEY=','').Trim() -ne '')) { $expectedGymProvider = 'google-maps-demo' }
 }
-$apiReady = $apiHealth -and [int]$apiHealth.apiVersion -ge 35 -and $apiHealth.gymProvider -eq $expectedGymProvider
+$apiReady = $apiHealth -and [int]$apiHealth.apiVersion -ge $minimumApiVersion -and $apiHealth.gymProvider -eq $expectedGymProvider
 if (-not $apiReady) {
   $listener = Get-NetTCPConnection -LocalPort 4173 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
   if ($listener) {
@@ -65,7 +66,7 @@ if (-not (Test-Endpoint 'http://127.0.0.1:5173/')) {
 $ready = $false
 for ($i = 0; $i -lt 40; $i++) {
   try { $apiHealth = Invoke-RestMethod -Uri 'http://127.0.0.1:4173/api/health' -TimeoutSec 2 } catch { $apiHealth = $null }
-  if ($apiHealth -and [int]$apiHealth.apiVersion -ge 35 -and $apiHealth.gymProvider -eq $expectedGymProvider -and (Test-Endpoint 'http://127.0.0.1:5173/')) {
+  if ($apiHealth -and [int]$apiHealth.apiVersion -ge $minimumApiVersion -and $apiHealth.gymProvider -eq $expectedGymProvider -and (Test-Endpoint 'http://127.0.0.1:5173/')) {
     $ready = $true
     break
   }

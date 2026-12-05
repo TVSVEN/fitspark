@@ -9016,24 +9016,60 @@
       ],
       "exerciseName": "Clap Push-ups",
       "videoProvider": "youtube",
-      "videoId": null,
-      "videoUrl": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
-      "videoTitle": null,
-      "source": null,
-      "duration": null,
+      "videoId": "rmg9CqSCYUw",
+      "videoUrl": "https://www.youtube.com/watch?v=rmg9CqSCYUw",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/rmg9CqSCYUw?rel=0&playsinline=1",
+      "thumbnailUrl": "https://i.ytimg.com/vi/rmg9CqSCYUw/maxresdefault.jpg",
+      "videoTitle": "Clap Push Ups | Chest | Strength and Conditioning Exercises",
+      "source": "Rehab My Patient",
+      "duration": "PT39S",
       "backupVideo": null,
-      "verificationStatus": "missing",
+      "verificationStatus": "legacy",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-03T13:37:40.271Z",
+      "lastVerificationDate": "2026-12-03T17:58:14.851Z",
       "expiresAt": "2026-12-02T17:39:43.548Z",
-      "durationSeconds": null,
+      "durationSeconds": 39,
       "exercisePhases": [
         "workout"
       ],
       "phaseDurationMaxSeconds": 90,
-      "candidateVideos": [],
+      "candidateVideos": [
+        {
+          "provider": "youtube",
+          "videoId": "rmg9CqSCYUw",
+          "title": "Clap Push Ups | Chest | Strength and Conditioning Exercises",
+          "description": "Lying flat on the floor with your hands in a standard and comfortable press up position on your toes with your shoulder blades retracted, explosively push yourself off of the ground with a braced trunk keeping the elbows tucked close to the body, once your hands are off the floor bring both of them together in front of you and clap. Instantly bring both hands to the ground and lower yourself down slowly, creating tension to repeat the movement.\n\nRehab My Patient is exercise prescription software used and loved by many therapists around the world. Please go to www.rehabmypatient.com to find more info about our software and start your free trial!\r\nFor members of the public, go to www.rehabme.com for more information on exercises.",
+          "channel": "Rehab My Patient",
+          "channelId": "UC4NjKx32m_IFZcPUMODpEng",
+          "publishedAt": "2023-02-06T19:37:35Z",
+          "duration": "PT39S",
+          "durationSeconds": 39,
+          "definition": "hd",
+          "language": "en-GB",
+          "captionsAvailable": true,
+          "embeddingAvailable": true,
+          "privacyStatus": "public",
+          "regionRestricted": false,
+          "thumbnail": "https://i.ytimg.com/vi/rmg9CqSCYUw/maxresdefault.jpg",
+          "watchUrl": "https://www.youtube.com/watch?v=rmg9CqSCYUw",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/rmg9CqSCYUw?rel=0&cc_load_policy=1",
+          "metadataMatchScore": 1,
+          "metadataRetrievedAt": "2026-12-03T17:58:14.800Z",
+          "sourcePriority": "standard-source",
+          "instructionalTitleCue": false,
+          "contentReviewStatus": "pending-manual-review",
+          "narrationVerificationStatus": "pending",
+          "backgroundMusicVerificationStatus": "pending",
+          "techniqueReviewStatus": "pending",
+          "instructionalQualityScore": null,
+          "exercisePhases": [
+            "workout"
+          ],
+          "durationMinSeconds": 30,
+          "durationMaxSeconds": 90,
+          "legacyRecovery": true
+        }
+      ],
       "contentReview": {
         "exactExerciseMatch": "pending",
         "humanInstructor": "pending",
@@ -9051,18 +9087,51 @@
         "equipmentVariation": "pending",
         "durationAppropriate": "pending"
       },
-      "approvalStatus": "missing",
+      "approvalStatus": "pending-manual-review",
       "videoLanguage": null,
-      "metadataVerified": false,
-      "embeddingAvailabilityStatus": "unavailable",
+      "metadataVerified": true,
+      "embeddingAvailabilityStatus": "available",
       "instructionalQualityScore": null,
       "alternativeVideo": null,
       "phaseDurationMinSeconds": 30,
       "rejectionReason": null,
       "exerciseCategory": "Chest & Back",
       "equipmentGroup": "Bodyweight",
-      "currentVideo": null,
-      "lastSearchAt": "2026-12-03T13:37:40.271Z"
+      "currentVideo": {
+        "provider": "youtube",
+        "videoId": "rmg9CqSCYUw",
+        "title": "Clap Push Ups | Chest | Strength and Conditioning Exercises",
+        "channel": "Rehab My Patient",
+        "duration": "PT39S",
+        "durationSeconds": 39,
+        "thumbnail": "https://i.ytimg.com/vi/rmg9CqSCYUw/maxresdefault.jpg",
+        "watchUrl": "https://www.youtube.com/watch?v=rmg9CqSCYUw",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/rmg9CqSCYUw?rel=0&playsinline=1",
+        "verificationStatus": "legacy",
+        "lastValidationDate": "2026-12-03T17:58:14.800Z",
+        "playbackVerifiedAt": "2026-12-03T17:58:14.851Z"
+      },
+      "lastSearchAt": "2026-12-03T13:37:40.271Z",
+      "reviewDrafts": {},
+      "metadataRetrievedAt": "2026-12-03T17:58:14.800Z",
+      "candidateReviews": {
+        "rmg9CqSCYUw": {
+          "verificationStatus": "legacy",
+          "reviewedAt": "2026-12-03T17:58:14.851Z",
+          "checks": {
+            "exactExerciseMatch": true,
+            "equipmentVariation": true,
+            "humanInstructor": true,
+            "notAIGenerated": true,
+            "notShortForm": true,
+            "bodyMovementVisible": true,
+            "technique": true,
+            "embedPlayback": true,
+            "integrationPermitted": true
+          },
+          "rejectionReason": null
+        }
+      }
     },
     "plyometric push ups": {
       "exerciseId": "ex-eba286682d0154",
@@ -9648,7 +9717,43 @@
       ],
       "phaseDurationMinSeconds": 30,
       "phaseDurationMaxSeconds": 90,
-      "candidateVideos": [],
+      "candidateVideos": [
+        {
+          "provider": "youtube",
+          "videoId": "7Ez_RjYy2Og",
+          "title": "Uneven Push Ups (Are They Worth It?…)",
+          "description": "",
+          "channel": "Primal Stride",
+          "channelId": "UCPvEhRFUsE_op1-cTON5ZIA",
+          "publishedAt": "2023-02-03T16:40:47Z",
+          "duration": "PT1M30S",
+          "durationSeconds": 90,
+          "definition": "hd",
+          "language": "en",
+          "captionsAvailable": false,
+          "embeddingAvailable": true,
+          "privacyStatus": "public",
+          "regionRestricted": false,
+          "thumbnail": "https://i.ytimg.com/vi/7Ez_RjYy2Og/maxresdefault.jpg",
+          "watchUrl": "https://www.youtube.com/watch?v=7Ez_RjYy2Og",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/7Ez_RjYy2Og?rel=0&cc_load_policy=1",
+          "metadataMatchScore": 1,
+          "metadataRetrievedAt": "2026-12-03T17:58:59.242Z",
+          "sourcePriority": "standard-source",
+          "instructionalTitleCue": false,
+          "contentReviewStatus": "pending-manual-review",
+          "narrationVerificationStatus": "pending",
+          "backgroundMusicVerificationStatus": "pending",
+          "techniqueReviewStatus": "pending",
+          "instructionalQualityScore": null,
+          "exercisePhases": [
+            "workout"
+          ],
+          "durationMinSeconds": 30,
+          "durationMaxSeconds": 90,
+          "legacyRecovery": true
+        }
+      ],
       "contentReview": {
         "exactExerciseMatch": "pending",
         "humanInstructor": "pending",
@@ -9667,21 +9772,21 @@
         "durationAppropriate": "pending"
       },
       "videoProvider": "youtube",
-      "videoId": null,
-      "videoUrl": null,
-      "embedUrl": null,
-      "thumbnailUrl": null,
-      "videoTitle": null,
-      "source": null,
-      "duration": null,
-      "durationSeconds": null,
+      "videoId": "7Ez_RjYy2Og",
+      "videoUrl": "https://www.youtube.com/watch?v=7Ez_RjYy2Og",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/7Ez_RjYy2Og?rel=0&playsinline=1",
+      "thumbnailUrl": "https://i.ytimg.com/vi/7Ez_RjYy2Og/maxresdefault.jpg",
+      "videoTitle": "Uneven Push Ups (Are They Worth It?…)",
+      "source": "Primal Stride",
+      "duration": "PT1M30S",
+      "durationSeconds": 90,
       "backupVideo": null,
-      "verificationStatus": "missing",
-      "approvalStatus": "missing",
-      "metadataVerified": false,
-      "embeddingAvailabilityStatus": "unavailable",
+      "verificationStatus": "legacy",
+      "approvalStatus": "pending-manual-review",
+      "metadataVerified": true,
+      "embeddingAvailabilityStatus": "available",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-02T13:34:56.904Z",
+      "lastVerificationDate": "2026-12-03T17:58:59.288Z",
       "expiresAt": "2026-12-02T17:39:44.904Z",
       "videoLanguage": null,
       "rejectionReason": null,
@@ -9689,7 +9794,40 @@
       "alternativeVideo": null,
       "exerciseCategory": "Chest & Back",
       "equipmentGroup": "Bodyweight",
-      "currentVideo": null
+      "currentVideo": {
+        "provider": "youtube",
+        "videoId": "7Ez_RjYy2Og",
+        "title": "Uneven Push Ups (Are They Worth It?…)",
+        "channel": "Primal Stride",
+        "duration": "PT1M30S",
+        "durationSeconds": 90,
+        "thumbnail": "https://i.ytimg.com/vi/7Ez_RjYy2Og/maxresdefault.jpg",
+        "watchUrl": "https://www.youtube.com/watch?v=7Ez_RjYy2Og",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/7Ez_RjYy2Og?rel=0&playsinline=1",
+        "verificationStatus": "legacy",
+        "lastValidationDate": "2026-12-03T17:58:59.242Z",
+        "playbackVerifiedAt": "2026-12-03T17:58:59.288Z"
+      },
+      "reviewDrafts": {},
+      "metadataRetrievedAt": "2026-12-03T17:58:59.242Z",
+      "candidateReviews": {
+        "7Ez_RjYy2Og": {
+          "verificationStatus": "legacy",
+          "reviewedAt": "2026-12-03T17:58:59.288Z",
+          "checks": {
+            "exactExerciseMatch": true,
+            "equipmentVariation": true,
+            "humanInstructor": true,
+            "notAIGenerated": true,
+            "notShortForm": true,
+            "bodyMovementVisible": true,
+            "technique": true,
+            "embedPlayback": true,
+            "integrationPermitted": true
+          },
+          "rejectionReason": null
+        }
+      }
     },
     "spiderman push ups": {
       "exerciseId": "ex-24ba906eb21fb8",
@@ -12258,7 +12396,7 @@
       "metadataVerified": false,
       "embeddingAvailabilityStatus": "unavailable",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-03T13:38:39.254Z",
+      "lastVerificationDate": "2026-12-03T18:00:01.209Z",
       "expiresAt": "2026-12-02T17:39:47.842Z",
       "videoLanguage": null,
       "instructionalQualityScore": null,
@@ -12267,7 +12405,25 @@
       "exerciseCategory": "Chest & Back",
       "equipmentGroup": "Machines & Cables",
       "currentVideo": null,
-      "lastSearchAt": "2026-12-03T13:38:39.254Z"
+      "lastSearchAt": "2026-12-03T13:38:39.254Z",
+      "reviewDrafts": {},
+      "candidateReviews": {
+        "MchdwQ855Ls": {
+          "verificationStatus": "rejected",
+          "reviewedAt": "2026-12-03T18:00:01.209Z",
+          "checks": {
+            "exactExerciseMatch": true,
+            "equipmentVariation": true,
+            "humanInstructor": true,
+            "notAIGenerated": true,
+            "bodyMovementVisible": true,
+            "technique": true,
+            "embedPlayback": true,
+            "integrationPermitted": true
+          },
+          "rejectionReason": "it is not a standard video outside Shorts and Reels."
+        }
+      }
     },
     "pec deck": {
       "exerciseId": "ex-df9ce6cf167f2e",
@@ -13091,6 +13247,41 @@
           ],
           "durationMinSeconds": 30,
           "durationMaxSeconds": 60
+        },
+        {
+          "provider": "youtube",
+          "videoId": "eQ_NBB6OBH4",
+          "title": "HOW TO: Chest \"Low-To-High\" Cable Fly (BIGGER UPPER CHEST) || PERFECT FORM",
+          "description": "For more upper chest growth you need to focus on exercises that place more emphasis on the area such as an incline press and low-to-high cables fly’s which we’ll be going over today.\n\nBut before we jump in, understand that FLYS are never a replacement for a compound movement like the bench press when trying to build muscle.  They are an accessory exercise that can be utilized 1 of three ways.  As a warm-up, as a superset or as a finisher (after compounds).\n\nHow YOU decide to incorporate \"Low-To-High\" Chest flys is up to you.  In fact, I’d experiment with all three ways.  However, my job in THIS video is to make sure you are following the 3 golden rules for perfect form!\n\n✅ Check out my EXERCISE DATABASE!\nhttps://muscularstrength.com/exercises\n\nARTICLE VERSION: https://muscularstrength.com/article/cable-chest-fly-low-to-high-upper-chest\n----------------------------------------\n🏆 GET MY FREE PROGRAM NOW:  https://muscularstrength.com/guaranteed_gains_sign_up_FREE \n\n📨 Join My MAILING LIST: https://muscularstrength.com/mailing-list\n\n💪🏻 CHECK OUT MY HOME & GYM WORKOUT PROGRAMS: https://muscularstrength.com/program-selector \n\n💯🏋️ONLINE COACHING: https://muscularstrength.com/consultations-scottherman \n\n📱 INSTAGRAM: https://www.instagram.com/scotthermanfitness \n📱 TIKTOK: https://www.tiktok.com/@scotthermanfitness \n----------------------------------------\nDOWNLOAD MY APP! – iPhone & Android! \nhttps://muscularstrength.com/phoneapp \n----------------------------------------\n\n#ScottHerman #Bodybuilding #MuscleGain",
+          "channel": "ScottHermanFitness",
+          "channelId": "UCEtMRF1ywKMc4sf3EXYyDzw",
+          "publishedAt": "2025-08-20T14:13:18Z",
+          "duration": "PT3M8S",
+          "durationSeconds": 188,
+          "definition": "hd",
+          "language": "en-US",
+          "captionsAvailable": false,
+          "embeddingAvailable": true,
+          "privacyStatus": "public",
+          "regionRestricted": false,
+          "thumbnail": "https://i.ytimg.com/vi/eQ_NBB6OBH4/maxresdefault.jpg",
+          "watchUrl": "https://www.youtube.com/watch?v=eQ_NBB6OBH4",
+          "embedUrl": "https://www.youtube-nocookie.com/embed/eQ_NBB6OBH4?rel=0&cc_load_policy=1",
+          "metadataMatchScore": 1,
+          "metadataRetrievedAt": "2026-12-03T18:00:16.567Z",
+          "sourcePriority": "suggested-fitness-education-source",
+          "instructionalTitleCue": true,
+          "contentReviewStatus": "pending-manual-review",
+          "narrationVerificationStatus": "pending",
+          "backgroundMusicVerificationStatus": "pending",
+          "techniqueReviewStatus": "pending",
+          "instructionalQualityScore": null,
+          "exercisePhases": [
+            "workout"
+          ],
+          "durationMinSeconds": 30,
+          "durationMaxSeconds": 90,
+          "legacyRecovery": true
         }
       ],
       "contentReview": {
@@ -13111,21 +13302,21 @@
         "durationAppropriate": "pending"
       },
       "videoProvider": "youtube",
-      "videoId": "oBLBHKjEYn4",
-      "videoUrl": "https://www.youtube.com/watch?v=oBLBHKjEYn4",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/oBLBHKjEYn4?rel=0&cc_load_policy=1",
-      "thumbnailUrl": "https://i.ytimg.com/vi/oBLBHKjEYn4/maxresdefault.jpg",
-      "videoTitle": "Build Your Chest With These 5 Exercises!! #3D #chestworkout",
-      "source": "Josh Bailey",
-      "duration": "PT38S",
-      "durationSeconds": 38,
+      "videoId": "eQ_NBB6OBH4",
+      "videoUrl": "https://www.youtube.com/watch?v=eQ_NBB6OBH4",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/eQ_NBB6OBH4?rel=0&playsinline=1",
+      "thumbnailUrl": "https://i.ytimg.com/vi/eQ_NBB6OBH4/maxresdefault.jpg",
+      "videoTitle": "HOW TO: Chest \"Low-To-High\" Cable Fly (BIGGER UPPER CHEST) || PERFECT FORM",
+      "source": "ScottHermanFitness",
+      "duration": "PT3M8S",
+      "durationSeconds": 188,
       "backupVideo": null,
-      "verificationStatus": "pending-review",
+      "verificationStatus": "legacy",
       "approvalStatus": "pending-manual-review",
       "metadataVerified": true,
       "embeddingAvailabilityStatus": "available",
       "discoveryConfigured": true,
-      "lastVerificationDate": "2026-12-02T13:35:01.254Z",
+      "lastVerificationDate": "2026-12-03T18:00:16.641Z",
       "expiresAt": "2027-01-01T13:35:01.254Z",
       "videoLanguage": "en",
       "instructionalQualityScore": null,
@@ -13133,7 +13324,40 @@
       "rejectionReason": null,
       "exerciseCategory": "Chest & Back",
       "equipmentGroup": "Machines & Cables",
-      "currentVideo": null
+      "currentVideo": {
+        "provider": "youtube",
+        "videoId": "eQ_NBB6OBH4",
+        "title": "HOW TO: Chest \"Low-To-High\" Cable Fly (BIGGER UPPER CHEST) || PERFECT FORM",
+        "channel": "ScottHermanFitness",
+        "duration": "PT3M8S",
+        "durationSeconds": 188,
+        "thumbnail": "https://i.ytimg.com/vi/eQ_NBB6OBH4/maxresdefault.jpg",
+        "watchUrl": "https://www.youtube.com/watch?v=eQ_NBB6OBH4",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/eQ_NBB6OBH4?rel=0&playsinline=1",
+        "verificationStatus": "legacy",
+        "lastValidationDate": "2026-12-03T18:00:16.567Z",
+        "playbackVerifiedAt": "2026-12-03T18:00:16.641Z"
+      },
+      "reviewDrafts": {},
+      "metadataRetrievedAt": "2026-12-03T18:00:16.567Z",
+      "candidateReviews": {
+        "eQ_NBB6OBH4": {
+          "verificationStatus": "legacy",
+          "reviewedAt": "2026-12-03T18:00:16.641Z",
+          "checks": {
+            "exactExerciseMatch": true,
+            "equipmentVariation": true,
+            "humanInstructor": true,
+            "notAIGenerated": true,
+            "notShortForm": true,
+            "bodyMovementVisible": true,
+            "technique": true,
+            "embedPlayback": true,
+            "integrationPermitted": true
+          },
+          "rejectionReason": null
+        }
+      }
     },
     "high to low cable fly": {
       "exerciseId": "ex-4192f54a208a08",
@@ -75276,5 +75500,37 @@
       "reason": "Single-leg machine knee extension from a seated position. Retain established assignments.",
       "sourceName": null
     }
-  ]
+  ],
+  "provisionalByCanonicalId": {
+    "ex-f902794e9270da": {
+      "batchId": "phase13-2026-12-03",
+      "provider": "youtube",
+      "videoId": "sgDYSw7IM3U",
+      "title": "Dips | Chest | Strength and Conditioning Exercises",
+      "channel": "Rehab My Patient",
+      "channelId": "UC4NjKx32m_IFZcPUMODpEng",
+      "duration": "PT32S",
+      "durationSeconds": 32,
+      "thumbnail": "https://i.ytimg.com/vi/sgDYSw7IM3U/hqdefault.jpg",
+      "watchUrl": "https://www.youtube.com/watch?v=sgDYSw7IM3U",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/sgDYSw7IM3U?rel=0&playsinline=1",
+      "verificationStatus": "provisional",
+      "metadataRetrievedAt": "2026-12-03T18:13:23.146Z"
+    },
+    "ex-bb49c092fcb12d": {
+      "batchId": "phase13-2026-12-03",
+      "provider": "youtube",
+      "videoId": "hbw7hdyOpq0",
+      "title": "How to do a Bulgarian Split Squat  | Proper Form & Technique | NASM",
+      "channel": "National Academy of Sports Medicine (NASM)",
+      "channelId": "UCjWgUFeyDbeQ3Q_eVCup_7Q",
+      "duration": "PT21S",
+      "durationSeconds": 21,
+      "thumbnail": "https://i.ytimg.com/vi/hbw7hdyOpq0/hqdefault.jpg",
+      "watchUrl": "https://www.youtube.com/watch?v=hbw7hdyOpq0",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/hbw7hdyOpq0?rel=0&playsinline=1",
+      "verificationStatus": "provisional",
+      "metadataRetrievedAt": "2026-12-03T18:13:23.146Z"
+    }
+  }
 }

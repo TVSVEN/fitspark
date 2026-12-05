@@ -6,7 +6,8 @@ import { promisify } from 'node:util';
 import { readFile, mkdir, rename, writeFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createYouTubeVideoFinder, discoveryMatch, exerciseVideoSearchQuery, exerciseVideoDurationRange, exerciseVideoMatchScore, youtubeDurationSeconds } from './exercise-videos.mjs';
+import { createYouTubeVideoFinder, discoveryMatch, exerciseVideoSearchQuery, exerciseVideoDurationRange, exerciseVideoMatchScore, hasFunctionalVideoReview, youtubeDurationSeconds } from './exercise-videos.mjs';
+
 import { createGymPlaceSearch } from './gym-places.mjs';
 import { catalogIdentities, createExerciseSearch } from './exercise-search.mjs';
 import { canonicalExerciseKey, canonicalExerciseList, canonicalExerciseName } from '../../apps/web/src/lib/exercise-identity.mjs';
@@ -82,7 +83,8 @@ async function loadStore() {
     exercisesByName.get(key).push(exercise);
     exercisesById.set(exercise.id, exercise);
   }
-  try { const parsed=JSON.parse(await readFile(exerciseVideoDbPath,'utf8'));exerciseVideoDb={byName:parsed.byName||{},equivalenceReviews:parsed.equivalenceReviews||[],...(parsed.byCanonicalId ? {byCanonicalId:parsed.byCanonicalId} : {})}; }
+  try { const parsed=JSON.parse(await readFile(exerciseVideoDbPath,'utf8'));exerciseVideoDb={byName:parsed.byName||{},equivalenceReviews:parsed.equivalenceReviews||[],...(parsed.byCanonicalId ? {byCanonicalId:parsed.byCanonicalId} : {}),
+    ...(parsed.provisionalByCanonicalId ? {provisionalByCanonicalId:parsed.provisionalByCanonicalId} : {})}; }
   catch(e){if(e.code!=='ENOENT')throw e;await persistExerciseVideoDb();}
   try { const parsed=JSON.parse(await readFile(youtubeQuotaPath,'utf8'));if(parsed.day===youtubeQuotaDay())youtubeQuota={day:parsed.day,searchRequests:Number(parsed.searchRequests)||0}; }
   catch(e){if(e.code!=='ENOENT')throw e;}
@@ -199,9 +201,10 @@ function resolveExerciseVideo(record, phase) {
   const current = record?.currentVideo || sharedExerciseVideo(record);
   if (!current) return null;
   const max = exerciseVideoDurationRange(phase ? [phase] : record.exercisePhases).maxSeconds;
-  return current.verificationStatus === 'approved' && current.durationSeconds > max
-    ? { ...current, verificationStatus: 'legacy' }
-    : current;
+  if (current.verificationStatus === 'approved' && current.durationSeconds > max) {
+    return { ...current, verificationStatus: 'legacy' };
+  }
+  return hasFunctionalVideoReview(current, record) ? { ...current, functionallyVerified: true } : current;
 }
 
 function primaryVideoForExercise(exercise, phase) {
@@ -211,7 +214,12 @@ function primaryVideoForExercise(exercise, phase) {
   if (scoped?.currentVideo) return resolveExerciseVideo(scoped, phase);
   const names = [...new Set([identity.representative.name, ...identity.aliases])];
   const videos = names.map(name => resolveExerciseVideo(sameExerciseVideoRecord(name), phase)).filter(Boolean);
-  return videos.find(video => video.verificationStatus === 'approved') || videos[0] || null;
+  const existing = videos.find(video => video.verificationStatus === 'approved') || videos[0];
+  if (existing) return existing;
+  const provisional = exerciseVideoDb.provisionalByCanonicalId?.[identity.representative.id];
+  if (!provisional || names.some(name => sameExerciseVideoRecord(name)?.candidateReviews?.[provisional.videoId]?.verificationStatus === 'rejected')
+    || scoped?.candidateReviews?.[provisional.videoId]?.verificationStatus === 'rejected') return null;
+  return exerciseVideoResponse(provisional, 'provisional');
 }
 
 function stageExerciseVideoCandidates(record, discovered) {
@@ -304,7 +312,8 @@ function persistFunctionalTarget(identity, target) {
 
 function functionalReviewEntry(identity) {
   const exercise = identity.representative;
-  if (primaryVideoForExercise(exercise)) return null;
+  const primary = primaryVideoForExercise(exercise);
+  if (primary && primary.verificationStatus !== 'provisional') return null;
   const { record, records, scoped } = functionalReviewTarget(identity);
   const candidates = new Map();
   const add = (candidate, score) => {
@@ -329,6 +338,7 @@ function functionalReviewEntry(identity) {
       freshLegacyMetadata: record.candidateVideos.some(item => item.videoId === videoId && item.legacyRecovery && hasFreshVideoMetadata(item))
     });
   };
+  if (primary) add(exerciseVideoDb.provisionalByCanonicalId[exercise.id], 50);
   const research = functionalResearch.get(exercise.id);
   for (const candidate of research?.discovered || []) add(candidate, candidate.score === 1 ? 30 : 10);
   for (const candidate of research?.leads || []) add(candidate, candidate.automatedEvidence?.startsWith('Embed advanced') ? 28 : 15);
@@ -585,7 +595,7 @@ function nextVideoSearchAt(record) {
 async function api(req,res,url) {
   const path=url.pathname;
   if(req.method!=='GET'&&!checkOrigin(req))return send(res,403,{error:'Request origin rejected.'});
-  if(req.method==='GET'&&path==='/api/health')return send(res,200,{status:'ok',apiVersion:35,storage:'local-json-development',warning:'Not production storage',exerciseVideoProvider:'youtube',exerciseVideoConfigured:Boolean(process.env.FITSPARK_YOUTUBE_API_KEY),gymProvider:gymPlaceSearch.provider==='Google Maps Demo Key'?'google-maps-demo':'openstreetmap'});
+  if(req.method==='GET'&&path==='/api/health')return send(res,200,{status:'ok',apiVersion:37,storage:'local-json-development',warning:'Not production storage',exerciseVideoProvider:'youtube',exerciseVideoConfigured:Boolean(process.env.FITSPARK_YOUTUBE_API_KEY),gymProvider:gymPlaceSearch.provider==='Google Maps Demo Key'?'google-maps-demo':'openstreetmap'});
   if(req.method==='GET'&&path==='/api/gyms/status')return send(res,200,{configured:gymPlaceSearch.configured,provider:gymPlaceSearch.provider,message:process.env.FITSPARK_GOOGLE_PLACES_SERVER_KEY?'Google Maps Demo Key is active for prototype searches. Daily usage limits apply; no billing account is configured.':'Search uses community-mapped OpenStreetMap data. No API key or billing setup is required; coverage may be incomplete.'});
   if(req.method==='GET'&&path==='/api/gyms/search'){
     const ip=req.socket.remoteAddress||'unknown',now=Date.now(),recent=(gymSearchLimits.get(ip)||[]).filter(time=>now-time<60_000);

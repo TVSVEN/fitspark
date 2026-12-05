@@ -45,7 +45,7 @@ const endpoint = '/api/admin/exercise-videos';
 const deferredKey = 'fitspark:functional-review:deferred';
 
 export default function FunctionalVideoReview({ token }: { token: string }) {
-  const [exercises, setExercises] = useState<Exercise[]>([]);
+  const [exercises, setExercises] = useState<Exercise[] | null>(null);
   const [activeId, setActiveId] = useState('');
   const [candidateId, setCandidateId] = useState('');
   const [drafts, setDrafts] = useState<Record<string, Checks>>({});
@@ -72,7 +72,13 @@ export default function FunctionalVideoReview({ token }: { token: string }) {
   const headers = { 'x-fitspark-review-token': token };
 
   async function load() {
-    const response = await api<{ exercises: Exercise[] }>(endpoint + '?queue=functional', { headers });
+    const response = await api<{ exercises: Exercise[] }>(endpoint + '?queue=functional', { headers, cache: 'no-store' });
+    if (!Array.isArray(response.exercises) || response.exercises.some(item =>
+      !Array.isArray(item.candidates) || item.candidates.some(video =>
+        !Object.prototype.hasOwnProperty.call(confidenceLabels, video.confidence)))) {
+      setExercises(null);
+      throw new Error('FitSpark returned an unranked review queue. Reopen FitSpark with Open-FitSpark.bat, then refresh the queue.');
+    }
     setExercises(response.exercises);
     return response.exercises;
   }
@@ -84,8 +90,8 @@ export default function FunctionalVideoReview({ token }: { token: string }) {
   function visibleCandidates(item: Exercise) {
     return item.candidates.filter(video => confidence === 'default' ? video.confidence !== 'mismatch' : video.confidence === confidence);
   }
-  const ready = exercises.filter(item => visibleCandidates(item).length);
-  const inView = allMissing ? exercises : ready;
+  const ready = (exercises ?? []).filter(item => visibleCandidates(item).length);
+  const inView = allMissing ? exercises ?? [] : ready;
   const queue = showDeferred ? inView : inView.filter(item => !deferred.includes(item.id));
   const active = queue.find(item => item.id === activeId) || queue[0];
   const options = active ? visibleCandidates(active) : [];
@@ -228,7 +234,7 @@ export default function FunctionalVideoReview({ token }: { token: string }) {
 
   return <section aria-label="Functional review queue" className={compact ? 'functional-video-compact' : undefined}>
     <div className="exercise-admin-toolbar">
-      <span>{exercises.length} missing · {ready.length} ready for review · {ready.reduce((count, item) => count + visibleCandidates(item).length, 0)} assignments in this view</span>
+      {exercises && <span>{exercises.length} missing · {ready.length} ready for review · {ready.reduce((count, item) => count + visibleCandidates(item).length, 0)} assignments in this view</span>}
       <label>Candidate filter <select aria-label="Candidate filter" value={confidence} onChange={event => {
         setConfidence(event.target.value as typeof confidence);
         select(active?.id);
@@ -299,6 +305,6 @@ export default function FunctionalVideoReview({ token }: { token: string }) {
           placeholder="https://www.youtube.com/watch?v=…" onChange={event => setManualUrl(event.target.value)}/></label>
         <Button type="submit" variant="outline" disabled={busy || !manualUrl.trim()}>Add for review</Button>
       </form>
-    </article> : <p>{busy ? 'Loading functional queue…' : 'No exercises with reviewable leads in this view.'}</p>}
+    </article> : busy ? <p>Loading functional queue…</p> : exercises && <p>No exercises with reviewable leads in this view.</p>}
   </section>;
 }
