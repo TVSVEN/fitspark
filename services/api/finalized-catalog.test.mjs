@@ -95,6 +95,11 @@ test('the production catalog persists and keeps saved exercise identities addres
   }
   const library = await list('library');
   const guided = await list('guided');
+  const legs = await request('/exercises?view=guided&homeFocus=Legs&limit=100&page=1');
+  const legCategories = ['Legs','Lower Body','Common full-body warm-up & cool-down library'];
+  const expectedLegs = guided.filter(item => legCategories.includes(item.category));
+  assert.equal(legs.value.total,expectedLegs.length);
+  assert.deepEqual(legs.value.items.map(item=>item.id),expectedLegs.slice(0,100).map(item=>item.id));
   assert.equal(library.length, migration.counts.originalCanonical - migration.archived.length);
   assert.equal(new Set(library.map(item => item.id)).size, library.length);
   assert.ok(guided.every(item => !archivedIds.has(item.id)));

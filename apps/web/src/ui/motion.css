@@ -1,0 +1,33 @@
+:root { --fs-motion-duration: 170ms; }
+
+.fs-enter, .guided-active-layout .fs-movement-enter,
+.weekly-calendar .plan-overview, .exercise-chooser-menu,
+.plan-video-preview, .home-video-preview, .guided-pause-overlay {
+  animation: fs-enter var(--fs-motion-duration) ease-out both;
+}
+
+.guided-player { position: relative; }
+.guided-player iframe { display: block; width: 100%; }
+.guided-player-pending {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #161620;
+  color: #e8e8eb;
+  pointer-events: none;
+}
+
+@keyframes fs-enter {
+  from { opacity: .86; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -7,12 +7,13 @@ import { Link } from 'react-router-dom';
 import { Button, Eyebrow } from '../app/ui';
 import { demonstrationStatus, ExerciseVideoAttribution, useExerciseVideos } from './ExerciseVideoRows';
 
+let libraryFilters={q:'',category:'',page:1};
 const phaseNames=['Warm-up','Workout','Stretch / cool-down'];
 const phaseIndex=(phase:string)=>/warm/i.test(phase)?0:/stretch|cool/i.test(phase)?2:1;
 const phaseLimit=(index:number)=>index===1?11:5;
 
 export default function ExerciseLibrary(){
-  const [q,setQ]=useState(''),[category,setCategory]=useState(''),[items,setItems]=useState<Exercise[]>([]),[total,setTotal]=useState(0),[categories,setCategories]=useState<string[]>([]),[page,setPage]=useState(1),[loading,setLoading]=useState(true),[selected,setSelected]=useState<Exercise|null>(null),[playing,setPlaying]=useState(false);
+  const [q,setQ]=useState(libraryFilters.q),[category,setCategory]=useState(libraryFilters.category),[items,setItems]=useState<Exercise[]>([]),[total,setTotal]=useState(0),[categories,setCategories]=useState<string[]>([]),[page,setPage]=useState(libraryFilters.page),[loading,setLoading]=useState(true),[selected,setSelected]=useState<Exercise|null>(null),[playing,setPlaying]=useState(false);
   const [suggestions,setSuggestions]=useState<string[]>([]),[searchError,setSearchError]=useState(false);
   const [plan,setPlan]=useState<WorkoutPlan|null>(null),[planLoading,setPlanLoading]=useState(false),[targetDay,setTargetDay]=useState(''),[targetPhase,setTargetPhase]=useState(1),[planMessage,setPlanMessage]=useState(''),[adding,setAdding]=useState(false);
   const {videoFor,verification,configured,loading:videosLoading,error:videosError}=useExerciseVideos(items.map(item=>({name:item.name,exerciseId:item.id,phase:item.phase})));
@@ -23,7 +24,9 @@ export default function ExerciseLibrary(){
   const alreadyInPlan=!!selected&&!!chosenPhase?.exercises.some(name=>canonicalExerciseKey(name)===canonicalExerciseKey(selected.name));
   const limitReached=!!chosenPhase&&chosenPhase.exercises.length>=phaseLimit(targetPhase);
 
+  const [retry,setRetry]=useState(0);
   useEffect(()=>{
+    libraryFilters={q,category,page};
     const controller=new AbortController();
     setLoading(true);
     setSearchError(false);
@@ -48,7 +51,7 @@ export default function ExerciseLibrary(){
       }
     },q?150:0);
     return()=>{window.clearTimeout(timer);controller.abort()};
-  },[q,category,page]);
+  },[q,category,page,retry]);
   useEffect(()=>{if(!selected)return;setPlaying(false);setPlanMessage('');setPlanLoading(true);api<{plan:WorkoutPlan}>('/api/me/plan').then(result=>{setPlan(result.plan);const days=result.plan.days.filter(day=>day.status==='planned');setTargetDay(days[0]?.day||'');setTargetPhase(phaseIndex(selected.phase))}).catch(()=>setPlan(null)).finally(()=>setPlanLoading(false))},[selected]);
   useEffect(()=>{if(!selected)return;const onKey=(event:KeyboardEvent)=>{if(event.key==='Escape'){setSelected(null);setPlaying(false)}};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[selected]);
 
@@ -67,7 +70,7 @@ export default function ExerciseLibrary(){
     <div className="library-toolbar"><label className="search-field"><Search size={18}/><input aria-label="Search exercises" value={q} onChange={event=>{setQ(event.target.value);setSuggestions([]);setPage(1)}} placeholder="Search exercise, category, equipment…"/></label><select value={category} onChange={event=>{setCategory(event.target.value);setPage(1)}}><option value="">All categories</option>{categories.map(value=><option key={value}>{value}</option>)}</select></div>
     {suggestions.some(name=>name.toLowerCase()!==q.trim().toLowerCase())&&<div className="library-search-suggestions" role="group" aria-label="Exercise search suggestions">{suggestions.filter(name=>name.toLowerCase()!==q.trim().toLowerCase()).map(name=><button key={name} type="button" onClick={()=>{setQ(name);setSuggestions([]);setPage(1)}}>{name}</button>)}</div>}
     <p className="results-label">{total.toLocaleString()} results <span>· Search and filters stay in place when you open an exercise</span></p>
-    {loading?<div className="panel loading-panel">Loading the exercise catalog…</div>:searchError?<p role="alert">Could not load exercises. Try searching again.</p>:!items.length?<p>No exercises match your search.</p>:<div className="exercise-grid exercise-library-grid">{items.map(item=>{const video=videoFor({name:item.name,exerciseId:item.id,phase:item.phase});return <button className="catalog-card catalog-video-card" key={item.id} onClick={()=>setSelected(item)} aria-label={`Open ${item.name} exercise details`}><div className={`catalog-art catalog-video-art art-${item.id.charCodeAt(item.id.length-1)%5}`}>{video?.thumbnail?<img src={video.thumbnail} alt="" loading="lazy"/>:<span className="catalog-art-glyph"><Clapperboard size={24}/></span>}<span className="catalog-play"><Play size={15} fill="currentColor"/></span><small>{item.phase||'MOVEMENT'}</small>{video?.verificationStatus==='approved'&&<b className="catalog-approved"><BadgeCheck size={13}/> REVIEWED</b>}</div><div className="catalog-card-info"><small>{item.category}</small><b>{item.name}</b><span>{item.equipmentGroup==='Not specified in source'?'Equipment not specified':item.equipmentGroup}</span><em>{video?(demonstrationStatus(video)):verification[item.name]==='pending-review'?'Demo awaiting admin review':videosLoading?'Finding a demo…':videosError?'Demo lookup unavailable':configured?'No demonstration available':'Video service not configured'}</em></div></button>})}</div>}
+    {loading?<div className="panel loading-panel">Loading the exercise catalog…</div>:searchError?<p role="alert">Could not load exercises. <button type="button" onClick={()=>setRetry(value=>value+1)}>Retry search</button></p>:!items.length?<p>No exercises match your search.</p>:<div className="exercise-grid exercise-library-grid">{items.map(item=>{const video=videoFor({name:item.name,exerciseId:item.id,phase:item.phase});return <button className="catalog-card catalog-video-card" key={item.id} onClick={()=>setSelected(item)} aria-label={`Open ${item.name} exercise details`}><div className={`catalog-art catalog-video-art art-${item.id.charCodeAt(item.id.length-1)%5}`}>{video?.thumbnail?<img src={video.thumbnail} alt="" loading="lazy"/>:<span className="catalog-art-glyph"><Clapperboard size={24}/></span>}<span className="catalog-play"><Play size={15} fill="currentColor"/></span><small>{item.phase||'MOVEMENT'}</small>{video?.verificationStatus==='approved'&&<b className="catalog-approved"><BadgeCheck size={13}/> REVIEWED</b>}</div><div className="catalog-card-info"><small>{item.category}</small><b>{item.name}</b><span>{item.equipmentGroup==='Not specified in source'?'Equipment not specified':item.equipmentGroup}</span><em>{video?(demonstrationStatus(video)):verification[item.name]==='pending-review'?'Demo awaiting admin review':videosLoading?'Finding a demo…':videosError?'Demo lookup unavailable':configured?'No demonstration available':'Video service not configured'}</em></div></button>})}</div>}
     {total>30&&<div className="pagination"><Button variant="outline" disabled={page===1} onClick={()=>setPage(page-1)}>Previous</Button><span>Page {page} of {Math.ceil(total/30)}</span><Button variant="outline" disabled={page>=Math.ceil(total/30)} onClick={()=>setPage(page+1)}>Next</Button></div>}
     {selected&&<div className="exercise-detail-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget){setSelected(null);setPlaying(false)}}}><section className="exercise-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="exercise-detail-title">
       <header className="exercise-detail-header"><div><Eyebrow>{selected.category} · {selected.phase}</Eyebrow><h2 id="exercise-detail-title">{selected.name}</h2></div><button className="exercise-detail-close" onClick={()=>{setSelected(null);setPlaying(false)}} aria-label="Close exercise details"><X size={20}/></button></header>

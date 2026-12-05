@@ -30,6 +30,24 @@ const referenceKey = (reference: ExerciseVideoReference) => {
   return JSON.stringify([name.trim(), exerciseId || '', phase || '']);
 };
 
+type VideoBatch = {
+  configured: boolean; referenceVideos: Record<string, ExerciseVideo | null>;
+  verification: Record<string, string>; catalog: Record<string, import('../lib/api').Exercise>;
+};
+const videoBatches = new Map<string, {expires: number; result: Promise<VideoBatch>}>();
+function lookupVideoBatch(exercises: ExerciseVideoReference[]) {
+  const body = JSON.stringify({ exercises });
+  const cached = videoBatches.get(body);
+  if (cached && cached.expires > Date.now()) return cached.result;
+  const result = api<VideoBatch>('/api/exercises/videos', { method: 'POST', body }).catch(error => {
+    if (videoBatches.get(body)?.result === result) videoBatches.delete(body);
+    throw error;
+  });
+  if (videoBatches.size >= 32) videoBatches.delete(videoBatches.keys().next().value!);
+  videoBatches.set(body, {result, expires: Date.now()+30000});
+  return result;
+}
+
 export function useExerciseVideos(exercises: ExerciseVideoReference[]) {
   const signature = JSON.stringify([...new Map(exercises.map(item => [referenceKey(item), asReference(item)])).values()]);
   const [videos, setVideos] = useState<Record<string, ExerciseVideo | null>>({});
@@ -51,28 +69,30 @@ export function useExerciseVideos(exercises: ExerciseVideoReference[]) {
       const request = ++lastRequest;
       setLoading(true);
       setError('');
-      const results = await Promise.allSettled(chunks.map(exercises => api<{
-        configured: boolean; referenceVideos: Record<string, ExerciseVideo | null>;
-        verification: Record<string, string>; catalog: Record<string, import('../lib/api').Exercise>;
-      }>('/api/exercises/videos', { method: 'POST', body: JSON.stringify({ exercises }) })));
+      const results = await Promise.allSettled(chunks.map(async exercises => {
+        const batch = await lookupVideoBatch(exercises);
+        if (!active || request !== lastRequest) return;
+        setVideos(current => ({...current,...batch.referenceVideos}));
+        setCatalog(current => ({...current,...batch.catalog}));
+        setVerification(current => ({...current,...batch.verification}));
+        setConfigured(batch.configured);
+      }));
       if (!active || request !== lastRequest) return;
-      const fetched = results.flatMap(result => result.status === 'fulfilled' ? [result.value] : []);
-      setVideos(current => Object.assign({}, current, ...fetched.map(result => result.referenceVideos)));
-      setCatalog(current => Object.assign({}, current, ...fetched.map(result => result.catalog)));
-      setVerification(current => Object.assign({}, current, ...fetched.map(result => result.verification)));
-      if (fetched.length) setConfigured(fetched.some(result => result.configured));
-      if (fetched.length < results.length) setError('Some demonstration lookups could not be loaded.');
+      if (results.some(result => result.status === 'rejected')) setError('Some demonstration lookups could not be loaded.');
       setLoading(false);
     }
     void load();
     window.addEventListener('focus', load);
-    window.addEventListener('fitspark:exercise-videos-updated', load);
+    let refreshTimer: number;
+    const refresh = () => { videoBatches.clear(); window.clearTimeout(refreshTimer); refreshTimer = window.setTimeout(load, 0); };
+    window.addEventListener('fitspark:exercise-videos-updated', refresh);
     const updates = typeof BroadcastChannel === 'function' ? new BroadcastChannel('fitspark:exercise-videos-updated') : null;
-    updates?.addEventListener('message', load);
+    updates?.addEventListener('message', refresh);
     return () => {
       active = false;
       window.removeEventListener('focus', load);
-      window.removeEventListener('fitspark:exercise-videos-updated', load);
+      window.clearTimeout(refreshTimer);
+      window.removeEventListener('fitspark:exercise-videos-updated', refresh);
       updates?.close();
     };
   }, [signature]);

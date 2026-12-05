@@ -728,13 +728,16 @@ async function api(req,res,url) {
     const q=url.searchParams.get('q')||'',category=url.searchParams.get('category')||'',phase=url.searchParams.get('phase')||'',equipment=url.searchParams.get('equipment')||'';
     const library = url.searchParams.get('view') === 'library';
     const guided = url.searchParams.get('view') === 'guided';
+    const homeFocus = guided ? url.searchParams.get('homeFocus') : null;
+    if (homeFocus && !homeCategories.includes(homeFocus)) return send(res,400,{error:'Choose a valid home workout focus.'});
     const reference = url.searchParams.get('reference') || '';
     const sourceName = canonicalExerciseName(reference);
     const source = reference && (exercisesByName.get(exerciseVideoKey(reference)) ||
       exercisesByName.get(exerciseVideoKey(sourceName)))?.find(item => item.phase === phase);
     const assessment = guided && url.searchParams.get('context') === 'plan' ? (await authenticated(req))?.assessment : null;
     const filtered=searchExercises({q,category,phase,equipment,library}).filter(item =>
-      (!guided || guidedExerciseForAssessment(item, assessment))
+      (!homeFocus || item.category === homeFocus || (homeFocus === 'Legs' && item.category === 'Lower Body') || item.category === 'Common full-body warm-up & cool-down library')
+      && (!guided || guidedExerciseForAssessment(item, assessment))
       && (!source || item.equipmentGroup === source.equipmentGroup && item.category === source.category));
     const page=Math.max(1,Number(url.searchParams.get('page'))||1),limit=Math.min(100,Math.max(1,Number(url.searchParams.get('limit'))||24));
     const suggestions = library && q.trim().length >= 2 ? [...new Set(filtered.map(item => item.name))].slice(0, 6) : [];

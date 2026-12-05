@@ -8,12 +8,34 @@ export class ApiError extends Error {
   }
 }
 
-export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
+const pendingReads = new Map<string, Promise<unknown>>();
+
+export function api<T>(path: string, options: RequestInit = {}): Promise<T> {
+  if (options.method && options.method !== 'GET') {
+    if (path !== '/api/exercises/videos') pendingReads.clear();
+    return request<T>(path, options);
+  }
+  if (Object.keys(options).length) return request<T>(path, options);
+  const pending = pendingReads.get(path);
+  if (pending) return pending as Promise<T>;
+  const read = request<T>(path, options).finally(() => {
+    if (pendingReads.get(path) === read) pendingReads.delete(path);
+  });
+  pendingReads.set(path, read);
+  return read;
+}
+
+async function request<T>(path: string, options: RequestInit): Promise<T> {
   const headers = new Headers(options.headers);
   if (options.body && !headers.has('content-type')) headers.set('content-type', 'application/json');
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const datedPath = path + (path.includes('?') ? '&' : '?') + 'tz=' + encodeURIComponent(timezone);
-  const response = await fetch(`${API_BASE}${datedPath}`, { ...options, headers, credentials: 'include' });
+  const response = await fetch(`${API_BASE}${datedPath}`, {
+    ...options, headers, credentials: 'include', signal: options.signal ?? AbortSignal.timeout?.(25000)
+  }).catch(error => {
+    if (!options.signal && error?.name === 'TimeoutError') throw new ApiError('The request timed out. Try again.', 408);
+    throw error;
+  });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new ApiError(data.error || 'FitSpark could not complete that request.', response.status, data.fields);
   return data as T;

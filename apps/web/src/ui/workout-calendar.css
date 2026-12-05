@@ -1,0 +1,92 @@
+.app-frame .weekly-calendar {
+  margin-block: 22px;
+  padding: clamp(12px, 2.2vw, 20px);
+  border: 1px solid #3e3e42;
+  border-radius: 18px;
+  background: #202021;
+  color: #e8e8eb;
+}
+
+.weekly-calendar-header {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #ffffff24;
+}
+
+.weekly-calendar-heading { text-align: center; }
+.weekly-calendar-heading h3 { margin: 0 0 6px; font-size: clamp(15px, 2vw, 18px); }
+.weekly-calendar-heading span, .weekly-calendar-reset { color: #d2d2d7; font-size: 14px; }
+.weekly-calendar-arrow, .weekly-calendar-reset {
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+.weekly-calendar-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #d2d2d7;
+}
+.weekly-calendar-arrow:hover, .weekly-calendar-reset:hover { background: #ffffff13; }
+.weekly-calendar-reset { padding: 4px 8px; text-decoration: underline; text-underline-offset: 3px; }
+
+.app-frame .weekly-calendar .plan-list { display: grid; gap: 12px; margin: 0; }
+.app-frame .weekly-calendar .plan-day {
+  margin: 0;
+  border: 1px solid #3a3947;
+  border-radius: 13px;
+  background: #161620;
+}
+.app-frame .weekly-calendar .plan-day-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  min-height: 80px;
+  padding: 12px 14px;
+  gap: 13px;
+  text-align: left;
+  color: #e8e8eb;
+}
+.app-frame .weekly-calendar .plan-day-head:hover { background: #ffffff07; }
+.app-frame .weekly-calendar .day-chip {
+  width: 49px;
+  height: 49px;
+  border-radius: 13px;
+  background: #2b2341;
+  color: #c8a6ff;
+  font-size: 16px;
+}
+.app-frame .weekly-calendar .plan-day-title b { color: inherit; font-size: 17px; }
+.app-frame .weekly-calendar .plan-day-title small { color: #ceced6; font-size: 14px; }
+.app-frame .weekly-calendar .plan-day-status { color: #ceced6; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.app-frame .weekly-calendar .plan-day-status[data-state='Missed'] { color: #ff9256; }
+.app-frame .weekly-calendar .plan-day-status[data-state='Start Workout'],
+.app-frame .weekly-calendar .plan-day-status[data-state='Completed'] { color: #54d989; }
+.app-frame .weekly-calendar .plan-day-status[data-state='In Progress'],
+.app-frame .weekly-calendar .plan-day-status[data-state='Rescheduled'] { color: #c8a6ff; }
+.weekly-calendar-day-note { padding: 0 15px 14px; color: #ceced6; font-size: 14px; }
+.weekly-calendar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff24;
+  color: #d2d2d7;
+  font-size: 14px;
+}
+.weekly-calendar-footer strong { color: #eeeef2; font-size: 16px; }
+
+@media (max-width: 540px) {
+  .app-frame .weekly-calendar .plan-day-head { min-height: 70px; gap: 8px; padding: 10px; }
+  .app-frame .weekly-calendar .day-chip { width: 38px; height: 42px; font-size: 13px; }
+  .app-frame .weekly-calendar .plan-day-title b { font-size: 15px; }
+  .app-frame .weekly-calendar .plan-day-title small { font-size: 12px; }
+  .app-frame .weekly-calendar .plan-day-status { max-width: 70px; white-space: normal; text-align: right; font-size: 10px; }
+}

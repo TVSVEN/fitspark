@@ -57,6 +57,8 @@ The bundled API is explicitly a local development adapter that stores data in a 
 
 ### Adaptive training and recovery
 
+Navigation keeps the app shell in place and loads feature bundles on demand. On supported connections, pointer and keyboard intent can fetch the next route’s code early. Home Workout requests only its selected focus, while exercise video metadata is cached briefly and refreshed after edits. Guided sessions prepare the next thumbnail without mounting another player. Rest timers use an absolute deadline while running and retain the remaining seconds when paused. Reduced-motion preferences disable transition effects.
+
 Training Plan displays Monday–Sunday in the browser’s local timezone. Each saved week has dated workout instances. Moving an instance preserves its identity, and finishing near midnight records both the originally scheduled date and the actual completion date. Previous weeks are read-only. Older logged activities with valid timestamps remain visible as historical records. Where they lack a saved schedule link, FitSpark displays them separately from weekly completion totals.
 
 Open the optional readiness check-in from Overview. Sleep and 1–5 ratings are stored per account and local calendar date. The rule checks short sleep, low positive ratings and high stress, fatigue or soreness. Missing responses stay unknown. The result is a self-reported check-in, with the contributing factors shown in the recommendation.
