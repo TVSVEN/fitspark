@@ -89,7 +89,7 @@ export function ExerciseVideoRows({phase,names,beginner,day,phaseIndex,categorie
       const detail=catalog[name],dose=phase==='Workout'?(beginner?'2 sets × 6–10 reps':'3 sets × 8–12 reps'):'1 set · Move at your pace';
       return <article className="plan-exercise" key={rowKey}>
         <div className="plan-exercise-thumb">{video?.thumbnail?<img src={video.thumbnail} alt="" loading="lazy"/>:<span><Clapperboard size={19}/></span>}</div>
-        <div className="plan-exercise-info"><b>{canonicalExerciseName(name)}</b><span>{dose} <i>·</i> {phase}</span><small>{detail?.equipmentGroup&&detail.equipmentGroup!=='Not specified in source'?`Equipment · ${detail.equipmentGroup} · `:''}{video?`${demonstrationStatus(video)} · ${video.channel} · ${video.durationSeconds??'--'}s`:error?'Demo lookup unavailable':verification[name]==='pending-review'?'Demo awaiting admin review':loading?'Finding a demo…':configured?'No suitable demo found yet':'Server video key required'}</small><Link className="plan-exercise-progress-link" to={`/strength?exercise=${encodeURIComponent(name)}`}>View exercise progress ↗</Link></div>
+        <div className="plan-exercise-info"><b>{canonicalExerciseName(name)}</b><span>{dose} <i>·</i> {phase}</span><small>{detail?.equipmentGroup&&detail.equipmentGroup!=='Not specified in source'?`Equipment · ${detail.equipmentGroup} · `:''}{video?`${demonstrationStatus(video)} · ${video.channel} · ${video.durationSeconds??'--'}s`:error?'Demo lookup unavailable':verification[name]==='archived'?'Archived movement · choose Replace':verification[name]==='pending-review'?'Demo awaiting admin review':loading?'Finding a demo…':configured?'No suitable demo found yet':'Server video key required'}</small><Link className="plan-exercise-progress-link" to={`/strength?exercise=${encodeURIComponent(name)}`}>View exercise progress ↗</Link></div>
         <div className="plan-exercise-actions">
           {video?<button className="plan-video-button" type="button" onClick={()=>setPreview(preview===rowKey?null:rowKey)} aria-expanded={preview===rowKey}><Play size={14}/>{preview===rowKey?'Close demo':'Watch demo'}</button>:<span className="plan-video-unavailable"><VideoOff size={15}/>{verification[name]==='pending-review'?'Awaiting review':null}</span>}
           <span className="plan-exercise-edit"><ExerciseChooser label="Replace" reference={name} exclude={names} categories={categories} phase={phase} onChoose={value=>onReplace(day,phaseIndex,index,value)}/></span>
@@ -99,7 +99,7 @@ export function ExerciseVideoRows({phase,names,beginner,day,phaseIndex,categorie
       </article>;
     })}
     <div className="plan-phase-add">
-      <ExerciseChooser label="+ Add exercise" reference={names[0]||phase} exclude={names} categories={categories} phase={phase} allowCustom disabled={saving||names.length>=max} onChoose={value=>onAdd(day,phaseIndex,value)}/>
+      <ExerciseChooser label="+ Add exercise" reference="" exclude={names} categories={categories} phase={phase} disabled={saving||names.length>=max} onChoose={value=>onAdd(day,phaseIndex,value)}/>
     </div>
   </div>;
 }

@@ -1,5 +1,5 @@
 import { rankExerciseVideo, publisherTieBreak, videoConfidenceOrder } from './exercise-video-relevance.mjs';
-import { homeCategories, homeEquipment, selectHomeExercises } from '../../apps/web/src/lib/home-workout.mjs';
+import { homeCategories, homeEquipment, homeExerciseAllowed, selectHomeExercises } from '../../apps/web/src/lib/home-workout.mjs';
 import http from 'node:http';
 import { randomBytes, scrypt as scryptCb, timingSafeEqual, createHash } from 'node:crypto';
 import { promisify } from 'node:util';
@@ -28,6 +28,9 @@ let store = { users: [], sessions: [] };
 let exerciseCatalog = [];
 let exerciseIdentities = new Map();
 let searchExercises = createExerciseSearch([]);
+let activeExerciseCatalog = [];
+let catalogScenario = null;
+const archivedExerciseIds = new Set();
 const exercisesByName = new Map();
 const exercisesById = new Map();
 let exerciseVideoDb = { byName: {}, byCanonicalId: {} };
@@ -76,7 +79,6 @@ async function loadStore() {
   try { exerciseCatalog=JSON.parse(await readFile(join(root,'services','api','exercise-catalog.json'),'utf8')); }
   catch (e) { console.error('Exercise catalog could not be loaded:',e.message); exerciseCatalog=[]; }
   exerciseIdentities = catalogIdentities(exerciseCatalog);
-  searchExercises = createExerciseSearch(exerciseCatalog, exerciseIdentities);
   for (const exercise of exerciseCatalog) {
     const key = exerciseVideoKey(exercise.name);
     if (!exercisesByName.has(key)) exercisesByName.set(key, []);
@@ -118,6 +120,23 @@ async function loadStore() {
     record.videoLanguage=record.videoLanguage||null;record.metadataVerified=Boolean(record.videoId&&seconds!==null);record.embeddingAvailabilityStatus=record.embeddingAvailabilityStatus||'not-rechecked';record.instructionalQualityScore=Number.isFinite(record.instructionalQualityScore)?record.instructionalQualityScore:null;record.alternativeVideo=record.alternativeVideo||record.backupVideo||null;
   }
   if(videoDbChanged)await persistExerciseVideoDb();
+  try {
+    const migration = JSON.parse(await readFile(join(dataDir, 'exercise-catalog-finalization.json'), 'utf8'));
+    if (migration.version !== 1 || !['A', 'B', 'C'].includes(migration.scenario)) throw new Error('Invalid exercise catalog migration.');
+    catalogScenario = migration.scenario;
+    for (const group of migration.archived) {
+      for (const item of group.records) {
+        if (exerciseIdentities.get(item.id)?.representative.id !== group.canonicalId) {
+          throw new Error(`Invalid archived exercise mapping: ${item.id}`);
+        }
+        archivedExerciseIds.add(item.id);
+      }
+    }
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  activeExerciseCatalog = exerciseCatalog.filter(item => !archivedExerciseIds.has(item.id));
+  searchExercises = createExerciseSearch(activeExerciseCatalog, exerciseIdentities);
 }
 function persist() {
   persistChain = persistChain.then(async () => {
@@ -220,6 +239,27 @@ function primaryVideoForExercise(exercise, phase) {
   if (!provisional || names.some(name => sameExerciseVideoRecord(name)?.candidateReviews?.[provisional.videoId]?.verificationStatus === 'rejected')
     || scoped?.candidateReviews?.[provisional.videoId]?.verificationStatus === 'rejected') return null;
   return exerciseVideoResponse(provisional, 'provisional');
+}
+
+function guidedExercise(exercise) {
+  if (!catalogScenario) return true;
+  const video = primaryVideoForExercise(exercise, exercise.phase);
+  if (!video) return catalogScenario === 'B' && !requiresVerifiedGuidance(exercise);
+  if (video.verificationStatus === 'provisional') return false;
+  return !requiresVerifiedGuidance(exercise) || video.functionallyVerified === true || video.verificationStatus === 'approved';
+}
+
+function requiresVerifiedGuidance(exercise) {
+  return /\b(?:advanced|plyometric|jump\w*|explosive|jerk|snatch|clean|handstand|muscle up|deadlift|pistol squat|good morning|turkish get up|overhead squat|nordic|rehab\w*|post surgery|nerve glide|nerve floss|pregnan\w*)\b/
+    .test(exerciseVideoKey(`${exercise.name} ${exercise.category} ${exercise.difficulty || ''}`));
+}
+
+function guidedExerciseForAssessment(exercise, assessment) {
+  if (!guidedExercise(exercise)) return false;
+  if (!catalogScenario || !assessment) return true;
+  return assessment.seriousInjuries !== 'Yes'
+    && (!/can.t catch|off fitness/i.test(assessment.fitnessLevel || '') || !requiresVerifiedGuidance(exercise))
+    && (assessment.workoutLocation !== 'Home' || homeExerciseAllowed(exercise, assessment.equipment));
 }
 
 function stageExerciseVideoCandidates(record, discovered) {
@@ -500,7 +540,7 @@ function buildPlan(user) {
     'Gain Muscle':['Chest & Back','Legs','Shoulders & Arms','Upper Body','Lower Body','Full Body Strength'],
     'Stay Fit':['Full-body strength','Cardio & core','Mobility & recovery','Upper-body strength','Legs & glutes','Full-body movement']
   }[a.goal]||['Full-body foundations','Upper body','Lower body','Mobility'];
-  const catalog=exerciseCatalog;
+  const catalog=activeExerciseCatalog.filter(item => guidedExerciseForAssessment(item, a));
   const pools={
     'Chest & Back':['Chest & Back','Upper Body'], 'Lower Body':['Lower Body','Legs'], Legs:['Legs','Lower Body'],
     'Shoulders & Arms':['Shoulders & Arms','Upper Body'], 'Upper Body':['Upper Body','Chest & Back'],
@@ -508,6 +548,7 @@ function buildPlan(user) {
   };
   const homeCompatible=x=>{
     if(a.workoutLocation==='Gym')return true;
+    if(catalogScenario)return a.workoutLocation === 'Home' || homeExerciseAllowed(x, a.equipment);
     const name=x.name.toLowerCase(),gear=a.equipment||[];
     if(/barbell|cable|smith|machine|leg press|pec deck|lat pulldown|elliptical/.test(name))return false;
     if(/dumbbell/.test(name)&&!gear.some(g=>/dumbbell/i.test(g)))return false;
@@ -523,7 +564,15 @@ function buildPlan(user) {
     const list=phase==='workout'?[...new Set(relevant)]:[...new Set([...relevant,...common])];
     const unique=[...new Map(list.map(x=>[canonicalExerciseKey(x.name),x])).values()];
     if(!unique.length)return [];
-    previous=canonicalExerciseList(previous);
+    const eligible = new Set(unique.map(item => canonicalExerciseKey(item.name)));
+    previous=canonicalExerciseList(previous).filter(name => eligible.has(canonicalExerciseKey(name)));
+    if (catalogScenario === 'B' && unique.some(item => primaryVideoForExercise(item, phase))) {
+      const backed = unique.filter(item => primaryVideoForExercise(item, phase));
+      const unbacked = unique.filter(item => !primaryVideoForExercise(item, phase));
+      const offset = (seed + progressionBlock * 7) % backed.length;
+      return [...backed.slice(offset), ...backed.slice(0, offset), ...unbacked].slice(0, count)
+        .map(item => canonicalExerciseName(item.name));
+    }
     if(previous.length&&previousBlock===progressionBlock&&previous.length===count)return [...previous];
     if(previous.length&&previousBlock<progressionBlock&&previous.length===count){
       const chosen=[...previous],existing=new Set(previous.map(canonicalExerciseKey));
@@ -543,11 +592,15 @@ function buildPlan(user) {
     if(!a.workoutDays.includes(day))return {day,status:'rest',focus:'Rest & recovery',phases:[]};
     const selected=a.workoutDays.indexOf(day),focus=focuses[selected%focuses.length];
     const categories=focus.includes('Leg')||focus.includes('Lower')?['Lower Body','Legs']:focus.includes('Upper')||focus.includes('Chest')||focus.includes('Shoulders')?['Chest & Back','Upper Body','Shoulders & Arms']:['Upper Body','Lower Body','Legs','Shoulders & Arms'];
-    const primary=categories.find(c=>catalog.some(x=>x.category===c&&x.phase==='workout'))||'Upper Body';
+    const primary=focus.includes('Shoulders')?'Shoulders & Arms':focus.includes('Upper')?'Upper Body':
+      categories.find(c=>catalog.some(x=>x.category===c&&x.phase==='workout'))||'Upper Body';
     const countSeed=selected,warmCount=3+(countSeed%3),mainCount=8+(countSeed%4),stretchCount=3+((countSeed+1)%3);
     const previous=previousDays.get(day)?.phases||[];
     const warm=pick('warm-up',primary,warmCount,selected*5,previous[0]?.exercises||[]),main=pick('workout',focus.includes('Full')?'Full Body':primary,mainCount,selected*7,previous[1]?.exercises||[]),stretch=pick('stretch',primary,stretchCount,selected*4,previous[2]?.exercises||[]);
-    return {day,status:'planned',focus,muscleGroups:categories,phases:[
+    const catalogLimitation = warm.length < 3 || main.length < 8 || stretch.length < 3
+      ? a.seriousInjuries === 'Yes' ? 'FitSpark needs qualified guidance before it can suggest a session for your reported injury.'
+        : 'This focus and equipment combination has too few suitable exercises for a full session.' : undefined;
+    return {day,status:'planned',focus,muscleGroups:categories,catalogLimitation,phases:[
       {name:'Warm-up',exercises:warm},
       {name:'Workout',exercises:main},
       {name:'Stretch / cool-down',exercises:stretch}
@@ -580,7 +633,7 @@ function videoReviewPriorities() {
     }
   }
   for (const category of homeCategories) for (const equipment of homeEquipment) for (const cardioWarm of [false,true]) {
-    const {warm, main, stretch} = selectHomeExercises(exerciseCatalog, category, equipment, cardioWarm);
+    const {warm, main, stretch} = selectHomeExercises(activeExerciseCatalog.filter(guidedExercise), category, equipment, cardioWarm);
     for (const item of [...warm,...main,...stretch]) add(item.name, 'homeWorkout');
   }
   return counts;
@@ -595,7 +648,7 @@ function nextVideoSearchAt(record) {
 async function api(req,res,url) {
   const path=url.pathname;
   if(req.method!=='GET'&&!checkOrigin(req))return send(res,403,{error:'Request origin rejected.'});
-  if(req.method==='GET'&&path==='/api/health')return send(res,200,{status:'ok',apiVersion:37,storage:'local-json-development',warning:'Not production storage',exerciseVideoProvider:'youtube',exerciseVideoConfigured:Boolean(process.env.FITSPARK_YOUTUBE_API_KEY),gymProvider:gymPlaceSearch.provider==='Google Maps Demo Key'?'google-maps-demo':'openstreetmap'});
+  if(req.method==='GET'&&path==='/api/health')return send(res,200,{status:'ok',apiVersion:38,storage:'local-json-development',warning:'Not production storage',exerciseVideoProvider:'youtube',exerciseVideoConfigured:Boolean(process.env.FITSPARK_YOUTUBE_API_KEY),gymProvider:gymPlaceSearch.provider==='Google Maps Demo Key'?'google-maps-demo':'openstreetmap'});
   if(req.method==='GET'&&path==='/api/gyms/status')return send(res,200,{configured:gymPlaceSearch.configured,provider:gymPlaceSearch.provider,message:process.env.FITSPARK_GOOGLE_PLACES_SERVER_KEY?'Google Maps Demo Key is active for prototype searches. Daily usage limits apply; no billing account is configured.':'Search uses community-mapped OpenStreetMap data. No API key or billing setup is required; coverage may be incomplete.'});
   if(req.method==='GET'&&path==='/api/gyms/search'){
     const ip=req.socket.remoteAddress||'unknown',now=Date.now(),recent=(gymSearchLimits.get(ip)||[]).filter(time=>now-time<60_000);
@@ -636,10 +689,20 @@ async function api(req,res,url) {
   if(req.method==='GET'&&path==='/api/exercises'){
     const q=url.searchParams.get('q')||'',category=url.searchParams.get('category')||'',phase=url.searchParams.get('phase')||'',equipment=url.searchParams.get('equipment')||'';
     const library = url.searchParams.get('view') === 'library';
-    const filtered=searchExercises({q,category,phase,equipment,library});
+    const guided = url.searchParams.get('view') === 'guided';
+    const reference = url.searchParams.get('reference') || '';
+    const sourceName = canonicalExerciseName(reference);
+    const source = reference && (exercisesByName.get(exerciseVideoKey(reference)) ||
+      exercisesByName.get(exerciseVideoKey(sourceName)))?.find(item => item.phase === phase);
+    const assessment = guided && url.searchParams.get('context') === 'plan' ? (await authenticated(req))?.assessment : null;
+    const filtered=searchExercises({q,category,phase,equipment,library}).filter(item =>
+      (!guided || guidedExerciseForAssessment(item, assessment))
+      && (!source || item.equipmentGroup === source.equipmentGroup && item.category === source.category));
     const page=Math.max(1,Number(url.searchParams.get('page'))||1),limit=Math.min(100,Math.max(1,Number(url.searchParams.get('limit'))||24));
     const suggestions = library && q.trim().length >= 2 ? [...new Set(filtered.map(item => item.name))].slice(0, 6) : [];
-    return send(res,200,{items:filtered.slice((page-1)*limit,page*limit),total:filtered.length,suggestions,page,limit,categories:[...new Set(exerciseCatalog.map(x=>x.category))],phases:[...new Set(exerciseCatalog.map(x=>x.phase))],detailCoverage:{catalogEntries:exerciseCatalog.length,entriesWithFullFormDetails:exerciseCatalog.filter(x=>x.detailStatus==='reviewed').length}});
+    const items = filtered.slice((page-1)*limit,page*limit).map(item => guided
+      ? {...item, hasDemonstration: Boolean(primaryVideoForExercise(item, item.phase))} : item);
+    return send(res,200,{items,total:filtered.length,suggestions,page,limit,categories:[...new Set(activeExerciseCatalog.map(x=>x.category))],phases:[...new Set(activeExerciseCatalog.map(x=>x.phase))],detailCoverage:{catalogEntries:activeExerciseCatalog.length,entriesWithFullFormDetails:activeExerciseCatalog.filter(x=>x.detailStatus==='reviewed').length}});
   }
   const exerciseMatch=path.match(/^\/api\/exercises\/([a-z0-9-]+)$/);
   if (req.method === 'GET' && exerciseMatch) {
@@ -647,7 +710,8 @@ async function api(req,res,url) {
     if (!exercise) return send(res, 404, { error: 'Exercise not found.' });
     const video = primaryVideoForExercise(exercise, exercise.phase);
     const identity = exerciseIdentities.get(exercise.id);
-    return send(res, 200, { exercise, canonicalId: identity.representative.id, canonicalName: identity.representative.name, video });
+    return send(res, 200, { exercise, canonicalId: identity.representative.id, canonicalName: identity.representative.name,
+      active: !archivedExerciseIds.has(exercise.id), video });
   }
   if (req.method === 'POST' && path === '/api/exercises/videos') {
     if (!await authenticated(req)) return send(res, 401, { error: 'Sign in to view exercise demonstrations.' });
@@ -665,18 +729,21 @@ async function api(req,res,url) {
         return send(res, 400, { error: 'Send names with an optional exercise ID and phase.' });
       }
       const name = ref.name.trim();
-      const matchingExercises = exercisesByName.get(exerciseVideoKey(name)) || [];
+      const exact = exercisesByName.get(exerciseVideoKey(name));
+      const matchingExercises = exact || exercisesByName.get(exerciseVideoKey(canonicalExerciseName(name))) || [];
       const requestedPhase = exerciseVideoDurationRange([ref.phase]).phases[0];
       const referenced = ref.exerciseId ? exercisesById.get(ref.exerciseId) : null;
       const movement = ref.exerciseId
         ? (referenced && canonicalExerciseKey(referenced.name) === canonicalExerciseKey(name) ? referenced : null)
-        : matchingExercises.find(item => item.phase === requestedPhase) || matchingExercises[0];
+        : matchingExercises.find(item => item.phase === requestedPhase && !archivedExerciseIds.has(item.id))
+          || matchingExercises.find(item => item.phase === requestedPhase) || matchingExercises[0];
       const record = movement && sameExerciseVideoRecord(movement.name);
       const phase = ref.phase || movement?.phase || '';
       const video = primaryVideoForExercise(movement, phase);
       videos[name] = video;
       referenceVideos[JSON.stringify([name, ref.exerciseId || '', ref.phase || ''])] = video;
-      verification[name] = video?.verificationStatus || record?.verificationStatus || 'missing';
+      verification[name] = movement && archivedExerciseIds.has(movement.id) ? 'archived'
+        : video?.verificationStatus || record?.verificationStatus || 'missing';
       candidates[name] = [];
       if (movement) {
         catalog[name] = movement;
@@ -983,13 +1050,26 @@ async function api(req,res,url) {
     }
     if(req.method==='GET'&&path==='/api/me/plan'){
       if(!user.plan)return send(res,409,{error:'Complete your fitness assessment to generate a plan.'});
-      const incomplete=user.plan.days?.some(d=>d.status==='planned'&&(d.phases?.length!==3||d.phases[0]?.exercises?.length<3||d.phases[0]?.exercises?.length>5||d.phases[1]?.exercises?.length<8||d.phases[1]?.exercises?.length>11||d.phases[2]?.exercises?.length<3||d.phases[2]?.exercises?.length>5));
+      const incomplete=!catalogScenario&&user.plan.days?.some(d=>d.status==='planned'&&(d.phases?.length!==3||d.phases[0]?.exercises?.length<3||d.phases[0]?.exercises?.length>6||d.phases[1]?.exercises?.length<8||d.phases[1]?.exercises?.length>11||d.phases[2]?.exercises?.length<3||d.phases[2]?.exercises?.length>5));
       if(incomplete&&user.assessment){user.plan=buildPlan(user);await persist();}
       return send(res,200,{plan:user.plan});
     }
     if(req.method==='PUT'&&path==='/api/me/plan'){
       const v=await body(req);if(!v||!Array.isArray(v.days)||v.days.length!==7)return send(res,400,{error:'Invalid weekly plan.'});
-      for(const d of v.days){if(!['planned','rest','completed'].includes(d.status)||!Array.isArray(d.phases))return send(res,400,{error:'Invalid workout day.'});if(d.status==='planned'&&(d.phases.length!==3||!d.phases.every(p=>Array.isArray(p.exercises)&&p.exercises.every(x=>typeof x==='string'&&x.trim().length>=2&&x.length<=100)&&new Set(p.exercises.map(x=>x.trim().toLowerCase())).size===p.exercises.length)||d.phases[0].exercises.length<3||d.phases[0].exercises.length>5||d.phases[1].exercises.length<8||d.phases[1].exercises.length>11||d.phases[2].exercises.length<3||d.phases[2].exercises.length>5))return send(res,400,{error:'Each workout needs 3–5 warm-ups, 8–11 workout movements, and 3–5 stretches. Exercise names must be unique and between 2 and 100 characters.'});}
+      for (const day of v.days) {
+        if (!['planned','rest','completed'].includes(day.status) || !Array.isArray(day.phases)) return send(res,400,{error:'Invalid workout day.'});
+        if (day.status !== 'planned') continue;
+        const prior = user.plan?.days.find(item => item.day === day.day);
+        const min = [3, 8, 3], max = [6, 11, 5];
+        if (day.phases.length !== 3 || !day.phases.every((phase, i) => {
+          if (!Array.isArray(phase.exercises) || !phase.exercises.every(name => typeof name === 'string' && name.trim().length >= 2 && name.length <= 100)) return false;
+          if (new Set(phase.exercises.map(name => name.trim().toLowerCase())).size !== phase.exercises.length) return false;
+          const allowedMin = prior?.catalogLimitation ? Math.min(min[i], prior.phases[i].exercises.length) : min[i];
+          return phase.exercises.length >= allowedMin && phase.exercises.length <= max[i];
+        })) return send(res,400,{error:'Each full workout needs 3–6 warm-ups, 8–11 workout movements, and 3–5 stretches. Exercise names must be unique and between 2 and 100 characters.'});
+        if (prior?.catalogLimitation && day.phases.some((phase, i) => phase.exercises.length < min[i])) day.catalogLimitation = prior.catalogLimitation;
+        else delete day.catalogLimitation;
+      }
       const counts = names => names.reduce((map,name) => {
         const key = canonicalExerciseKey(name);
         return map.set(key,(map.get(key) || 0) + 1);
@@ -1001,6 +1081,13 @@ async function api(req,res,url) {
           if ([...counts(phase.exercises)].some(([key,total]) => total > Math.max(1,prior.get(key) || 0))) {
             return send(res,400,{error:'Choose distinct exercises in each phase. Alternate names for the same movement count as one exercise.'});
           }
+          if (catalogScenario && phase.exercises.some(name => {
+            const key = canonicalExerciseKey(name);
+            if (prior.has(key)) return false;
+            const phaseId = ['warm-up', 'workout', 'stretch'][index];
+            return !activeExerciseCatalog.some(item => item.phase === phaseId && canonicalExerciseKey(item.name) === key
+              && guidedExerciseForAssessment(item, user.assessment));
+          })) return send(res,400,{error:'Choose an available catalog movement for this workout phase.'});
         }
       }
       user.plan={...v,updatedAt:new Date().toISOString()};await persist();return send(res,200,{plan:user.plan});

@@ -2,6 +2,7 @@ import { readFile, writeFile, rename, rm } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { setTimeout as delay } from 'node:timers/promises';
 import { catalogIdentities } from '../services/api/exercise-search.mjs';
 import { exerciseIdentityKey as normalize } from '../apps/web/src/lib/exercise-identity.mjs';
 import { hasFunctionalVideoReview, youtubeDurationSeconds } from '../services/api/exercise-videos.mjs';
@@ -16,7 +17,8 @@ const db = JSON.parse(original);
 const catalog = await read('../services/api/exercise-catalog.json');
 const identities = catalogIdentities(catalog);
 const groups = [...new Set(identities.values())];
-const batchId = 'phase13-2026-12-03';
+const finalRecovery = process.argv.includes('--final-recovery');
+const batchId = finalRecovery ? 'final-bulk-recovery' : 'phase13-2026-12-03';
 const provisional = db.provisionalByCanonicalId ?? {};
 const recordsFor = identity => [db.byCanonicalId?.[identity.representative.id],
   ...identity.aliases.map(name => db.byName[normalize(name)])].filter(Boolean);
@@ -26,9 +28,19 @@ async function save() {
   try {
     await writeFile(temporary, JSON.stringify(db, null, 2), { flag: 'wx', mode: 0o600 });
     if (await readFile(dbPath, 'utf8') !== original) throw new Error('Video database changed during the batch. Retry with the API stopped.');
-    await rename(temporary, dbPath);
+    await replaceWithRetry(temporary, dbPath);
   } finally {
     await rm(temporary, { force: true });
+  }
+}
+
+async function replaceWithRetry(temporary, destination) {
+  for (let attempt = 0; ; attempt++) {
+    try { await rename(temporary, destination); return; }
+    catch (error) {
+      if (attempt >= 7 || !['EPERM', 'EBUSY', 'EACCES'].includes(error.code)) throw error;
+      await delay(100 * (attempt + 1));
+    }
   }
 }
 
@@ -72,7 +84,8 @@ if (!process.argv.includes('--install')) process.exit();
 const report = await read('../reports/exercise-video-phase12.json');
 const research = await read('../reports/exercise-video-phase10.json');
 const archive = await read(new URL('exercise-video-archive.json', dataDirectory));
-const quota = await read(new URL('youtube-quota.json', dataDirectory));
+const quotaPath = new URL('youtube-quota.json', dataDirectory);
+const quota = await read(quotaPath);
 const confidence = new Map(report.assignments.map(row =>
   [`${identities.get(row.exerciseId)?.representative.id}:${row.videoId}`, row.confidence]));
 const leads = new Map([...missing.keys()].map(id => [id, new Set()]));
@@ -110,10 +123,14 @@ const apiUsage = { metadataRequests: 0, searchRequests: 0, formatRequests: 0, pu
 async function youtube(resource, params) {
   const url = new URL(`https://www.googleapis.com/youtube/v3/${resource}`);
   url.search = new URLSearchParams({ ...params, key: apiKey });
-  if (resource === 'videos') apiUsage.metadataRequests++;
+  if (resource === 'search') apiUsage.searchRequests++;
+  else if (resource === 'videos') apiUsage.metadataRequests++;
   else apiUsage.publisherDiscoveryRequests++;
   const response = await fetch(url, { signal: AbortSignal.timeout(20000) });
-  if (!response.ok) throw new Error(`YouTube ${resource} returned HTTP ${response.status}.`);
+  if (!response.ok) {
+    const detail = await response.json().catch(() => ({}));
+    throw new Error(`YouTube ${resource} returned HTTP ${response.status} (${detail.error?.errors?.[0]?.reason || 'unknown'}).`);
+  }
   return response.json();
 }
 
@@ -240,6 +257,44 @@ async function standardFormat(videoId) {
   }
   return formatChecks.get(videoId);
 }
+if (finalRecovery) {
+  const day = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Los_Angeles', dateStyle: 'short' }).format(new Date());
+  let used = quota.day === day ? quota.searchRequests : 0;
+  apiUsage.projectSearchQuotaDatePacific = day;
+  apiUsage.projectSearchesRecorded = used;
+  const priority = [...missing].sort(([a], [b]) => leads.get(a).size - leads.get(b).size);
+  for (const [id, identity] of priority) {
+    if (used >= configuredSearchLimit) break;
+    const exercise = identity.representative;
+    if (risk.test(normalize(`${exercise.name} ${exercise.category} ${exercise.difficulty}`))) continue;
+    if ([...leads.get(id)].some(videoId => !evaluate(identity, id, videoId))) continue;
+    const current = await read(quotaPath);
+    used = Math.max(used, current.day === day ? current.searchRequests : 0);
+    if (used >= configuredSearchLimit) break;
+    const temporary = new URL(`youtube-quota.${randomUUID()}.tmp`, dataDirectory);
+    await writeFile(temporary, JSON.stringify({ day, searchRequests: ++used }), { flag: 'wx', mode: 0o600 });
+    try {
+      await replaceWithRetry(temporary, quotaPath);
+    } catch (error) {
+      discoveryErrors.push({ publisher: 'YouTube Search', reason: `Could not reserve quota: ${error.code}` });
+      break;
+    } finally {
+      await rm(temporary, { force: true });
+    }
+    apiUsage.projectSearchesRecorded = used;
+    try {
+      const result = await youtube('search', { part: 'snippet', type: 'video', maxResults: '10',
+        q: `${exercise.name} exercise demonstration`, videoEmbeddable: 'true', regionCode: 'IN' });
+      const found = result.items.filter(row => exactTitle(row.snippet.title, identity.aliases.map(matchKey)))
+        .map(row => row.id.videoId).filter(Boolean);
+      await loadVideos(found.filter(videoId => !videos.has(videoId)));
+      for (const videoId of found) add(id, videoId);
+    } catch (error) {
+      discoveryErrors.push({ publisher: 'YouTube Search', reason: error.message });
+      break;
+    }
+  }
+}
 for (const [id, identity] of missing) {
   const outcomes = {};
   const candidates = [...leads.get(id)].sort((a, b) => {
@@ -291,5 +346,5 @@ const summary = { batchId, baseline, phase12Assignments: report.candidateAssignm
   uniqueVideosRequested: ids.length + discovered.size, discoveredVideos: discovered.size,
   discoveryPublishers: [...targetChannels.values()], discoveryErrors, uniqueVideosReturned: videos.size, publisherCounts, reasons,
   installed, remaining, apiUsage, expensesINR: 0 };
-await writeFile(new URL('../reports/exercise-video-phase13.json', import.meta.url), JSON.stringify(summary, null, 2));
+await writeFile(new URL(finalRecovery ? '../tmp/final-video-recovery.json' : '../reports/exercise-video-phase13.json', import.meta.url), JSON.stringify(summary, null, 2));
 console.log(JSON.stringify({ ...summary, installed: installed.length, remaining: remaining.length }));

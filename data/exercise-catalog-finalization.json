@@ -1,0 +1,6199 @@
+{
+  "version": 1,
+  "scenario": "C",
+  "counts": {
+    "originalRecords": 1014,
+    "originalCanonical": 738,
+    "assigned": 506,
+    "verified": 374,
+    "incompleteReview": 130,
+    "provisional": 2,
+    "missing": 232,
+    "providerMetadataChecked": 506,
+    "providerMetadataIneligible": 0
+  },
+  "archived": [
+    {
+      "canonicalId": "ex-01e1a0579c6215",
+      "records": [
+        {
+          "id": "ex-01e1a0579c6215",
+          "name": "Triceps Pushdown",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Shoulder Press",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 39
+        },
+        {
+          "id": "ex-07622635847364",
+          "name": "Triceps Pushdown",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Arms",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-01f474c4f9243c",
+      "records": [
+        {
+          "id": "ex-01f474c4f9243c",
+          "name": "Cobra Stretch",
+          "category": "Chest & Back",
+          "section": "Stretches — Chest & Back",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 26
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-0289b51fcc1b29",
+      "records": [
+        {
+          "id": "ex-0289b51fcc1b29",
+          "name": "High Cable Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-04e05cb3e986cb",
+      "records": [
+        {
+          "id": "ex-04e05cb3e986cb",
+          "name": "Butt Kicks",
+          "category": "Lower Body",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 27
+        },
+        {
+          "id": "ex-15b0949f5d9d7d",
+          "name": "Butt Kicks",
+          "category": "Legs",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 42
+        },
+        {
+          "id": "ex-cc42c3a565be92",
+          "name": "Butt Kicks",
+          "category": "Legs",
+          "section": "Workout — Plyometric & Athletic Legs",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 45
+        },
+        {
+          "id": "ex-b616b0251f433c",
+          "name": "Butt Kicks",
+          "category": "Common full-body warm-up & cool-down library",
+          "section": "Unspecified",
+          "phase": "warm-up",
+          "equipmentGroup": "General warm-ups",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 46
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-052a1064dbcd31",
+      "records": [
+        {
+          "id": "ex-052a1064dbcd31",
+          "name": "Pause Squat",
+          "category": "Lower Body",
+          "section": "Workout — Lower Body Compound Exercises",
+          "phase": "workout",
+          "equipmentGroup": "Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 28
+        },
+        {
+          "id": "ex-f94b01e08e5f99",
+          "name": "Pause Squat",
+          "category": "Legs",
+          "section": "Workout — Quads",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 43
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-067c945be9386d",
+      "records": [
+        {
+          "id": "ex-067c945be9386d",
+          "name": "Banded Glute Bridge",
+          "category": "Lower Body",
+          "section": "Workout — Glutes & Hips",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 27
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-08327851bc5b21",
+      "records": [
+        {
+          "id": "ex-08327851bc5b21",
+          "name": "Standing Side Bends",
+          "category": "Upper Body",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 38
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-09be150a8b9748",
+      "records": [
+        {
+          "id": "ex-09be150a8b9748",
+          "name": "Reverse Barbell Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Forearms & Grip",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 37
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-0a4e3e84cdb492",
+      "records": [
+        {
+          "id": "ex-0a4e3e84cdb492",
+          "name": "Extended Arm Biceps Stretch",
+          "category": "Shoulders & Arms",
+          "section": "Stretches — Shoulders & Arms",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 38
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-0b721e7c138c72",
+      "records": [
+        {
+          "id": "ex-0b721e7c138c72",
+          "name": "Seated Dumbbell Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 34
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-0c7a3d22e6bc93",
+      "records": [
+        {
+          "id": "ex-0c7a3d22e6bc93",
+          "name": "Isometric Biceps Hold",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-0d9c12893c9161",
+      "records": [
+        {
+          "id": "ex-0d9c12893c9161",
+          "name": "Chest Openers",
+          "category": "Upper Body",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 38
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-0ed144573e37e6",
+      "records": [
+        {
+          "id": "ex-0ed144573e37e6",
+          "name": "Triceps Dips",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Shoulder Press",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 39
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-0f18dc8d0ef5ec",
+      "records": [
+        {
+          "id": "ex-0f18dc8d0ef5ec",
+          "name": "Walking Toe Touches",
+          "category": "Legs",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 42
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-0f6ba48d1dba3e",
+      "records": [
+        {
+          "id": "ex-0f6ba48d1dba3e",
+          "name": "Barbell Step-ups",
+          "category": "Legs",
+          "section": "Workout — Quads",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 43
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-113d82922e4453",
+      "records": [
+        {
+          "id": "ex-113d82922e4453",
+          "name": "Decline Bench Press",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Push Exercises",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 39
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-1159e7ef449156",
+      "records": [
+        {
+          "id": "ex-1159e7ef449156",
+          "name": "T-Bar Row",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Barbell",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-11ec7437efccbb",
+      "records": [
+        {
+          "id": "ex-11ec7437efccbb",
+          "name": "Cheat Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-124d9122bf183e",
+      "records": [
+        {
+          "id": "ex-124d9122bf183e",
+          "name": "Burpees",
+          "category": "Upper Body",
+          "section": "Workout — Upper-Body Conditioning",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-12b41ef688ebfb",
+      "records": [
+        {
+          "id": "ex-12b41ef688ebfb",
+          "name": "Forward Lunges",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 30
+        },
+        {
+          "id": "ex-fafb5ff390c336",
+          "name": "Forward Lunges",
+          "category": "Legs",
+          "section": "Workout — Quads",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 43
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-12dd466e720e6f",
+      "records": [
+        {
+          "id": "ex-12dd466e720e6f",
+          "name": "Neutral-Grip Pull-ups",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 24
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-12de5711024f22",
+      "records": [
+        {
+          "id": "ex-12de5711024f22",
+          "name": "Prone Y-T-W Raises",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 24
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-139fe9fa4d4d87",
+      "records": [
+        {
+          "id": "ex-139fe9fa4d4d87",
+          "name": "Single-Arm Triceps Stretch",
+          "category": "Shoulders & Arms",
+          "section": "Stretches — Shoulders & Arms",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 38
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-13bd3346e9bb14",
+      "records": [
+        {
+          "id": "ex-13bd3346e9bb14",
+          "name": "Single-Arm Cable Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-13dda5c3940885",
+      "records": [
+        {
+          "id": "ex-13dda5c3940885",
+          "name": "Single-Leg Seated Calf Raise",
+          "category": "Legs",
+          "section": "Workout — Calves & Lower Leg",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 44
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-14655226dbecd0",
+      "records": [
+        {
+          "id": "ex-14655226dbecd0",
+          "name": "Narrow-Stance Squat",
+          "category": "Lower Body",
+          "section": "Workout — Lower Body Compound Exercises",
+          "phase": "workout",
+          "equipmentGroup": "Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 28
+        },
+        {
+          "id": "ex-fc656b28296c17",
+          "name": "Narrow-Stance Squat",
+          "category": "Legs",
+          "section": "Workout — Quads",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 43
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-1800a966ac0761",
+      "records": [
+        {
+          "id": "ex-1800a966ac0761",
+          "name": "Close-Grip Pull-ups",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 24
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-18dfd6aef0b4bf",
+      "records": [
+        {
+          "id": "ex-18dfd6aef0b4bf",
+          "name": "Sumo Squat",
+          "category": "Lower Body",
+          "section": "Workout — Lower Body Compound Exercises",
+          "phase": "workout",
+          "equipmentGroup": "Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 28
+        },
+        {
+          "id": "ex-16d468593c2ea8",
+          "name": "Sumo Squat",
+          "category": "Legs",
+          "section": "Workout — Quads",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 43
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-18fe2b15580323",
+      "records": [
+        {
+          "id": "ex-18fe2b15580323",
+          "name": "Broad Jumps",
+          "category": "Legs",
+          "section": "Workout — Plyometric & Athletic Legs",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 45
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-1dbe91c2e19302",
+      "records": [
+        {
+          "id": "ex-1dbe91c2e19302",
+          "name": "Child's Pose Side Reach",
+          "category": "Chest & Back",
+          "section": "Stretches — Chest & Back",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 26
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-1e3c052e4c9f79",
+      "records": [
+        {
+          "id": "ex-1e3c052e4c9f79",
+          "name": "Barbell Shoulder Press",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Shoulder Press",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 33
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-1e953a2116264d",
+      "records": [
+        {
+          "id": "ex-1e953a2116264d",
+          "name": "Resistance Band Internal Rotations",
+          "category": "Shoulders & Arms",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 32
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-1f6bd04818c2f9",
+      "records": [
+        {
+          "id": "ex-1f6bd04818c2f9",
+          "name": "Calf Raises",
+          "category": "Lower Body",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 27
+        },
+        {
+          "id": "ex-684c59a72e93f3",
+          "name": "Calf Raises",
+          "category": "Legs",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 42
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-2388b1de2148de",
+      "records": [
+        {
+          "id": "ex-2388b1de2148de",
+          "name": "Man Makers",
+          "category": "Upper Body",
+          "section": "Workout — Upper-Body Conditioning",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 41
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-244b57c9145a3a",
+      "records": [
+        {
+          "id": "ex-244b57c9145a3a",
+          "name": "Straight-Knee Calf Stretch",
+          "category": "Lower Body",
+          "section": "Stretches — Lower Body",
+          "phase": "stretch",
+          "equipmentGroup": "Calves & Ankles",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 32
+        },
+        {
+          "id": "ex-e8ee910b993f26",
+          "name": "Straight-Knee Calf Stretch",
+          "category": "Legs",
+          "section": "Stretches — Legs",
+          "phase": "stretch",
+          "equipmentGroup": "Calves",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 45
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-24bda532aee479",
+      "records": [
+        {
+          "id": "ex-24bda532aee479",
+          "name": "Assisted Biceps Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-264f72ff221234",
+      "records": [
+        {
+          "id": "ex-264f72ff221234",
+          "name": "Sprawls",
+          "category": "Upper Body",
+          "section": "Workout — Upper-Body Conditioning",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 41
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-2747d8683d7e08",
+      "records": [
+        {
+          "id": "ex-2747d8683d7e08",
+          "name": "Triceps Dip Hold",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-289b8a323928d6",
+      "records": [
+        {
+          "id": "ex-289b8a323928d6",
+          "name": "Light Push-ups",
+          "category": "Upper Body",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 39
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-28d212fe882cea",
+      "records": [
+        {
+          "id": "ex-28d212fe882cea",
+          "name": "Knees-to-Chest Stretch",
+          "category": "Common full-body warm-up & cool-down library",
+          "section": "Unspecified",
+          "phase": "warm-up",
+          "equipmentGroup": "General cool-down stretches",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 47
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-299745f1b295f9",
+      "records": [
+        {
+          "id": "ex-299745f1b295f9",
+          "name": "Light Biceps Curl",
+          "category": "Shoulders & Arms",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 32
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-2df183d40cb94f",
+      "records": [
+        {
+          "id": "ex-2df183d40cb94f",
+          "name": "Preacher EZ-Bar Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-2ee1872e3c8386",
+      "records": [
+        {
+          "id": "ex-2ee1872e3c8386",
+          "name": "Chest-Supported Dumbbell Row",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-2f4f27b0f828b0",
+      "records": [
+        {
+          "id": "ex-2f4f27b0f828b0",
+          "name": "Box Step-ups",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 30
+        },
+        {
+          "id": "ex-a6a9491c068a13",
+          "name": "Box Step-ups",
+          "category": "Legs",
+          "section": "Workout — Quads",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 43
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-2f68a1c447bfa4",
+      "records": [
+        {
+          "id": "ex-2f68a1c447bfa4",
+          "name": "Wide-Grip Lat Pulldown",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-2f8463b11e11e0",
+      "records": [
+        {
+          "id": "ex-2f8463b11e11e0",
+          "name": "Triceps Extension",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Arms",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3055642e4b56cc",
+      "records": [
+        {
+          "id": "ex-3055642e4b56cc",
+          "name": "Rear Delt Dumbbell Row",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-30aef84d82871e",
+      "records": [
+        {
+          "id": "ex-30aef84d82871e",
+          "name": "Prone Y Raises",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 24
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-30d4b779f78631",
+      "records": [
+        {
+          "id": "ex-30d4b779f78631",
+          "name": "Machine Lateral Raises",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Side Delts",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 33
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-315636749e9fc0",
+      "records": [
+        {
+          "id": "ex-315636749e9fc0",
+          "name": "Smith Machine Hip Thrust",
+          "category": "Lower Body",
+          "section": "Workout — Glutes & Hips",
+          "phase": "workout",
+          "equipmentGroup": "Weighted",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 28
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-33e04a870afc39",
+      "records": [
+        {
+          "id": "ex-33e04a870afc39",
+          "name": "Decline Skull Crushers",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-343c0072c21138",
+      "records": [
+        {
+          "id": "ex-343c0072c21138",
+          "name": "T-Bar Row",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Pull Exercises",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3504f0bab711e3",
+      "records": [
+        {
+          "id": "ex-3504f0bab711e3",
+          "name": "Standing Biceps Stretch",
+          "category": "Shoulders & Arms",
+          "section": "Stretches — Shoulders & Arms",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 37
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-352fc3bd894d6d",
+      "records": [
+        {
+          "id": "ex-352fc3bd894d6d",
+          "name": "Concentration Curl",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Arms",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3678a72727ef6f",
+      "records": [
+        {
+          "id": "ex-3678a72727ef6f",
+          "name": "Lying Figure-Four Stretch",
+          "category": "Lower Body",
+          "section": "Stretches — Lower Body",
+          "phase": "stretch",
+          "equipmentGroup": "Glutes & Hips",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 31
+        },
+        {
+          "id": "ex-3ccb41603e4579",
+          "name": "Lying Figure-Four Stretch",
+          "category": "Legs",
+          "section": "Stretches — Legs",
+          "phase": "stretch",
+          "equipmentGroup": "Calves",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 46
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-378b533ae36648",
+      "records": [
+        {
+          "id": "ex-378b533ae36648",
+          "name": "Neutral-Grip Dumbbell Press",
+          "category": "Chest & Back",
+          "section": "Workout — Chest",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 23
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-39b44222e17e87",
+      "records": [
+        {
+          "id": "ex-39b44222e17e87",
+          "name": "Front-to-Side Jacks",
+          "category": "Upper Body",
+          "section": "Workout — Upper-Body Conditioning",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 41
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3bd85fc65ad39c",
+      "records": [
+        {
+          "id": "ex-3bd85fc65ad39c",
+          "name": "Close-Grip Lat Pulldown",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Pull Exercises",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 39
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3c4d55048790c6",
+      "records": [
+        {
+          "id": "ex-3c4d55048790c6",
+          "name": "Overhead Cable Triceps Extension",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3d5a439f0ecc7a",
+      "records": [
+        {
+          "id": "ex-3d5a439f0ecc7a",
+          "name": "Toe Raises",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Calves",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 31
+        },
+        {
+          "id": "ex-a42261c47036e4",
+          "name": "Toe Raises",
+          "category": "Legs",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 42
+        },
+        {
+          "id": "ex-8cc14fc0bc3278",
+          "name": "Toe Raises",
+          "category": "Legs",
+          "section": "Workout — Calves & Lower Leg",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 44
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3dee56e206b2a3",
+      "records": [
+        {
+          "id": "ex-3dee56e206b2a3",
+          "name": "T-Bar Row Machine",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3ebfbe56e24967",
+      "records": [
+        {
+          "id": "ex-3ebfbe56e24967",
+          "name": "Battle Rope Waves",
+          "category": "Upper Body",
+          "section": "Workout — Upper-Body Conditioning",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 41
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3f29511f86b16a",
+      "records": [
+        {
+          "id": "ex-3f29511f86b16a",
+          "name": "Dumbbell Calf Raise",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Calves",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 31
+        },
+        {
+          "id": "ex-d651f661a7cd43",
+          "name": "Dumbbell Calf Raise",
+          "category": "Legs",
+          "section": "Workout — Calves & Lower Leg",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 44
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-3f557e9299fce0",
+      "records": [
+        {
+          "id": "ex-3f557e9299fce0",
+          "name": "Preacher Curl Machine",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-43775def6b6876",
+      "records": [
+        {
+          "id": "ex-43775def6b6876",
+          "name": "Dumbbell Pullover",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Pull Exercises",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-443ba3e4250c28",
+      "records": [
+        {
+          "id": "ex-443ba3e4250c28",
+          "name": "Overhand Barbell Row",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Barbell",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 24
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-44ba8c68b45d67",
+      "records": [
+        {
+          "id": "ex-44ba8c68b45d67",
+          "name": "Dumbbell Neutral-Grip Press",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Shoulder Press",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 34
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-49d182580b251c",
+      "records": [
+        {
+          "id": "ex-49d182580b251c",
+          "name": "Wide Push-ups",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Push Exercises",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 39
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-4c7a196d4afa06",
+      "records": [
+        {
+          "id": "ex-4c7a196d4afa06",
+          "name": "Frog Pumps",
+          "category": "Lower Body",
+          "section": "Workout — Glutes & Hips",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 27
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-4f4b01c0bb53c1",
+      "records": [
+        {
+          "id": "ex-4f4b01c0bb53c1",
+          "name": "Hip Thrust",
+          "category": "Lower Body",
+          "section": "Workout — Glutes & Hips",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 27
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-4f6c33b864eaea",
+      "records": [
+        {
+          "id": "ex-4f6c33b864eaea",
+          "name": "Incline Triceps Push-ups",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-4fe4e88e6bbe3c",
+      "records": [
+        {
+          "id": "ex-4fe4e88e6bbe3c",
+          "name": "Hug Stretch",
+          "category": "Upper Body",
+          "section": "Stretches — Upper Body",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 42
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-515499865e4625",
+      "records": [
+        {
+          "id": "ex-515499865e4625",
+          "name": "Overhead Arm Reach",
+          "category": "Shoulders & Arms",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 32
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-534f260bdf6923",
+      "records": [
+        {
+          "id": "ex-534f260bdf6923",
+          "name": "Quadriceps (Front Thigh)",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 30
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-53767915e26a55",
+      "records": [
+        {
+          "id": "ex-53767915e26a55",
+          "name": "Barbell Calf Raise",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Calves",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 31
+        },
+        {
+          "id": "ex-c8f84208f1f2d5",
+          "name": "Barbell Calf Raise",
+          "category": "Legs",
+          "section": "Workout — Calves & Lower Leg",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 44
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-55d102845bc376",
+      "records": [
+        {
+          "id": "ex-55d102845bc376",
+          "name": "Wrist Flexion and Extension",
+          "category": "Shoulders & Arms",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 32
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-55d7e5759a0d17",
+      "records": [
+        {
+          "id": "ex-55d7e5759a0d17",
+          "name": "Partial Biceps Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-55f5a59600b928",
+      "records": [
+        {
+          "id": "ex-55f5a59600b928",
+          "name": "Wall Handstand Hold",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Traps & Shoulder Stability",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 34
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-56ae80b6b8cfff",
+      "records": [
+        {
+          "id": "ex-56ae80b6b8cfff",
+          "name": "Partial Lateral Raises",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Side Delts",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 33
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-57483c592c003d",
+      "records": [
+        {
+          "id": "ex-57483c592c003d",
+          "name": "Cable & Machines",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        },
+        {
+          "id": "ex-b6bc2cc1f6335d",
+          "name": "Cable & Machines",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-583d36fc8b9c4b",
+      "records": [
+        {
+          "id": "ex-583d36fc8b9c4b",
+          "name": "Hyperextension",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 26
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-597c3099b0c9bf",
+      "records": [
+        {
+          "id": "ex-597c3099b0c9bf",
+          "name": "Cross-Body Cable Extension",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-5a5580fdce0f9c",
+      "records": [
+        {
+          "id": "ex-5a5580fdce0f9c",
+          "name": "Standing Forward Fold",
+          "category": "Legs",
+          "section": "Stretches — Legs",
+          "phase": "stretch",
+          "equipmentGroup": "Hamstrings",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 45
+        },
+        {
+          "id": "ex-d8f02b5e0d861f",
+          "name": "Standing Forward Fold",
+          "category": "Common full-body warm-up & cool-down library",
+          "section": "Unspecified",
+          "phase": "warm-up",
+          "equipmentGroup": "General cool-down stretches",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 47
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-5b23a63567bacb",
+      "records": [
+        {
+          "id": "ex-5b23a63567bacb",
+          "name": "Deep Squat Hold",
+          "category": "Lower Body",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 27
+        },
+        {
+          "id": "ex-fe0f325cedab85",
+          "name": "Deep Squat Hold",
+          "category": "Legs",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 42
+        },
+        {
+          "id": "ex-d8cdf88e568256",
+          "name": "Deep Squat Hold",
+          "category": "Legs",
+          "section": "Stretches — Legs",
+          "phase": "stretch",
+          "equipmentGroup": "Calves",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 46
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-5c2d4bf3d1dfd9",
+      "records": [
+        {
+          "id": "ex-5c2d4bf3d1dfd9",
+          "name": "Cable Curl",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Arms",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-5ce8b63323789e",
+      "records": [
+        {
+          "id": "ex-5ce8b63323789e",
+          "name": "Swimmers",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 24
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-605fad77c6eaca",
+      "records": [
+        {
+          "id": "ex-605fad77c6eaca",
+          "name": "Hamstrings (Back Thigh)",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 30
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6342727e306cf2",
+      "records": [
+        {
+          "id": "ex-6342727e306cf2",
+          "name": "Heel-Elevated Squat",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 30
+        },
+        {
+          "id": "ex-a0c85926665d1e",
+          "name": "Heel-Elevated Squat",
+          "category": "Legs",
+          "section": "Workout — Quads",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 43
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-63f62d67ef1dd4",
+      "records": [
+        {
+          "id": "ex-63f62d67ef1dd4",
+          "name": "Wide-Grip Lat Pulldown",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Pull Exercises",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 39
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6469e93f34d85a",
+      "records": [
+        {
+          "id": "ex-6469e93f34d85a",
+          "name": "Stiff-Leg Deadlift",
+          "category": "Lower Body",
+          "section": "Workout — Lower Body Compound Exercises",
+          "phase": "workout",
+          "equipmentGroup": "Deadlift & Hinge",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 29
+        },
+        {
+          "id": "ex-2b68044956e44e",
+          "name": "Stiff-Leg Deadlift",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 30
+        },
+        {
+          "id": "ex-1b75fb4775a93b",
+          "name": "Stiff-Leg Deadlift",
+          "category": "Legs",
+          "section": "Workout — Hamstrings",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 44
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-64883526b4943d",
+      "records": [
+        {
+          "id": "ex-64883526b4943d",
+          "name": "Overhead Press",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Shoulder Press",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 33
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-65506f4f2fffdd",
+      "records": [
+        {
+          "id": "ex-65506f4f2fffdd",
+          "name": "Rope Straight-Arm Pulldown",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-65e7134410e961",
+      "records": [
+        {
+          "id": "ex-65e7134410e961",
+          "name": "Concentration Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 34
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-67651a151807e3",
+      "records": [
+        {
+          "id": "ex-67651a151807e3",
+          "name": "Strict Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6767d81ab7ad3d",
+      "records": [
+        {
+          "id": "ex-6767d81ab7ad3d",
+          "name": "Resistance Band External Rotations",
+          "category": "Shoulders & Arms",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 32
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-68026cfa26adeb",
+      "records": [
+        {
+          "id": "ex-68026cfa26adeb",
+          "name": "Deep Squat",
+          "category": "Lower Body",
+          "section": "Workout — Lower Body Compound Exercises",
+          "phase": "workout",
+          "equipmentGroup": "Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 28
+        },
+        {
+          "id": "ex-155d2ca81eff86",
+          "name": "Deep Squat",
+          "category": "Legs",
+          "section": "Workout — Quads",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 43
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-68874d0f950d4a",
+      "records": [
+        {
+          "id": "ex-68874d0f950d4a",
+          "name": "Barbell Front Raises",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Front Delts",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 33
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-68a627d90ac77f",
+      "records": [
+        {
+          "id": "ex-68a627d90ac77f",
+          "name": "Standing Cable Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6a7ef7593bad54",
+      "records": [
+        {
+          "id": "ex-6a7ef7593bad54",
+          "name": "Active Hang",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Forearms & Grip",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 37
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6ae2308f6388ef",
+      "records": [
+        {
+          "id": "ex-6ae2308f6388ef",
+          "name": "Wall Biceps Stretch",
+          "category": "Shoulders & Arms",
+          "section": "Stretches — Shoulders & Arms",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 37
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6b3b2a73818921",
+      "records": [
+        {
+          "id": "ex-6b3b2a73818921",
+          "name": "Pendlay Row",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Barbell",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 24
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6ba9e2e98a2e8b",
+      "records": [
+        {
+          "id": "ex-6ba9e2e98a2e8b",
+          "name": "Machine Biceps Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6dd569ef7b1c52",
+      "records": [
+        {
+          "id": "ex-6dd569ef7b1c52",
+          "name": "Wide-Grip Pull-ups",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 24
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6e6069cf22a867",
+      "records": [
+        {
+          "id": "ex-6e6069cf22a867",
+          "name": "Chest-Supported Row",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Pull Exercises",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-6f43410389c017",
+      "records": [
+        {
+          "id": "ex-6f43410389c017",
+          "name": "Neutral-Grip Triceps Press",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-709964cecf8b49",
+      "records": [
+        {
+          "id": "ex-709964cecf8b49",
+          "name": "Behind-the-Neck Lat Pulldown",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-7261ff7b6673cc",
+      "records": [
+        {
+          "id": "ex-7261ff7b6673cc",
+          "name": "Bench Press",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Push Exercises",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 39
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-742f245958b797",
+      "records": [
+        {
+          "id": "ex-742f245958b797",
+          "name": "Knee Circles",
+          "category": "Lower Body",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 27
+        },
+        {
+          "id": "ex-4c3da48a042db7",
+          "name": "Knee Circles",
+          "category": "Legs",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 42
+        },
+        {
+          "id": "ex-50b66fdae714f9",
+          "name": "Knee Circles",
+          "category": "Common full-body warm-up & cool-down library",
+          "section": "Unspecified",
+          "phase": "warm-up",
+          "equipmentGroup": "General warm-ups",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 46
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-769ef42b042709",
+      "records": [
+        {
+          "id": "ex-769ef42b042709",
+          "name": "Dumbbell Pullover",
+          "category": "Chest & Back",
+          "section": "Workout — Chest",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 23
+        },
+        {
+          "id": "ex-f7f6688e73403c",
+          "name": "Dumbbell Pullover",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-7a2cfc343bbb76",
+      "records": [
+        {
+          "id": "ex-7a2cfc343bbb76",
+          "name": "Incline Bench Press",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Push Exercises",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 39
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-7abab053f0ecfb",
+      "records": [
+        {
+          "id": "ex-7abab053f0ecfb",
+          "name": "Reverse Dumbbell Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Forearms & Grip",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 37
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-7b32dcb2a0891f",
+      "records": [
+        {
+          "id": "ex-7b32dcb2a0891f",
+          "name": "Dumbbell Floor Triceps Press",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-7c8232b92d26e4",
+      "records": [
+        {
+          "id": "ex-7c8232b92d26e4",
+          "name": "Supinated Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 34
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-7dd54197cb61be",
+      "records": [
+        {
+          "id": "ex-7dd54197cb61be",
+          "name": "Rear Delt Fly",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Pull Exercises",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-7df7e137ad0bc6",
+      "records": [
+        {
+          "id": "ex-7df7e137ad0bc6",
+          "name": "Lateral Raises",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Side Delts",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 33
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-7e2d9a40253ac3",
+      "records": [
+        {
+          "id": "ex-7e2d9a40253ac3",
+          "name": "Dumbbell Sumo Squat",
+          "category": "Lower Body",
+          "section": "Workout — Lower Body Compound Exercises",
+          "phase": "workout",
+          "equipmentGroup": "Weighted Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 29
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-824f14e5c4d297",
+      "records": [
+        {
+          "id": "ex-824f14e5c4d297",
+          "name": "Wall Shoulder Stretch",
+          "category": "Shoulders & Arms",
+          "section": "Stretches — Shoulders & Arms",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 37
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-874f166eeb236e",
+      "records": [
+        {
+          "id": "ex-874f166eeb236e",
+          "name": "Bodyweight Triceps Extensions",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-877d197d530fef",
+      "records": [
+        {
+          "id": "ex-877d197d530fef",
+          "name": "Squat Thrusts",
+          "category": "Upper Body",
+          "section": "Workout — Upper-Body Conditioning",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-88260cb12e7f66",
+      "records": [
+        {
+          "id": "ex-88260cb12e7f66",
+          "name": "Posterior Shoulder Stretch",
+          "category": "Shoulders & Arms",
+          "section": "Stretches — Shoulders & Arms",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 37
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-8ac5bce73250e3",
+      "records": [
+        {
+          "id": "ex-8ac5bce73250e3",
+          "name": "Assisted Dips",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-8bc03112994eb8",
+      "records": [
+        {
+          "id": "ex-8bc03112994eb8",
+          "name": "Reverse EZ-Bar Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-8be0862ae13074",
+      "records": [
+        {
+          "id": "ex-8be0862ae13074",
+          "name": "Forearms & Wrists",
+          "category": "Shoulders & Arms",
+          "section": "Stretches — Shoulders & Arms",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 38
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-8c76f7d0ede474",
+      "records": [
+        {
+          "id": "ex-8c76f7d0ede474",
+          "name": "Parallel Bar Dips",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-8c7fbe996b0af1",
+      "records": [
+        {
+          "id": "ex-8c7fbe996b0af1",
+          "name": "Rear Delt Fly Machine",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Rear Delts",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 33
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-8cbad3a09774c0",
+      "records": [
+        {
+          "id": "ex-8cbad3a09774c0",
+          "name": "Bench Dips",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-8e94ea7a31e850",
+      "records": [
+        {
+          "id": "ex-8e94ea7a31e850",
+          "name": "Reverse Dumbbell Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 34
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-901dc502a92efe",
+      "records": [
+        {
+          "id": "ex-901dc502a92efe",
+          "name": "Overhead EZ-Bar Extension",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-92a9b90eb6defc",
+      "records": [
+        {
+          "id": "ex-92a9b90eb6defc",
+          "name": "Cross-Body Triceps Stretch",
+          "category": "Shoulders & Arms",
+          "section": "Stretches — Shoulders & Arms",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 38
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-933da9dd1ba796",
+      "records": [
+        {
+          "id": "ex-933da9dd1ba796",
+          "name": "Mid Cable Fly",
+          "category": "Chest & Back",
+          "section": "Workout — Chest",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 24
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9350bd69893ce5",
+      "records": [
+        {
+          "id": "ex-9350bd69893ce5",
+          "name": "Medicine Ball Slams",
+          "category": "Upper Body",
+          "section": "Workout — Upper-Body Conditioning",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 41
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-938a1980ad2fe6",
+      "records": [
+        {
+          "id": "ex-938a1980ad2fe6",
+          "name": "Barbell & EZ Bar",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        },
+        {
+          "id": "ex-b541f42bdfc806",
+          "name": "Barbell & EZ Bar",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9432e4c85ea38b",
+      "records": [
+        {
+          "id": "ex-9432e4c85ea38b",
+          "name": "Australian Pull-ups",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Pull Exercises",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 39
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-946225a676ce5c",
+      "records": [
+        {
+          "id": "ex-946225a676ce5c",
+          "name": "Decline Chest Press Machine",
+          "category": "Chest & Back",
+          "section": "Workout — Chest",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 23
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-95cd51b71208fd",
+      "records": [
+        {
+          "id": "ex-95cd51b71208fd",
+          "name": "Single-Arm Overhead Extension",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-96255fe7dcdd19",
+      "records": [
+        {
+          "id": "ex-96255fe7dcdd19",
+          "name": "Single-Arm Cable Row",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-962f5e3eba5445",
+      "records": [
+        {
+          "id": "ex-962f5e3eba5445",
+          "name": "Pike-to-Push-up",
+          "category": "Chest & Back",
+          "section": "Workout — Chest",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 23
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9846fd0a4e649d",
+      "records": [
+        {
+          "id": "ex-9846fd0a4e649d",
+          "name": "Neutral-Grip Lat Pulldown",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-987d912246ec38",
+      "records": [
+        {
+          "id": "ex-987d912246ec38",
+          "name": "Single-Arm Kickbacks",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9945f6940cc117",
+      "records": [
+        {
+          "id": "ex-9945f6940cc117",
+          "name": "Superman",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 24
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9a4dadb3b5e9a5",
+      "records": [
+        {
+          "id": "ex-9a4dadb3b5e9a5",
+          "name": "Straight-Leg Calf Raise",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Calves",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 31
+        },
+        {
+          "id": "ex-9ce9f10f55268f",
+          "name": "Straight-Leg Calf Raise",
+          "category": "Legs",
+          "section": "Workout — Calves & Lower Leg",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 44
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9b45e351488bcb",
+      "records": [
+        {
+          "id": "ex-9b45e351488bcb",
+          "name": "Assisted Handstand Push-ups",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Shoulder Press",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 34
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9b8ca663839549",
+      "records": [
+        {
+          "id": "ex-9b8ca663839549",
+          "name": "Prone W Raises",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Rear Delts",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 33
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9c580af8369166",
+      "records": [
+        {
+          "id": "ex-9c580af8369166",
+          "name": "Marching in Place",
+          "category": "Lower Body",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 26
+        },
+        {
+          "id": "ex-4217eecf3a8d5c",
+          "name": "Marching in Place",
+          "category": "Upper Body",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 38
+        },
+        {
+          "id": "ex-25e9dc2dc25f20",
+          "name": "Marching in Place",
+          "category": "Legs",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 42
+        },
+        {
+          "id": "ex-7f13a5311ef5c3",
+          "name": "Marching in Place",
+          "category": "Common full-body warm-up & cool-down library",
+          "section": "Unspecified",
+          "phase": "warm-up",
+          "equipmentGroup": "General warm-ups",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 46
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9c62cc9a9271bf",
+      "records": [
+        {
+          "id": "ex-9c62cc9a9271bf",
+          "name": "Cable Pull-Through",
+          "category": "Lower Body",
+          "section": "Workout — Lower Body Compound Exercises",
+          "phase": "workout",
+          "equipmentGroup": "Deadlift & Hinge",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 30
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9d5b369375be98",
+      "records": [
+        {
+          "id": "ex-9d5b369375be98",
+          "name": "Standing Chest Stretch",
+          "category": "Chest & Back",
+          "section": "Stretches — Chest & Back",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 26
+        },
+        {
+          "id": "ex-1e7e383a58e98f",
+          "name": "Standing Chest Stretch",
+          "category": "Upper Body",
+          "section": "Stretches — Upper Body",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 41
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9e8305c0d3e67b",
+      "records": [
+        {
+          "id": "ex-9e8305c0d3e67b",
+          "name": "Barbell Curl",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Arms",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-9f75d30810a082",
+      "records": [
+        {
+          "id": "ex-9f75d30810a082",
+          "name": "Split Lunge",
+          "category": "Lower Body",
+          "section": "Workout — Lower Body Compound Exercises",
+          "phase": "workout",
+          "equipmentGroup": "Lunges",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 29
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-a014d57b019844",
+      "records": [
+        {
+          "id": "ex-a014d57b019844",
+          "name": "Incline Bench Dumbbell Row",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-a118e66596c122",
+      "records": [
+        {
+          "id": "ex-a118e66596c122",
+          "name": "Single-Arm Pushdown",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-a3455244cab6dd",
+      "records": [
+        {
+          "id": "ex-a3455244cab6dd",
+          "name": "Lateral Raise Pulses",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Side Delts",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 33
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-a4bffc022e2608",
+      "records": [
+        {
+          "id": "ex-a4bffc022e2608",
+          "name": "Stiff-Leg Deadlift",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Barbell",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-a5ab8175121bf1",
+      "records": [
+        {
+          "id": "ex-a5ab8175121bf1",
+          "name": "Barbell Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-a5ca0f385428ea",
+      "records": [
+        {
+          "id": "ex-a5ca0f385428ea",
+          "name": "Banded Hip Abduction",
+          "category": "Lower Body",
+          "section": "Workout — Glutes & Hips",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 27
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-ac6b9d16305e3b",
+      "records": [
+        {
+          "id": "ex-ac6b9d16305e3b",
+          "name": "V-Bar Pushdown",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-ac7a20524e5531",
+      "records": [
+        {
+          "id": "ex-ac7a20524e5531",
+          "name": "Box Squat with Weight",
+          "category": "Lower Body",
+          "section": "Workout — Lower Body Compound Exercises",
+          "phase": "workout",
+          "equipmentGroup": "Weighted Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 29
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-ac8d3d391a786a",
+      "records": [
+        {
+          "id": "ex-ac8d3d391a786a",
+          "name": "Narrow Leg Press",
+          "category": "Legs",
+          "section": "Workout — Quads",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 43
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-ad5b2829a75e73",
+      "records": [
+        {
+          "id": "ex-ad5b2829a75e73",
+          "name": "Reverse Barbell Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-afa047d5ec35eb",
+      "records": [
+        {
+          "id": "ex-afa047d5ec35eb",
+          "name": "Single-Arm Cable Row",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Pull Exercises",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b02e3431f8174d",
+      "records": [
+        {
+          "id": "ex-b02e3431f8174d",
+          "name": "Drag Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b0d483e18e3672",
+      "records": [
+        {
+          "id": "ex-b0d483e18e3672",
+          "name": "Wide-Grip Barbell Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b0e0f4f5749d2b",
+      "records": [
+        {
+          "id": "ex-b0e0f4f5749d2b",
+          "name": "Underhand Barbell Row",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Barbell",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 24
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b1166fea8ce29c",
+      "records": [
+        {
+          "id": "ex-b1166fea8ce29c",
+          "name": "Prone W Raises",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 24
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b1e9380a437468",
+      "records": [
+        {
+          "id": "ex-b1e9380a437468",
+          "name": "Sliding Hamstring Curl",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 30
+        },
+        {
+          "id": "ex-1bb952da838b87",
+          "name": "Sliding Hamstring Curl",
+          "category": "Legs",
+          "section": "Workout — Hamstrings",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 44
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b22a73434ceb08",
+      "records": [
+        {
+          "id": "ex-b22a73434ceb08",
+          "name": "Step-ups",
+          "category": "Lower Body",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 27
+        },
+        {
+          "id": "ex-3b614e62865639",
+          "name": "Step-ups",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 30
+        },
+        {
+          "id": "ex-af17312667fe4e",
+          "name": "Step-ups",
+          "category": "Legs",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 42
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b5f56103a440a6",
+      "records": [
+        {
+          "id": "ex-b5f56103a440a6",
+          "name": "Dumbbell Tate Press",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b654e6f6d8b2c2",
+      "records": [
+        {
+          "id": "ex-b654e6f6d8b2c2",
+          "name": "Leaning Lateral Raises",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Side Delts",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 33
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b7b11be9b1e786",
+      "records": [
+        {
+          "id": "ex-b7b11be9b1e786",
+          "name": "45-Degree Back Extension",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 26
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-b8ec27c6dc1db8",
+      "records": [
+        {
+          "id": "ex-b8ec27c6dc1db8",
+          "name": "Elbow Rotations",
+          "category": "Shoulders & Arms",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 32
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-ba25b32ed5b1c5",
+      "records": [
+        {
+          "id": "ex-ba25b32ed5b1c5",
+          "name": "Australian Pull-ups",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 24
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-bde5ee3150a0fe",
+      "records": [
+        {
+          "id": "ex-bde5ee3150a0fe",
+          "name": "Towel Curls",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-be17bd86803f10",
+      "records": [
+        {
+          "id": "ex-be17bd86803f10",
+          "name": "Close-Grip Barbell Curl",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-c0114ff3f12cc2",
+      "records": [
+        {
+          "id": "ex-c0114ff3f12cc2",
+          "name": "Light Dumbbell Lateral Raise",
+          "category": "Shoulders & Arms",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 32
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-c2f7ac9eac07c5",
+      "records": [
+        {
+          "id": "ex-c2f7ac9eac07c5",
+          "name": "Grip Squeeze",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Forearms & Grip",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 37
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-c45b3d0127afe6",
+      "records": [
+        {
+          "id": "ex-c45b3d0127afe6",
+          "name": "Light Triceps Extension",
+          "category": "Shoulders & Arms",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 32
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-c53ff48456ae0c",
+      "records": [
+        {
+          "id": "ex-c53ff48456ae0c",
+          "name": "Front Squats",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 30
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-c6159e6fada894",
+      "records": [
+        {
+          "id": "ex-c6159e6fada894",
+          "name": "Side Bends",
+          "category": "Common full-body warm-up & cool-down library",
+          "section": "Unspecified",
+          "phase": "warm-up",
+          "equipmentGroup": "General warm-ups",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 46
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-c7b07248da378d",
+      "records": [
+        {
+          "id": "ex-c7b07248da378d",
+          "name": "Forward Lunge",
+          "category": "Lower Body",
+          "section": "Workout — Lower Body Compound Exercises",
+          "phase": "workout",
+          "equipmentGroup": "Lunges",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 29
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-c89fcde0c2d689",
+      "records": [
+        {
+          "id": "ex-c89fcde0c2d689",
+          "name": "Glutes & Hip Mobility",
+          "category": "Legs",
+          "section": "Stretches — Legs",
+          "phase": "stretch",
+          "equipmentGroup": "Calves",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 46
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-c91afe0f4a9ec2",
+      "records": [
+        {
+          "id": "ex-c91afe0f4a9ec2",
+          "name": "Wide-Grip Seated Row",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-cb342ddbf9465e",
+      "records": [
+        {
+          "id": "ex-cb342ddbf9465e",
+          "name": "High-to-Low Plank",
+          "category": "Upper Body",
+          "section": "Workout — Upper-Body Conditioning",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 41
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-cbab8d9b82a138",
+      "records": [
+        {
+          "id": "ex-cbab8d9b82a138",
+          "name": "Calf Stretch",
+          "category": "Common full-body warm-up & cool-down library",
+          "section": "Unspecified",
+          "phase": "warm-up",
+          "equipmentGroup": "General cool-down stretches",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 47
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-cd34ea9a4f9838",
+      "records": [
+        {
+          "id": "ex-cd34ea9a4f9838",
+          "name": "Front Shoulder Stretch",
+          "category": "Shoulders & Arms",
+          "section": "Stretches — Shoulders & Arms",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 37
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-ceda716f6ac4c4",
+      "records": [
+        {
+          "id": "ex-ceda716f6ac4c4",
+          "name": "Cobra Pose",
+          "category": "Upper Body",
+          "section": "Stretches — Upper Body",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 41
+        },
+        {
+          "id": "ex-719af01983c362",
+          "name": "Cobra Pose",
+          "category": "Common full-body warm-up & cool-down library",
+          "section": "Unspecified",
+          "phase": "warm-up",
+          "equipmentGroup": "General cool-down stretches",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 47
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-cf16e938a04a06",
+      "records": [
+        {
+          "id": "ex-cf16e938a04a06",
+          "name": "Rack Pull",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Barbell",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d02398bb1ba424",
+      "records": [
+        {
+          "id": "ex-d02398bb1ba424",
+          "name": "Wide-Stance Leg Press",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 30
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d09b786270b001",
+      "records": [
+        {
+          "id": "ex-d09b786270b001",
+          "name": "Shoulder Wall Stretch",
+          "category": "Shoulders & Arms",
+          "section": "Stretches — Shoulders & Arms",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 37
+        },
+        {
+          "id": "ex-f0b1e07f2e9282",
+          "name": "Shoulder Wall Stretch",
+          "category": "Upper Body",
+          "section": "Stretches — Upper Body",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 41
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d1ce66bc2e895e",
+      "records": [
+        {
+          "id": "ex-d1ce66bc2e895e",
+          "name": "Single-Arm Wall Chest Stretch",
+          "category": "Chest & Back",
+          "section": "Stretches — Chest & Back",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 26
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d38f5a95402ea5",
+      "records": [
+        {
+          "id": "ex-d38f5a95402ea5",
+          "name": "Overhead Dumbbell Triceps Extension",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d3f71567279e77",
+      "records": [
+        {
+          "id": "ex-d3f71567279e77",
+          "name": "Triceps Dips",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-d6a2c3081efc07",
+      "records": [
+        {
+          "id": "ex-d6a2c3081efc07",
+          "name": "Medicine Ball Push-ups",
+          "category": "Upper Body",
+          "section": "Workout — Upper-Body Conditioning",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 41
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-da34acb9330edc",
+      "records": [
+        {
+          "id": "ex-da34acb9330edc",
+          "name": "Back Squat",
+          "category": "Legs",
+          "section": "Workout — Quads",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 43
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-db587ed597edfb",
+      "records": [
+        {
+          "id": "ex-db587ed597edfb",
+          "name": "Reverse Hyperextension",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 26
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-dc5fd1d367deba",
+      "records": [
+        {
+          "id": "ex-dc5fd1d367deba",
+          "name": "Rope Overhead Extension",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-dcf5699301b8c1",
+      "records": [
+        {
+          "id": "ex-dcf5699301b8c1",
+          "name": "Bent-Over Barbell Row",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Pull Exercises",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-dd938940651047",
+      "records": [
+        {
+          "id": "ex-dd938940651047",
+          "name": "Bench Dips",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Shoulder Press",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 39
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-ddd65199420be2",
+      "records": [
+        {
+          "id": "ex-ddd65199420be2",
+          "name": "Reverse Lunge with Knee Drive",
+          "category": "Lower Body",
+          "section": "Workout — Lower Body Compound Exercises",
+          "phase": "workout",
+          "equipmentGroup": "Lunges",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 29
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-de21a1f33503e5",
+      "records": [
+        {
+          "id": "ex-de21a1f33503e5",
+          "name": "Finger Stretch",
+          "category": "Shoulders & Arms",
+          "section": "Stretches — Shoulders & Arms",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 38
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-de67ff207d27ff",
+      "records": [
+        {
+          "id": "ex-de67ff207d27ff",
+          "name": "Glute Drive Machine",
+          "category": "Lower Body",
+          "section": "Workout — Glutes & Hips",
+          "phase": "workout",
+          "equipmentGroup": "Weighted",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 28
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-df527b230b9187",
+      "records": [
+        {
+          "id": "ex-df527b230b9187",
+          "name": "Bent-Knee Calf Raise",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Calves",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 31
+        },
+        {
+          "id": "ex-dfb694221dec20",
+          "name": "Bent-Knee Calf Raise",
+          "category": "Legs",
+          "section": "Workout — Calves & Lower Leg",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 44
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-df65124bc0d77b",
+      "records": [
+        {
+          "id": "ex-df65124bc0d77b",
+          "name": "Seated Shoulder Stretch",
+          "category": "Shoulders & Arms",
+          "section": "Stretches — Shoulders & Arms",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 37
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-df9ce6cf167f2e",
+      "records": [
+        {
+          "id": "ex-df9ce6cf167f2e",
+          "name": "Pec Deck",
+          "category": "Chest & Back",
+          "section": "Workout — Chest",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 23
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-e0120cd4d25ddf",
+      "records": [
+        {
+          "id": "ex-e0120cd4d25ddf",
+          "name": "Seated Lateral Raises",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Side Delts",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 33
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-e2994137a2c491",
+      "records": [
+        {
+          "id": "ex-e2994137a2c491",
+          "name": "Close-Grip Lat Pulldown",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-e39c69535b445b",
+      "records": [
+        {
+          "id": "ex-e39c69535b445b",
+          "name": "Arm Swings",
+          "category": "Chest & Back",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 22
+        },
+        {
+          "id": "ex-380a653cffbe58",
+          "name": "Arm Swings",
+          "category": "Shoulders & Arms",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 32
+        },
+        {
+          "id": "ex-1588c81ef291e6",
+          "name": "Arm Swings",
+          "category": "Upper Body",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 38
+        },
+        {
+          "id": "ex-1af3efe053fa63",
+          "name": "Arm Swings",
+          "category": "Common full-body warm-up & cool-down library",
+          "section": "Unspecified",
+          "phase": "warm-up",
+          "equipmentGroup": "General warm-ups",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 46
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-e3ab7339fee472",
+      "records": [
+        {
+          "id": "ex-e3ab7339fee472",
+          "name": "Pause Squat with Weight",
+          "category": "Lower Body",
+          "section": "Workout — Lower Body Compound Exercises",
+          "phase": "workout",
+          "equipmentGroup": "Weighted Squats",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 29
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-e3f0b963448e7f",
+      "records": [
+        {
+          "id": "ex-e3f0b963448e7f",
+          "name": "Straight-Arm Cable Pulldown",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-e61d461e9da4ff",
+      "records": [
+        {
+          "id": "ex-e61d461e9da4ff",
+          "name": "Triceps Pushdown",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-e62fdb16dd9843",
+      "records": [
+        {
+          "id": "ex-e62fdb16dd9843",
+          "name": "Palm Stretch",
+          "category": "Shoulders & Arms",
+          "section": "Stretches — Shoulders & Arms",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 38
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-e781df76d1578f",
+      "records": [
+        {
+          "id": "ex-e781df76d1578f",
+          "name": "Biceps Curl",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Arms",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-e82efc9d5230ef",
+      "records": [
+        {
+          "id": "ex-e82efc9d5230ef",
+          "name": "Standing Shoulder Stretch",
+          "category": "Shoulders & Arms",
+          "section": "Stretches — Shoulders & Arms",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 37
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-e96335c87af5b8",
+      "records": [
+        {
+          "id": "ex-e96335c87af5b8",
+          "name": "Light Dumbbell Shoulder Press",
+          "category": "Shoulders & Arms",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 32
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-ef86ddfc0c1780",
+      "records": [
+        {
+          "id": "ex-ef86ddfc0c1780",
+          "name": "Dead Hang",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Forearms & Grip",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 37
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-efb1e82347297f",
+      "records": [
+        {
+          "id": "ex-efb1e82347297f",
+          "name": "Doorway Biceps Stretch",
+          "category": "Shoulders & Arms",
+          "section": "Stretches — Shoulders & Arms",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 37
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f04e1d5bcd99a8",
+      "records": [
+        {
+          "id": "ex-f04e1d5bcd99a8",
+          "name": "Single-Arm Front Raises",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Front Delts",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 33
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f120acc9768332",
+      "records": [
+        {
+          "id": "ex-f120acc9768332",
+          "name": "Close-Grip Seated Row",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Machines & Cables",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 25
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f2de364907680d",
+      "records": [
+        {
+          "id": "ex-f2de364907680d",
+          "name": "Prone Y Raises",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Shoulders",
+          "phase": "workout",
+          "equipmentGroup": "Rear Delts",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 33
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f33c8046bd20a4",
+      "records": [
+        {
+          "id": "ex-f33c8046bd20a4",
+          "name": "Dumbbell Row",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Pull Exercises",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f374c18042656a",
+      "records": [
+        {
+          "id": "ex-f374c18042656a",
+          "name": "Inchworm to Push-up",
+          "category": "Upper Body",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 38
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f37bfa10f821b6",
+      "records": [
+        {
+          "id": "ex-f37bfa10f821b6",
+          "name": "Single-Leg Calf Raise",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Calves",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 31
+        },
+        {
+          "id": "ex-4a4a133f10fe46",
+          "name": "Single-Leg Calf Raise",
+          "category": "Legs",
+          "section": "Workout — Calves & Lower Leg",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 44
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f3d838fa58f58c",
+      "records": [
+        {
+          "id": "ex-f3d838fa58f58c",
+          "name": "Barbell Skull Crushers",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f44fe7ad3e7c50",
+      "records": [
+        {
+          "id": "ex-f44fe7ad3e7c50",
+          "name": "Overhead Triceps Extension",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Shoulder Press",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 39
+        },
+        {
+          "id": "ex-f929cb08c9c0f0",
+          "name": "Overhead Triceps Extension",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Arms",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f5cf440a6a4f3a",
+      "records": [
+        {
+          "id": "ex-f5cf440a6a4f3a",
+          "name": "Wide Leg Press",
+          "category": "Legs",
+          "section": "Workout — Quads",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 43
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f6b89f103454f8",
+      "records": [
+        {
+          "id": "ex-f6b89f103454f8",
+          "name": "Standing Calf Raise",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Calves",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 31
+        },
+        {
+          "id": "ex-d6dd08c63fdf52",
+          "name": "Standing Calf Raise",
+          "category": "Legs",
+          "section": "Workout — Calves & Lower Leg",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 44
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f7979d208cc7c2",
+      "records": [
+        {
+          "id": "ex-f7979d208cc7c2",
+          "name": "Shuttle Runs",
+          "category": "Legs",
+          "section": "Workout — Plyometric & Athletic Legs",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 45
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f7a84ca3e4206d",
+      "records": [
+        {
+          "id": "ex-f7a84ca3e4206d",
+          "name": "Calf Raise Pulses",
+          "category": "Lower Body",
+          "section": "Workout — Legs",
+          "phase": "workout",
+          "equipmentGroup": "Calves",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 31
+        },
+        {
+          "id": "ex-48996c7bd8e3c6",
+          "name": "Calf Raise Pulses",
+          "category": "Legs",
+          "section": "Workout — Calves & Lower Leg",
+          "phase": "workout",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 44
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f7cc9e14786a58",
+      "records": [
+        {
+          "id": "ex-f7cc9e14786a58",
+          "name": "Overhead Chest Stretch",
+          "category": "Chest & Back",
+          "section": "Stretches — Chest & Back",
+          "phase": "stretch",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 26
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-f93a32d4f1d235",
+      "records": [
+        {
+          "id": "ex-f93a32d4f1d235",
+          "name": "Dumbbell Curl",
+          "category": "Upper Body",
+          "section": "Workout — Upper Body Strength",
+          "phase": "workout",
+          "equipmentGroup": "Arms",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 40
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-fb30088c574c27",
+      "records": [
+        {
+          "id": "ex-fb30088c574c27",
+          "name": "Reverse Plank",
+          "category": "Chest & Back",
+          "section": "Workout — Back",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 24
+        },
+        {
+          "id": "ex-51142707c8ba8b",
+          "name": "Reverse Plank",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Triceps",
+          "phase": "workout",
+          "equipmentGroup": "Bodyweight",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 36
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-fbedcf1d096428",
+      "records": [
+        {
+          "id": "ex-fbedcf1d096428",
+          "name": "90/90 Switches",
+          "category": "Lower Body",
+          "section": "Stretches — Lower Body",
+          "phase": "stretch",
+          "equipmentGroup": "Glutes & Hips",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 31
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-fd936f5bbc7e92",
+      "records": [
+        {
+          "id": "ex-fd936f5bbc7e92",
+          "name": "Inchworm with Push-up",
+          "category": "Chest & Back",
+          "section": "Warm-up",
+          "phase": "warm-up",
+          "equipmentGroup": "Not specified in source",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 22
+        }
+      ]
+    },
+    {
+      "canonicalId": "ex-fdecf9f23051c1",
+      "records": [
+        {
+          "id": "ex-fdecf9f23051c1",
+          "name": "Biceps Curl Hold",
+          "category": "Shoulders & Arms",
+          "section": "Workout — Biceps",
+          "phase": "workout",
+          "equipmentGroup": "Dumbbells",
+          "difficulty": null,
+          "durationMinutes": null,
+          "targetMuscles": [],
+          "description": null,
+          "instructions": [],
+          "commonMistakes": [],
+          "safetyNotes": [],
+          "media": null,
+          "detailStatus": "catalog-name-only",
+          "sourcePage": 35
+        }
+      ]
+    }
+  ]
+}

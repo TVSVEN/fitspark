@@ -37,6 +37,6 @@ export interface Exercise {
 }
 export interface WorkoutPlan {
   id:string; goal:string; fitnessLevel:string; workoutDays:string[]; weekNumber?:number; progressionBlock?:number; weeklyProgressionPercent?:number; progressionNote?:string; days:Array<{
-    day:string; status:string; focus:string; muscleGroups?:string[]; phases:Array<{name:string;exercises:string[]}>
+    day:string; status:string; focus:string; muscleGroups?:string[]; catalogLimitation?:string; phases:Array<{name:string;exercises:string[]}>
   }>; explanation:string; version:number;
 }

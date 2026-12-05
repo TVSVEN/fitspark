@@ -2,12 +2,28 @@ import { canonicalExerciseKey, canonicalExerciseName } from '../lib/exercise-ide
 import { useState } from 'react';
 import { api, type Exercise } from '../lib/api';
 
-export default function ExerciseChooser({label,reference,exclude,categories,phase,disabled,allowCustom,onChoose}:{label:string;reference:string;exclude:string[];categories:string[];phase:string;disabled?:boolean;allowCustom?:boolean;onChoose:(name:string)=>void}){
-  const [options,setOptions]=useState<string[]>([]),[open,setOpen]=useState(false),[loading,setLoading]=useState(false),[message,setMessage]=useState(''),[custom,setCustom]=useState('');
+export default function ExerciseChooser({label,reference,exclude,categories,phase,disabled,onChoose}:{label:string;reference:string;exclude:string[];categories:string[];phase:string;disabled?:boolean;onChoose:(name:string)=>void}){
+  const [options,setOptions]=useState<string[]>([]),[open,setOpen]=useState(false),[loading,setLoading]=useState(false),[message,setMessage]=useState('');
   async function toggle(){
     if(open){setOpen(false);return}setOpen(true);if(options.length||loading)return;setLoading(true);setMessage('');
-    try{const slug=/warm/i.test(phase)?'warm-up':/stretch|cool/i.test(phase)?'stretch':'workout';const responses=await Promise.all((categories.length?categories:['']).map(category=>api<{items:Exercise[]}>('/api/exercises?'+new URLSearchParams({phase:slug,category,limit:'100'}))));const catalog=responses.flatMap(r=>r.items);const source=catalog.find(x=>canonicalExerciseKey(x.name)===canonicalExerciseKey(reference));const similar=catalog.filter(x=>x.phase===slug&&(!source||x.category===source.category)&&!exclude.some(name=>canonicalExerciseKey(name)===canonicalExerciseKey(x.name)));const unique=[...new Map(similar.map(x=>[canonicalExerciseKey(x.name),canonicalExerciseName(x.name)])).values()].slice(0,5);setOptions(unique);if(!unique.length&&!allowCustom)setMessage('No similar catalog movements are available for this phase.')}catch{setMessage('Could not load catalog movements.')}finally{setLoading(false)}
+    try {
+      const slug = /warm/i.test(phase) ? 'warm-up' : /stretch|cool/i.test(phase) ? 'stretch' : 'workout';
+      const scopes = slug === 'workout' && categories.length ? categories : [''];
+      const responses = await Promise.all(scopes.map(category => api<{items: Array<Exercise & {hasDemonstration: boolean}>}>(
+        '/api/exercises?' + new URLSearchParams({ phase: slug, category, limit: '100', view: 'guided',
+          context: 'plan', reference })
+      )));
+      const excluded = new Set(exclude.map(canonicalExerciseKey));
+      const available = responses.flatMap(result => result.items).filter(item => !excluded.has(canonicalExerciseKey(item.name)))
+        .sort((a, b) => Number(b.hasDemonstration) - Number(a.hasDemonstration));
+      const unique = [...new Set(available.map(item => canonicalExerciseName(item.name)))].slice(0, 5);
+      setOptions(unique);
+      if (!unique.length) setMessage('No suitable catalog movements are available for this phase.');
+    } catch {
+      setMessage('Could not load catalog movements.');
+    } finally {
+      setLoading(false);
+    }
   }
-  function addCustom(){const name=custom.trim();if(name.length<2||name.length>100||exclude.some(x=>canonicalExerciseKey(x)===canonicalExerciseKey(name)))return;onChoose(canonicalExerciseName(name));setCustom('');setOpen(false)}
-  return <span className="exercise-chooser"><button className="exercise-chooser-trigger" type="button" disabled={disabled} aria-expanded={open} onClick={()=>void toggle()}>{label}</button>{open&&<span className="exercise-chooser-menu" role="listbox" aria-label={`${label} options`}>{loading?<small>Finding similar movements…</small>:options.length?options.map(name=><button type="button" role="option" key={name} onClick={()=>{onChoose(name);setOpen(false)}}>{name}</button>):<small>{message||'No similar catalog choices yet.'}</small>}{allowCustom&&<span className="exercise-custom-add"><small>Or add your own movement</small><input aria-label="Custom exercise name" maxLength={100} value={custom} onChange={e=>setCustom(e.target.value)} placeholder="Exercise name"/><button type="button" disabled={custom.trim().length<2||exclude.some(x=>canonicalExerciseKey(x)===canonicalExerciseKey(custom))} onClick={addCustom}>Add custom exercise</button></span>}</span>}</span>
+  return <span className="exercise-chooser"><button className="exercise-chooser-trigger" type="button" disabled={disabled} aria-expanded={open} onClick={()=>void toggle()}>{label}</button>{open&&<span className="exercise-chooser-menu" role="listbox" aria-label={`${label} options`}>{loading?<small>Finding similar movements…</small>:options.length?options.map(name=><button type="button" role="option" key={name} onClick={()=>{onChoose(name);setOpen(false)}}>{name}</button>):<small>{message||'No similar catalog choices yet.'}</small>}</span>}</span>
 }
