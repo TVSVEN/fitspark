@@ -6,7 +6,7 @@ import http from 'node:http';
 import { randomBytes, scrypt as scryptCb, timingSafeEqual, createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 import { readFile, mkdir, rename, writeFile } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createYouTubeVideoFinder, discoveryMatch, exerciseVideoSearchQuery, exerciseVideoDurationRange, exerciseVideoMatchScore, hasFunctionalVideoReview, youtubeDurationSeconds } from './exercise-videos.mjs';
 
@@ -14,18 +14,23 @@ import { createGymPlaceSearch } from './gym-places.mjs';
 import { catalogIdentities, createExerciseSearch } from './exercise-search.mjs';
 import { canonicalExerciseKey, canonicalExerciseList, canonicalExerciseName } from '../../apps/web/src/lib/exercise-identity.mjs';
 
-// Local development adapter only. Replace JSON storage with the documented MySQL repository.
 const scrypt = promisify(scryptCb);
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const webRoot = join(root, 'apps', 'web');
+const production = process.env.NODE_ENV === 'production';
 const dataDir = process.env.FITSPARK_DATA_DIR || join(root, 'data');
+const nativeOrigins = new Set(['https://localhost', 'capacitor://localhost']);
+const nativeEnabled = production && process.env.FITSPARK_NATIVE_CLIENTS === '1';
+const appRoot = join(webRoot, 'dist');
+const serveBuiltWeb = production || process.env.FITSPARK_SERVE_WEB === '1';
 const storePath = join(dataDir, 'dev-store.json');
 const exerciseVideoDbPath = join(dataDir, 'exercise-video-db.json');
 const youtubeQuotaPath = join(dataDir, 'youtube-quota.json');
 const port = Number(process.env.PORT || 4173);
+const host = production ? (process.env.FITSPARK_BIND_HOST || '0.0.0.0') : '127.0.0.1';
 const sessionDays = 14;
 const sessionsCookie = 'fitspark_session';
-const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.svg':'image/svg+xml' };
+const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.webmanifest':'application/manifest+json' };
 let store = { users: [], sessions: [] };
 let exerciseCatalog = [];
 let exerciseIdentities = new Map();
@@ -49,7 +54,7 @@ function recentLoginFailures(ip) {
   failCounts.delete(ip);
   return 0;
 }
-if(process.env.FITSPARK_DISABLE_LOCAL_ENV!=='1'){
+if(!production && process.env.FITSPARK_DISABLE_LOCAL_ENV!=='1'){
   try{const config=await readFile(join(root,'services','api','.env'),'utf8');for(const line of config.split(/\r?\n/)){const match=line.match(/^\s*([A-Z][A-Z0-9_]*)\s*=\s*(.*?)\s*$/);if(match&&(!Object.hasOwn(process.env,match[1])||!process.env[match[1]]))process.env[match[1]]=match[2].replace(/^['"]|['"]$/g,'')}}catch(e){if(e.code!=='ENOENT')throw e}
 }
 const exerciseVideoFinder = createYouTubeVideoFinder({
@@ -79,11 +84,41 @@ async function reserveYouTubeSearch() {
   await persistYoutubeQuota();
 }
 
+const database = production ? await openAccountStore() : null;
+
+async function openAccountStore() {
+  if (!process.env.DATABASE_URL) throw new Error('Production requires DATABASE_URL.');
+  const { Pool } = await import('pg');
+  const connection = new URL(process.env.DATABASE_URL);
+  if (!['postgres:', 'postgresql:'].includes(connection.protocol)) throw new Error('Use a PostgreSQL database URL.');
+  for (const key of ['sslmode', 'sslrootcert', 'sslcert', 'sslkey']) connection.searchParams.delete(key);
+  const pool = new Pool({
+    connectionString: connection.href, ssl: { rejectUnauthorized: true },
+    max: 2, connectionTimeoutMillis: 15000
+  });
+  pool.on('error', error => console.error('Idle database connection closed:', error.code));
+  await pool.query('CREATE TABLE IF NOT EXISTS fitspark_account_store (id integer PRIMARY KEY CHECK (id = 1), revision bigint NOT NULL, state jsonb NOT NULL)');
+  await pool.query('INSERT INTO fitspark_account_store VALUES (1, 0, $1::jsonb) ON CONFLICT DO NOTHING', [JSON.stringify(store)]);
+  const { rows: [row] } = await pool.query('SELECT state, revision FROM fitspark_account_store WHERE id = 1');
+  let revision = row.revision;
+  return {
+    state: row.state,
+    async save(snapshot) {
+      const result = await pool.query('UPDATE fitspark_account_store SET state = $1::jsonb, revision = revision + 1 WHERE id = 1 AND revision = $2 RETURNING revision', [snapshot, revision]);
+      if (result.rowCount !== 1) throw new Error('Another FitSpark process changed the account store.');
+      revision = result.rows[0].revision;
+    }
+  };
+}
+
 async function loadStore() {
   await mkdir(dataDir, { recursive: true });
-  try { const parsed = JSON.parse(await readFile(storePath, 'utf8')); store = { users: parsed.users || [], sessions: parsed.sessions || [] }; }
+  if (database) store = database.state;
+  else try { const parsed = JSON.parse(await readFile(storePath, 'utf8')); store = { users: parsed.users || [], sessions: parsed.sessions || [] }; }
   catch (e) { if (e.code !== 'ENOENT') throw e; await persist(); }
-  const now = Date.now(); store.sessions = store.sessions.filter(s => Date.parse(s.expiresAt) > now); await persist();
+  const now = Date.now();
+  const active = store.sessions.filter(s => Date.parse(s.expiresAt) > now);
+  if (active.length !== store.sessions.length) { store.sessions = active; await persist(); }
   try { exerciseCatalog=JSON.parse(await readFile(join(root,'services','api','exercise-catalog.json'),'utf8')); }
   catch (e) { console.error('Exercise catalog could not be loaded:',e.message); exerciseCatalog=[]; }
   exerciseIdentities = catalogIdentities(exerciseCatalog);
@@ -148,6 +183,14 @@ async function loadStore() {
 }
 function persist() {
   persistChain = persistChain.catch(() => {}).then(async () => {
+    if (database) {
+      try { await database.save(JSON.stringify(store)); }
+      catch (error) {
+        console.error('Account persistence failed. Restarting the API:', error.code || error.message);
+        process.exit(1);
+      }
+      return;
+    }
     const temp = `${storePath}.tmp`; await writeFile(temp, JSON.stringify(store, null, 2), { mode: 0o600 }); await rename(temp, storePath);
   });
   return persistChain;
@@ -474,16 +517,22 @@ function normalizeAssessment(a){
 const safeUser = u => ({ id:u.id, fullName:u.fullName, email:u.email, createdAt:u.createdAt, profile:u.profile || {}, assessment:normalizeAssessment(u.assessment) });
 function send(res, status, data, headers={}) { res.writeHead(status, { 'content-type':'application/json; charset=utf-8', 'cache-control':'no-store', 'x-content-type-options':'nosniff', 'content-security-policy':"default-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'", ...headers }); res.end(JSON.stringify(data)); }
 function cookie(value, maxAge) { return `${sessionsCookie}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${process.env.NODE_ENV==='production'?'; Secure':''}`; }
-function parseCookies(req) { return Object.fromEntries((req.headers.cookie||'').split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('=');return [x.slice(0,i),decodeURIComponent(x.slice(i+1))]})); }
+function sessionToken(req) {
+  if (nativeEnabled && nativeOrigins.has(req.headers.origin)) {
+    return /^Bearer ([A-Za-z0-9_-]{43})$/.exec(req.headers.authorization || '')?.[1];
+  }
+  return /(?:^|;\s*)fitspark_session=([A-Za-z0-9_-]{43})(?:;|$)/.exec(req.headers.cookie || '')?.[1];
+}
 async function body(req) {
   let raw=''; for await (const chunk of req) { raw += chunk; if (raw.length > 32_768) throw Object.assign(new Error('Request too large'), {status:413}); }
   try { return raw ? JSON.parse(raw) : {}; } catch { throw Object.assign(new Error('Body must be valid JSON'), {status:400}); }
 }
 function checkOrigin(req) {
   const origin=req.headers.origin; if (!origin) return true;
+  if (nativeEnabled && nativeOrigins.has(origin)) return true;
   try {
     const parsed=new URL(origin);
-    if(parsed.host===req.headers.host)return true;
+    if(parsed.host===req.headers.host&&(!production||parsed.protocol==='https:'))return true;
     if(process.env.NODE_ENV!=='production'){
       const configured=(process.env.FITSPARK_DEV_ORIGINS||'http://localhost:5173,http://127.0.0.1:5173').split(',').map(x=>x.trim()).filter(Boolean);
       return configured.includes(parsed.origin);
@@ -493,16 +542,18 @@ function checkOrigin(req) {
 }
 function emailValid(s) { return typeof s==='string' && s.length<=254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
 async function authenticated(req) {
-  const raw=parseCookies(req)[sessionsCookie]; if (!raw) return null;
+  const raw=sessionToken(req); if (!raw) return null;
   const tokenHash=hash(raw); const session=store.sessions.find(s=>s.tokenHash===tokenHash && Date.parse(s.expiresAt)>Date.now());
   if (!session) return null; return store.users.find(u=>u.id===session.userId) || null;
 }
 function newId() { return randomBytes(16).toString('hex'); }
 function validDate(value) { if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const d=new Date(`${value}T00:00:00Z`);return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value; }
-async function createSession(user, res) {
+async function createSession(user, req, res) {
   const token=randomBytes(32).toString('base64url'); const expiresAt=new Date(Date.now()+sessionDays*86400000).toISOString();
   store.sessions.push({ tokenHash:hash(token), userId:user.id, expiresAt }); await persist();
+  if (nativeEnabled && nativeOrigins.has(req.headers.origin) && req.headers['x-fitspark-native'] === '1') return { sessionToken: token };
   res.setHeader('set-cookie', cookie(token, sessionDays*86400));
+  return {};
 }
 function validateProfile(v) {
   const errors={};
@@ -685,8 +736,20 @@ function nextVideoSearchAt(record) {
 
 async function api(req,res,url) {
   const path=url.pathname;
+  if (nativeEnabled && nativeOrigins.has(req.headers.origin) && path.startsWith('/api/')) {
+    res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
+    res.setHeader('Vary', 'Origin');
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, {
+        'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+        'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-FitSpark-Native',
+        'Access-Control-Max-Age': '600'
+      });
+      return res.end();
+    }
+  }
   if(req.method!=='GET'&&!checkOrigin(req))return send(res,403,{error:'Request origin rejected.'});
-  if(req.method==='GET'&&path==='/api/health')return send(res,200,{status:'ok',apiVersion:40,storage:'local-json-development',warning:'Not production storage',exerciseVideoProvider:'youtube',exerciseVideoConfigured:Boolean(process.env.FITSPARK_YOUTUBE_API_KEY),gymProvider:gymPlaceSearch.provider==='Google Maps Demo Key'?'google-maps-demo':'openstreetmap'});
+  if(req.method==='GET'&&path==='/api/health')return send(res,200,{status:'ok',apiVersion:40,storage:database?'postgresql':'local-json-development',exerciseVideoProvider:'youtube',exerciseVideoConfigured:Boolean(process.env.FITSPARK_YOUTUBE_API_KEY),gymProvider:gymPlaceSearch.provider==='Google Maps Demo Key'?'google-maps-demo':'openstreetmap'});
   if(req.method==='GET'&&path==='/api/gyms/status')return send(res,200,{configured:gymPlaceSearch.configured,provider:gymPlaceSearch.provider,message:process.env.FITSPARK_GOOGLE_PLACES_SERVER_KEY?'Google Maps Demo Key is active for prototype searches. Daily usage limits apply; no billing account is configured.':'Search uses community-mapped OpenStreetMap data. No API key or billing setup is required; coverage may be incomplete.'});
   if(req.method==='GET'&&path==='/api/gyms/search'){
     const ip=req.socket.remoteAddress||'unknown',now=Date.now(),recent=(gymSearchLimits.get(ip)||[]).filter(time=>now-time<60_000);
@@ -796,6 +859,7 @@ async function api(req,res,url) {
       message: 'Stored demonstrations remain available independently of YouTube candidate research.' });
   }
   if(path==='/api/admin/exercise-videos'){
+    if (production) return send(res,404,{error:'API route not found.'});
     if(!videoReviewAllowed(req))return send(res,403,{error:'Exercise video review is not enabled or the review token is invalid.'});
     if(req.method==='POST'){
       const v=await body(req),names=Array.isArray(v.names)?[...new Set(v.names)]:[];
@@ -1053,18 +1117,19 @@ async function api(req,res,url) {
     const profile={dateOfBirth:v.dateOfBirth||'',gender:v.gender||'',heightCm:v.heightCm||'',weightKg:v.weightKg||''};Object.assign(errors,validateProfile(profile));
     if(store.users.some(u=>u.email===email))errors.email='An account with this email already exists.';
     if(Object.keys(errors).length)return send(res,400,{error:'Please correct the highlighted fields.',fields:errors});
-    const salt=randomBytes(16).toString('hex');const passwordHash=(await scrypt(password,salt,64)).toString('hex');const user={id:newId(),fullName,email,passwordHash,passwordSalt:salt,createdAt:new Date().toISOString(),profile,assessment:null};store.users.push(user);await createSession(user,res);failCounts.delete(ip);return send(res,201,{user:safeUser(user)});
+    const salt=randomBytes(16).toString('hex');const passwordHash=(await scrypt(password,salt,64)).toString('hex');const user={id:newId(),fullName,email,passwordHash,passwordSalt:salt,createdAt:new Date().toISOString(),profile,assessment:null};if (store.users.some(account => account.email === email)) return send(res,409,{error:'An account with this email already exists.',fields:{email:'An account with this email already exists.'}});
+    store.users.push(user);const session=await createSession(user,req,res);failCounts.delete(ip);return send(res,201,{user:safeUser(user),...session});
   }
   if(req.method==='POST'&&path==='/api/auth/login') {
     const v=await body(req);const email=typeof v.email==='string'?v.email.trim().toLowerCase():'';const ip=req.socket.remoteAddress||'unknown';const count=recentLoginFailures(ip);
     if(count>=10)return send(res,429,{error:'Too many sign-in attempts. Try again later.'});
     const user=store.users.find(u=>u.email===email);let ok=false;
-    if(user&&typeof v.password==='string'){const candidate=await scrypt(v.password,user.passwordSalt,64);ok=timingSafeEqual(candidate,Buffer.from(user.passwordHash,'hex'));}
+    if(user&&typeof v.password==='string'&&v.password.length<=128){const candidate=await scrypt(v.password,user.passwordSalt,64);ok=timingSafeEqual(candidate,Buffer.from(user.passwordHash,'hex'));}
     if(!ok){failCounts.set(ip,{count:count+1,expiresAt:Date.now()+15*60_000});return send(res,401,{error:'Email or password is incorrect.'});}
-    failCounts.delete(ip);await createSession(user,res);return send(res,200,{user:safeUser(user)});
+    failCounts.delete(ip);const session=await createSession(user,req,res);return send(res,200,{user:safeUser(user),...session});
   }
   if(req.method==='POST'&&path==='/api/auth/logout') {
-    const raw=parseCookies(req)[sessionsCookie];if(raw){store.sessions=store.sessions.filter(s=>s.tokenHash!==hash(raw));await persist();}
+    const raw=sessionToken(req);if(raw){store.sessions=store.sessions.filter(s=>s.tokenHash!==hash(raw));await persist();}
     return send(res,200,{ok:true},{'set-cookie':cookie('',0)});
   }
   if(req.method==='POST'&&path==='/api/auth/reset-request')return send(res,501,{error:'Password reset email is not configured. Configure an email provider before enabling reset requests.'});
@@ -1360,10 +1425,34 @@ async function api(req,res,url) {
 const server=http.createServer(async(req,res)=>{
   try {
     const url=new URL(req.url,'http://localhost');const response=await api(req,res,url);if(response!==null)return;
-    let path=decodeURIComponent(url.pathname);if(path==='/')path='/standalone.html';
-    const safe=normalize(path).replace(/^([.][.][/\\])+/, '').replace(/^[/\\]+/,'');const target=join(webRoot,safe);
-    if(!target.startsWith(webRoot))return send(res,403,{error:'Forbidden'});
-    const content=await readFile(target);res.writeHead(200,{'content-type':mime[extname(target)]||'application/octet-stream','cache-control':'no-cache','x-content-type-options':'nosniff','content-security-policy':"default-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'"});res.end(content);
+    if (req.method !== 'GET' && req.method !== 'HEAD') return send(res,405,{error:'Method not allowed.'});
+    if (/^\/api(?:\/|$)/.test(url.pathname)) return send(res,404,{error:'API route not found.'});
+    const files = serveBuiltWeb ? appRoot : webRoot;
+    const path = decodeURIComponent(url.pathname);
+    const target = resolve(files, '.' + (path === '/' ? (serveBuiltWeb ? '/index.html' : '/standalone.html') : path));
+    const route = relative(files, target);
+    if (route === '..' || route.startsWith('..' + sep) ||
+        route.split(sep).some(part => part.startsWith('.')) ||
+        (!serveBuiltWeb && !/^(?:standalone\.(?:html|js)|public[\\/])/.test(route))) {
+      return send(res,404,{error:'File not found.'});
+    }
+    let content, extension = extname(target);
+    try { content = await readFile(target); }
+    catch (error) {
+      if (!['ENOENT','EISDIR'].includes(error.code)) throw error;
+      if (!serveBuiltWeb || extension || !req.headers.accept?.includes('text/html')) return send(res,404,{error:'File not found.'});
+      content = await readFile(join(appRoot, 'index.html'));
+      extension = '.html';
+    }
+    res.writeHead(200, {
+      'content-type': mime[extension] || 'application/octet-stream',
+      'cache-control': serveBuiltWeb && /^assets[\\/]/.test(route) ? 'public, max-age=31536000, immutable' : 'no-cache',
+      'x-content-type-options': 'nosniff',
+      'referrer-policy': 'strict-origin-when-cross-origin',
+      'content-security-policy': "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'"
+    });
+    res.end(req.method === 'HEAD' ? undefined : content);
   }catch(e){send(res,e.status||500,{error:e.status?e.message:'Unexpected server error.'});if(!e.status)console.error(e);}
 });
-await loadStore();server.listen(port,'127.0.0.1',()=>{console.log(`FitSpark local development server: http://127.0.0.1:${port}`);if(process.env.FITSPARK_AUTO_DISCOVER_EXERCISE_VIDEOS==='1'){setTimeout(()=>void discoverMissingExerciseVideos(),1500);const quotaResetCheck=setInterval(()=>{if(youtubeQuota.day!==youtubeQuotaDay())void discoverMissingExerciseVideos()},60*60*1000);quotaResetCheck.unref?.()}});
+if (serveBuiltWeb) await readFile(join(appRoot, 'index.html'));
+await loadStore();server.listen(port,host,()=>{console.log(`FitSpark server: http://127.0.0.1:${port}`);if(!production&&process.env.FITSPARK_AUTO_DISCOVER_EXERCISE_VIDEOS==='1'){setTimeout(()=>void discoverMissingExerciseVideos(),1500);const quotaResetCheck=setInterval(()=>{if(youtubeQuota.day!==youtubeQuotaDay())void discoverMissingExerciseVideos()},60*60*1000);quotaResetCheck.unref?.()}});

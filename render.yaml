@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: fitspark
+    runtime: node
+    plan: free
+    region: singapore
+    branch: codex/cross-platform
+    numInstances: 1
+    buildCommand: npm --prefix apps/web ci --include=dev && npm --prefix apps/web run build && npm --prefix services/api ci --omit=dev
+    startCommand: node services/api/server.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.5
+      - key: NODE_ENV
+        value: production
+      - key: FITSPARK_NATIVE_CLIENTS
+        value: '1'
+      - key: DATABASE_URL
+        sync: false

@@ -1,4 +1,17 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+import { Capacitor } from '@capacitor/core';
+
+const native = Capacitor.isNativePlatform();
+const nativeApi = import.meta.env.VITE_API_BASE_URL;
+let nativeSession: string | undefined;
+
+function nativeOrigin() {
+  const url = nativeApi ? new URL(nativeApi) : null;
+  if (!url || url.protocol !== 'https:' || url.href !== url.origin + '/' ||
+      ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) {
+    throw new ApiError('This installation needs a public HTTPS FitSpark API.', 503);
+  }
+  return url.origin;
+}
 
 export class ApiError extends Error {
   status: number;
@@ -30,14 +43,20 @@ async function request<T>(path: string, options: RequestInit): Promise<T> {
   if (options.body && !headers.has('content-type')) headers.set('content-type', 'application/json');
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const datedPath = path + (path.includes('?') ? '&' : '?') + 'tz=' + encodeURIComponent(timezone);
-  const response = await fetch(`${API_BASE}${datedPath}`, {
-    ...options, headers, credentials: 'include', signal: options.signal ?? AbortSignal.timeout?.(25000)
+  const authAction = path === '/api/auth/login' || path === '/api/auth/register';
+  if (native && authAction) headers.set('x-fitspark-native', '1');
+  if (native && nativeSession) headers.set('authorization', 'Bearer ' + nativeSession);
+  const base = native ? nativeOrigin() : '';
+  const response = await fetch(`${base}${datedPath}`, {
+    ...options, headers, credentials: native ? 'omit' : 'include', signal: options.signal ?? AbortSignal.timeout?.(25000)
   }).catch(error => {
     if (!options.signal && error?.name === 'TimeoutError') throw new ApiError('The request timed out. Try again.', 408);
     throw error;
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new ApiError(data.error || 'FitSpark could not complete that request.', response.status, data.fields);
+  if (native && authAction) nativeSession = data.sessionToken;
+  if (native && path === '/api/auth/logout') nativeSession = undefined;
   return data as T;
 }
 

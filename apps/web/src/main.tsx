@@ -1,4 +1,6 @@
 import React from 'react';
+import { Capacitor } from '@capacitor/core';
+import { App as NativeApp } from '@capacitor/app';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
@@ -12,6 +14,7 @@ import './ui/styles.css';
 import './ui/redesign.css';
 import './ui/clarity.css';
 import './ui/motion.css';
+import './ui/mobile.css';
 
 const AssessmentWizard=React.lazy(routeModules['/assessment']);
 
@@ -52,7 +55,7 @@ function Auth({mode}:{mode:'signin'|'signup'}){
       <label>Password<div className="password-control"><input required type={showPassword?'text':'password'} minLength={10} maxLength={128} autoComplete={mode==='signup'?'new-password':'current-password'} value={password} aria-invalid={!!fieldErrors.password} aria-describedby={fieldErrors.password?'password-error':undefined} onChange={e=>{setPassword(e.target.value);clearField('password')}} placeholder={mode==='signup'?'At least 10 characters':'Your password'}/><button className="password-toggle" type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?'Hide password':'Show password'} aria-pressed={showPassword}>{showPassword?<EyeOff size={17}/>:<Eye size={17}/>}</button></div>{fieldError('password')}</label>
       {mode==='signin'&&<button type="button" className="auth-forgot" onClick={()=>void requestPasswordReset()} disabled={resetBusy}>{resetBusy?'Requesting…':'Forgot password?'}</button>}
       {mode==='signup'&&<label>Confirm password<div className="password-control"><input required type={showConfirm?'text':'password'} value={confirm} aria-invalid={!!fieldErrors.confirm} aria-describedby={fieldErrors.confirm?'confirm-error':undefined} onChange={e=>{setConfirm(e.target.value);clearField('confirm')}} placeholder="Type it once more"/><button className="password-toggle" type="button" onClick={()=>setShowConfirm(v=>!v)} aria-label={showConfirm?'Hide confirmation password':'Show confirmation password'} aria-pressed={showConfirm}>{showConfirm?<EyeOff size={17}/>:<Eye size={17}/>}</button></div>{fieldError('confirm')}</label>}
-      {mode==='signup'&&<label className="auth-terms"><input type="checkbox" checked={terms} onChange={e=>setTerms(e.target.checked)}/><span>I agree to FitSpark’s terms and privacy notice.<details><summary>Read the notice</summary><small>FitSpark stores your account details, fitness assessment, saved meal ideas, and activity logs in your account data to provide this service. Do not use FitSpark for medical advice. You can contact the project owner to request account data removal.</small></details></span></label>}
+      {mode==='signup'&&<label className="auth-terms"><input type="checkbox" checked={terms} onChange={e=>setTerms(e.target.checked)}/><span>I agree to FitSpark’s terms and privacy notice.<details><summary>Read the notice</summary><small>FitSpark uses your account and fitness entries to provide your plan and activity history. <a href="/privacy.html" target="_blank" rel="noreferrer">Read the privacy notice</a>.</small></details></span></label>}
       {error&&<div className="error-banner" role="alert">{error}{error.includes('Sign in instead')&&<> <Link to="/signin">Go to sign in</Link>.</>}</div>}
       <button className="auth-submit" disabled={busy||(mode==='signup'&&!terms)}>{busy?'One moment…':mode==='signup'?'Create account':'Sign in'} <span>↗</span></button>
     </form><div className="campaign-auth-foot"><span>{mode==='signup'?'Already part of FitSpark?':'New to FitSpark?'}</span><Link to={mode==='signup'?'/signin':'/signup'}>{mode==='signup'?'Sign in here':'Create your account'} ↗</Link><small>FitSpark offers general fitness guidance, not medical care.</small></div></section>
@@ -61,7 +64,14 @@ function Auth({mode}:{mode:'signin'|'signup'}){
 
 function Root(){const {user,loading}=useAuth();if(loading)return <div className="loading-screen"><span>✳</span><p>Finding your rhythm…</p></div>;return <Routes><Route path="/" element={user?<Navigate to="/overview" replace/>:<Navigate to="/signin" replace/>}/><Route path="/welcome" element={<Navigate to={user?'/overview':'/signin'} replace/>}/><Route path="/signin" element={user?<Navigate to="/overview" replace/>:<Auth mode="signin"/>}/><Route path="/signup" element={user?<Navigate to="/overview" replace/>:<Auth mode="signup"/>}/><Route path="/assessment" element={<Gate><React.Suspense fallback={<div className="loading-screen" role="status">Loading assessment…</div>}><AssessmentWizard/></React.Suspense></Gate>}/><Route path="/*" element={<Gate><App/></Gate>}/></Routes>}
 
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+if (Capacitor.getPlatform() === 'android') {
+  void NativeApp.addListener('backButton', ({canGoBack}) => {
+    if (canGoBack) window.history.back();
+    else void NativeApp.minimizeApp();
+  });
+}
+
+if (import.meta.env.PROD && !Capacitor.isNativePlatform() && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => { void navigator.serviceWorker.register('/sw.js').catch(() => undefined); });
 }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><AuthProvider><Root/></AuthProvider></BrowserRouter></React.StrictMode>);

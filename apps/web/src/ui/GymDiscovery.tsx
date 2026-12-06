@@ -1,3 +1,5 @@
+import { Capacitor } from '@capacitor/core';
+import { Geolocation } from '@capacitor/geolocation';
 import { useEffect,useMemo,useState } from 'react';
 import { ArrowRight, Clock3, ExternalLink, Heart, LoaderCircle, LocateFixed, MapPin, MapPinned, Navigation, Scale, Search, X } from 'lucide-react';
 import { api } from '../lib/api';
@@ -16,18 +18,40 @@ const validPoint=(point:Point|null):point is Point=>Boolean(point&&Number.isFini
 
 export default function GymDiscovery(){
   const [status,setStatus]=useState<Status|null>(null),[query,setQuery]=useState(''),[gymName,setGymName]=useState(''),[result,setResult]=useState<SearchResult|null>(null),[location,setLocation]=useState<Location|null>(null),[radius,setRadius]=useState(5),[sortBy,setSortBy]=useState<'nearest'|'rating'|'reviews'>('nearest'),[busy,setBusy]=useState(false),[moreBusy,setMoreBusy]=useState(false),[error,setError]=useState(''),[favourites,setFavourites]=useState<string[]>([]),[compare,setCompare]=useState<string[]>([]),[notice,setNotice]=useState(''),[address,setAddress]=useState(''),[manualLat,setManualLat]=useState(''),[manualLng,setManualLng]=useState(''),[locatingAddress,setLocatingAddress]=useState(false),[openOnly,setOpenOnly]=useState(false),[selectedTypes,setSelectedTypes]=useState<string[]>([]),[selectedFacilities,setSelectedFacilities]=useState<string[]>([]),[roadById,setRoadById]=useState<Record<string,Road>>({}),[roadBusy,setRoadBusy]=useState<string[]>([]),[roadError,setRoadError]=useState<Record<string,string>>({}),[activeSearch,setActiveSearch]=useState<SearchSnapshot|null>(null),[coverageLimited,setCoverageLimited]=useState(false),[suggestions,setSuggestions]=useState<LocalitySuggestion[]>([]),[suggestionsOpen,setSuggestionsOpen]=useState(false),[suggestionsBusy,setSuggestionsBusy]=useState(false),[suggestionError,setSuggestionError]=useState(false),[activeSuggestion,setActiveSuggestion]=useState(-1),[gymSuggestions,setGymSuggestions]=useState<GymSuggestion[]>([]),[gymSuggestionsOpen,setGymSuggestionsOpen]=useState(false),[gymSuggestionsBusy,setGymSuggestionsBusy]=useState(false),[gymSuggestionError,setGymSuggestionError]=useState(false),[activeGymSuggestion,setActiveGymSuggestion]=useState(-1);
-  useEffect(()=>{void api<Status>('/api/gyms/status').then(value=>setStatus({...value,available:true})).catch(()=>setStatus({configured:true,available:false,provider:'OpenStreetMap',message:'The FitSpark API is not responding. Reopen FitSpark with its desktop launcher so the updated gym-search service starts.'}));void api<{favourites:string[]}>('/api/me/gyms/favourites').then(x=>setFavourites(x.favourites||[])).catch(()=>{})},[]);
+  useEffect(()=>{void api<Status>('/api/gyms/status').then(value=>setStatus({...value,available:true})).catch(()=>setStatus({configured:true,available:false,provider:'OpenStreetMap',message:'The FitSpark API is not responding. Check your connection and try again.'}));void api<{favourites:string[]}>('/api/me/gyms/favourites').then(x=>setFavourites(x.favourites||[])).catch(()=>{})},[]);
   useEffect(()=>{const text=query.trim();setSuggestionsBusy(false);setSuggestions([]);setSuggestionError(false);if(text.length<2){setSuggestionsOpen(false);setActiveSuggestion(-1);return}const controller=new AbortController(),timer=window.setTimeout(()=>{setSuggestionsBusy(true);void api<{suggestions:LocalitySuggestion[]}>(`/api/gyms/suggestions?q=${encodeURIComponent(text)}`,{signal:controller.signal}).then(data=>{setSuggestions(data.suggestions||[]);setSuggestionsOpen(true);setActiveSuggestion(-1)}).catch(error=>{if(!(error instanceof DOMException&&error.name==='AbortError')){setSuggestions([]);setSuggestionError(true)}}).finally(()=>{if(!controller.signal.aborted)setSuggestionsBusy(false)})},200);return()=>{window.clearTimeout(timer);controller.abort()}},[query]);
   useEffect(()=>{const text=gymName.trim();setGymSuggestionsBusy(false);setGymSuggestions([]);setGymSuggestionError(false);if(text.length<2){setGymSuggestionsOpen(false);setActiveGymSuggestion(-1);return}const controller=new AbortController(),timer=window.setTimeout(()=>{setGymSuggestionsBusy(true);void api<{places:GymSuggestion[]}>(`/api/gyms/gym-suggestions?q=${encodeURIComponent(text)}`,{signal:controller.signal}).then(data=>{setGymSuggestions(data.places||[]);setGymSuggestionsOpen(true);setActiveGymSuggestion(-1)}).catch(error=>{if(!(error instanceof DOMException&&error.name==='AbortError')){setGymSuggestions([]);setGymSuggestionError(true)}}).finally(()=>{if(!controller.signal.aborted)setGymSuggestionsBusy(false)})},450);return()=>{window.clearTimeout(timer);controller.abort()}},[gymName]);
   async function requestLocation(){
-    setNotice('');setError('');if(!navigator.geolocation){setNotice('Location is unavailable in this browser. Enter an address or coordinates below.');return}
-    setNotice('Requesting high-accuracy location…');
-    navigator.geolocation.getCurrentPosition(async position=>{
-      const coords={latitude:position.coords.latitude,longitude:position.coords.longitude},accuracyMeters=Number.isFinite(position.coords.accuracy)?position.coords.accuracy:null;
-      setLocation({ ...coords,label:'Coordinates acquired',locality:null,city:null,postalCode:null,accuracyMeters,approximate:true });setRoadById({});
-      try{const place=await api<Location>(`/api/gyms/reverse-geocode?lat=${coords.latitude}&lng=${coords.longitude}&accuracy=${accuracyMeters??100}`);setLocation({...place,accuracyMeters,approximate:true});setNotice('Location refreshed. The address is an estimate; the accuracy radius is shown below.')}
-      catch{setNotice('Coordinates are set, but the address lookup was unavailable. The displayed location is approximate.')}
-    },err=>{setLocation(null);setRoadById({});if(err.code===1)setNotice('Location permission was denied. Allow location for localhost in Chrome and enable desktop app location access in Windows, or enter an address below.');else if(err.code===2)setNotice('Windows or this device could not determine a location. Enable Windows Location services or enter an address below.');else if(err.code===3)setNotice('Location request timed out. Try Refresh location again, or enter an address below.');else setNotice('Could not determine your location. Check Chrome and Windows location settings, or enter an address below.')},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+    setError('');
+    setNotice('FitSpark uses your location to find nearby gyms and estimate distance.');
+    const options = {enableHighAccuracy:true,timeout:20000,maximumAge:0};
+    let position;
+    try {
+      position = Capacitor.isNativePlatform()
+        ? await Geolocation.getCurrentPosition(options)
+        : await new Promise<GeolocationPosition>((resolve, reject) => {
+            if (!navigator.geolocation) return reject(new Error('Location unavailable'));
+            navigator.geolocation.getCurrentPosition(resolve, reject, options);
+          });
+    } catch {
+      setLocation(null);
+      setRoadById({});
+      setNotice('Location is unavailable. Check your device permissions or search by locality, address or PIN code.');
+      return;
+    }
+    const { latitude, longitude, accuracy } = position.coords;
+    const accuracyMeters = Number.isFinite(accuracy) ? accuracy : null;
+    setLocation({latitude,longitude,label:'Coordinates acquired',locality:null,city:null,postalCode:null,accuracyMeters,approximate:true});
+    setRoadById({});
+    try {
+      const place = await api<Location>('/api/gyms/reverse-geocode?' + new URLSearchParams({
+        lat:String(latitude), lng:String(longitude), accuracy:String(accuracyMeters ?? 100)
+      }));
+      setLocation({...place,latitude,longitude,accuracyMeters,approximate:true});
+      setNotice('Location refreshed. The displayed address is an estimate.');
+    } catch {
+      setNotice('Coordinates are set. Address lookup is temporarily unavailable.');
+    }
   }
   async function useAddress(){
     if(address.trim().length<3){setNotice('Enter an address, landmark, locality or PIN code first.');return}setLocatingAddress(true);setNotice('Looking up your selected starting location…');
@@ -77,7 +101,7 @@ export default function GymDiscovery(){
       </div>
       <div className="gym-location-tools"><button className={`gym-location-button ${location?'is-on':''}`} type="button" onClick={()=>void requestLocation()}><MapPinned size={16}/>{location?'Refresh location':'Use my current location'}</button><details className="gym-manual-location"><summary>Set address or map pin manually</summary><div className="gym-manual-card"><label htmlFor="gym-origin-address">Address or locality</label><div className="gym-address-entry"><input id="gym-origin-address" value={address} onChange={e=>setAddress(e.target.value)} placeholder="Address, landmark, locality or PIN code" onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();void useAddress()}}}/><button type="button" onClick={()=>void useAddress()} disabled={locatingAddress}>{locatingAddress?<LoaderCircle className="spin" size={15}/>:<LocateFixed size={15}/>}Use address</button></div><span className="gym-coordinate-help">Or paste coordinates selected from a map to adjust the pin.</span><div className="gym-coordinate-entry"><label>Latitude<input inputMode="decimal" value={manualLat} onChange={e=>setManualLat(e.target.value)} placeholder="12.96"/></label><label>Longitude<input inputMode="decimal" value={manualLng} onChange={e=>setManualLng(e.target.value)} placeholder="77.75"/></label><button type="button" onClick={()=>void useCoordinates()} disabled={locatingAddress}>Set map pin</button></div></div></details></div>
       {notice&&<small className="gym-notice" role="status">{notice}</small>}{location&&<div className="gym-origin-label"><MapPin size={14}/><span><b>{location.label||'Selected location'}{location.approximate?' · approximate address':''}</b>{([location.locality,location.city,location.postalCode].filter(Boolean).length>0||location.accuracyMeters!==null)&&<small>{[location.locality,location.city,location.postalCode].filter(Boolean).join(' · ')}{location.accuracyMeters!==null?` · reported accuracy ±${Math.round(location.accuracyMeters)} m`:''}</small>}</span></div>}
-      {status&&!status.available&&<div className="gym-setup-note"><b>FitSpark service unavailable</b><span>{status.message}</span></div>}{status?.available&&<p className="gym-source-note">Gym and locality matches come from real provider listings and may be incomplete. Distances are straight-line from your selected starting point. Location needs HTTPS or localhost; detected addresses are approximate.</p>}</section>
+      {status&&!status.available&&<div className="gym-setup-note"><b>FitSpark service unavailable</b><span>{status.message}</span></div>}{status?.available&&<p className="gym-source-note">Gym and locality matches come from real provider listings and may be incomplete. Distances are straight-line from your selected starting point. Detected addresses are approximate.</p>}</section>
     {error&&<p className="gym-error" role="alert">{error}</p>}
     {result&&<div className="gym-results-head"><div><b>{result.nextPageToken?`${allPlaces.length} unique gyms loaded`:allPlaces.length}</b> {result.nextPageToken?'unique gyms loaded':'unique gyms found'} <small>· {result.provider}</small><p>{result.scope}</p><small className="gym-provider-attribution" translate="no">{result.attribution}</small>{googleProvider&&<p className="gym-ranking-note">The count covers unique listings loaded so far. Continue loading to exhaust available pages and geographic subdivisions; Google may cap results in very dense cells.</p>}</div></div>}
     {filteredUnknownFacilities.length>0&&<p className="gym-data-note" role="status">This provider has no reliable data for: {filteredUnknownFacilities.map(key=>facilityOptions.find(([id])=>id===key)?.[1]).filter(Boolean).join(', ')}. Those filters cannot be applied.</p>}

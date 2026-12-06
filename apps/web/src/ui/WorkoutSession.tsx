@@ -1,3 +1,4 @@
+import { useAuth } from '../app/AuthContext';
 import { notifyWorkoutCalendar } from '../lib/workout-calendar';
 import { canonicalExerciseName } from '../lib/exercise-identity.mjs';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -21,6 +22,8 @@ function Clock({seconds,label}:{seconds:number;label:string}){return <div classN
 
 export default function WorkoutSession(){
   const navigate=useNavigate();
+  const { user } = useAuth();
+  const [hydratedKey, setHydratedKey] = useState<string | null>(null);
   const restDeadline=useRef(0), lastAction=useRef(0), starting=useRef(false);
   const [overviewPreview,setOverviewPreview]=useState('');
   const [params]=useSearchParams();
@@ -67,13 +70,53 @@ export default function WorkoutSession(){
     image.fetchPriority='low';
     image.src=nextThumbnail;
   },[sessionReady,nextThumbnail]);
-  const storageKey=plan&&day?.instanceId?`fitspark-guided-workout:${plan.weekStart}:${day.instanceId}`:'';
+  const legacyKey = plan && day?.instanceId
+    ? ['fitspark-guided-workout', plan.weekStart, day.instanceId].join(':') : '';
+  const storageKey = legacyKey && user ? [legacyKey, user.id].join(':') : '';
+  const routine = JSON.stringify(movements.map(({name,phase}) => [name,phase]));
 
-  useEffect(()=>{
-    if(!sessionReady||!storageKey||!plan)return;
-    try{const prior=sessionStorage.getItem(storageKey);if(!prior)return;const state=JSON.parse(prior) as {activeIndex:number;setCounts:Record<number,number>;skipped:number[];elapsedSeconds:number;performanceLogs?:Record<number,LoggedSet[]>;repsDraft?:Record<string,string>;weightDraft?:Record<string,string>;sessionId?:string;mode?:Mode;restSeconds?:number;restDeadline?:number;restRunning?:boolean;paused?:boolean};if(Number.isInteger(state.activeIndex)&&state.activeIndex>=0&&state.activeIndex<movements.length){setActiveIndex(state.activeIndex);setSetCounts(state.setCounts||{});setSkipped(state.skipped||[]);setElapsedSeconds(state.elapsedSeconds||0);setPerformanceLogs(state.performanceLogs||{});setRepsDraft(state.repsDraft||{});setWeightDraft(state.weightDraft||{});if(state.sessionId)setSessionId(state.sessionId);if(state.mode==='exercise'||state.mode==='rest')setMode(state.mode);restDeadline.current=state.restDeadline||0;if(Number.isInteger(state.restSeconds))setRestSeconds(state.restSeconds!);if(typeof state.restRunning==='boolean')setRestRunning(state.restRunning);setPaused(Boolean(state.paused))}}catch{}
-  },[sessionReady,storageKey,plan,movements.length]);
-  useEffect(()=>{if(!storageKey||!sessionReady||saved||mode==='overview')return;try{sessionStorage.setItem(storageKey,JSON.stringify({activeIndex,setCounts,skipped,elapsedSeconds,performanceLogs,repsDraft,weightDraft,sessionId,mode,restSeconds,restDeadline:restDeadline.current,restRunning,paused}))}catch{}},[storageKey,sessionReady,activeIndex,setCounts,skipped,elapsedSeconds,performanceLogs,repsDraft,weightDraft,sessionId,mode,restSeconds,restRunning,paused,saved]);
+  useEffect(() => {
+    if (!sessionReady || !storageKey || !movements.length || hydratedKey === storageKey) return;
+    try {
+      const prior = localStorage.getItem(storageKey) || sessionStorage.getItem(legacyKey);
+      if (!prior) return;
+      const state = JSON.parse(prior);
+      if ((state.routine && state.routine !== routine) ||
+          !Number.isInteger(state.activeIndex) || state.activeIndex < 0 || state.activeIndex >= movements.length) return;
+      setActiveIndex(state.activeIndex);
+      setSetCounts(state.setCounts || {});
+      setSkipped(state.skipped || []);
+      setElapsedSeconds(state.elapsedSeconds || 0);
+      setPerformanceLogs(state.performanceLogs || {});
+      setRepsDraft(state.repsDraft || {});
+      setWeightDraft(state.weightDraft || {});
+      if (state.sessionId) setSessionId(state.sessionId);
+      if (['exercise', 'rest', 'complete'].includes(state.mode)) setMode(state.mode);
+      // Wait for the user to retry a previously completed workout.
+      if (state.mode === 'complete') setSaveError('Your workout is ready to save.');
+      restDeadline.current = state.restDeadline || 0;
+      if (Number.isInteger(state.restSeconds)) setRestSeconds(state.restSeconds);
+      if (typeof state.restRunning === 'boolean') setRestRunning(state.restRunning);
+      setPaused(Boolean(state.paused));
+    } catch {
+      // Continue when device storage is unavailable or a draft is corrupt.
+    } finally {
+      setHydratedKey(storageKey);
+    }
+  }, [sessionReady, storageKey, legacyKey, movements.length, routine, hydratedKey]);
+
+  useEffect(() => {
+    if (!storageKey || hydratedKey !== storageKey || !sessionReady || saved || mode === 'overview') return;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({
+        routine, activeIndex, setCounts, skipped, elapsedSeconds, performanceLogs,
+        repsDraft, weightDraft, sessionId, mode, restSeconds, restDeadline:restDeadline.current, restRunning, paused
+      }));
+      sessionStorage.removeItem(legacyKey);
+    } catch {
+      // The workout can still be saved to the account from this session.
+    }
+  }, [storageKey, legacyKey, hydratedKey, routine, sessionReady, activeIndex, setCounts, skipped, elapsedSeconds, performanceLogs, repsDraft, weightDraft, sessionId, mode, restSeconds, restRunning, paused, saved]);
   useEffect(()=>{
     if(mode!=='ready'||paused)return;
     const timer=window.setInterval(()=>setReadySeconds(value=>{if(value<=1){window.clearInterval(timer);setMode('exercise');return 0}return value-1}),1000);
@@ -134,7 +177,7 @@ export default function WorkoutSession(){
       const exerciseLogs=movements.filter(m=>m.phase==='Workout'&&(setCounts[m.key]||0)>0).map(m=>({exercise:m.name,setsCompleted:setCounts[m.key]||0,setLogs:Array.from({length:setCounts[m.key]||0},(_,index)=>({setNumber:index+1,reps:performanceLogs[m.key]?.[index]?.reps??null,weightKg:performanceLogs[m.key]?.[index]?.weightKg??null}))}));
       const result=await api<{workout:{id:string}}>('/api/me/workouts/complete',{method:'POST',body:JSON.stringify({sessionId,weekStart:plan?.weekStart,scheduledDate:day.scheduledDate,instanceId:day.instanceId,minutes:Math.max(1,Math.ceil(elapsedSeconds/60)),exercisesCompleted:completedExercises,exercisesSkipped:skippedCount,setsCompleted:completedSets,completionPercent:progressPercent,exerciseLogs})});
       setWorkoutRecordId(result.workout.id);
-      setSaved(true);notifyWorkoutCalendar();if(storageKey)sessionStorage.removeItem(storageKey);
+      setSaved(true);notifyWorkoutCalendar();if(storageKey) { try { localStorage.removeItem(storageKey); sessionStorage.removeItem(legacyKey); } catch {} }
     }catch(reason){saveStarted.current=false;setSaveError(reason instanceof Error?reason.message:'Could not save this workout summary.')}
     finally{setSaving(false)}
   }
@@ -172,7 +215,7 @@ export default function WorkoutSession(){
     setRestSeconds(extended);
   }
   function previous(){if(activeIndex===0)return;setActiveIndex(activeIndex-1);setActiveSeconds(30);setActiveTimerRunning(false);setMode('exercise')}
-  function confirmExit(){if(window.confirm('Exit this workout session? Your progress is kept in this browser tab.'))navigate('/plan')}
+  function confirmExit(){if(window.confirm('Exit this workout session? Your unsaved progress stays on this device.'))navigate('/plan')}
   function skipRest(){setRestRunning(false);setRestSeconds(0);setMode('exercise');restBeepPlayed.current=false}
   async function toggleSound(){
     if(soundEnabled){setSoundEnabled(false);return}

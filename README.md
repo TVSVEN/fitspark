@@ -19,18 +19,9 @@ npm run dev
 
 Open the Vite URL printed in the second terminal. The development server proxies `/api` to the local API. The API keeps local development accounts and activities in `data/dev-store.json`; do not expose it to public traffic or use it as production storage.
 
-## Mobile builds
+## Mobile builds and deployment
 
-The same responsive client is configured for Capacitor:
-
-```powershell
-cd apps/web
-npm run android:add
-npm run cap:sync
-npm run android:open
-```
-
-Android builds require Android Studio and the Android SDK. iOS builds require macOS, Xcode, and Apple signing configuration; use `npm run ios:add`, `npm run cap:sync`, and `npm run ios:open` on macOS. The generated shells use the same React/TypeScript application as the website.
+The existing Android and iOS projects share the React client and Node API. For hosting, native builds, and device installation, see [Cross-platform deployment](docs/cross-platform-deployment.md).
 
 ## Included experience
 
@@ -49,9 +40,9 @@ Android builds require Android Studio and the Android SDK. iOS builds require ma
 
 Video search is optional and stays disabled until a backend key is configured. Enable YouTube Data API v3 in a Google Cloud project, copy `services/api/.env.example` to `services/api/.env`, and add the server-side `FITSPARK_YOUTUBE_API_KEY`. Restart FitSpark with `Open-FitSpark.bat`. The key stays in the local API process and is never sent to the browser. FitSpark searches for embeddable, externally playable public/unlisted results, then rejects titles that do not closely match the requested movement. If an exact result is not available, the interface says so instead of substituting a different exercise. YouTube’s published search and player interfaces document the embeddable filter and iframe playback requirements: [Search: list](https://developers.google.com/youtube/data/reference/rest/v3/search/list), [YouTube embedded player parameters](https://developers.google.com/youtube/player_parameters).
 
-## Production work still required
+## Public preview
 
-The bundled API is explicitly a local development adapter that stores data in a JSON file. A production deployment still needs the Java 21/Spring Boot and MySQL services described in the guide, security review and migrations, HTTPS hosting, email delivery for password resets, and verified gym/exercise instruction providers. Native build tooling is not bundled with this repository.
+The isolated cross-platform branch includes a Render Free blueprint and uses a fresh PostgreSQL database for hosted accounts. The local development adapter continues to use JSON. Password reset still requires email delivery, and the public preview needs hosted and device acceptance tests before broader use.
 
 ## Checks
 
@@ -73,7 +64,7 @@ The existing adult energy estimate uses [Mifflin–St Jeor](https://pubmed.ncbi.
 
 ### Storage and provider limits
 
-The React/Vite interface uses the existing Node HTTP API and local JSON store. Readiness, goals, meals and preferences are account-scoped and reuse atomic store writes. In-progress guided sessions use browser-tab storage. Keep API keys in the local server configuration. A public hosted deployment would require a production storage and security review.
+The React/Vite interface uses the existing Node HTTP API and local JSON store. Readiness, goals, meals and preferences are account-scoped and reuse atomic store writes. In-progress guided sessions use account-specific device storage. Keep API keys in the local server configuration. A public hosted deployment would require a production storage and security review.
 
 Gym search preserves Bengaluru bounds, strict PIN matching and the existing distinction between straight-line and driving distances. When the provider omits locality components, an exact formatted-address segment may confirm a locality. Pagination remains available after pages whose results are filtered out. Coverage still depends on providers and their quotas.
 
