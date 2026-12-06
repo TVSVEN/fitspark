@@ -33,7 +33,7 @@ The hosted account adapter preserves the complete account document in PostgreSQL
 
 ## Android
 
-Install Node 22, JDK 21, and Android SDK API 36 with build tools, or use Android Studio. From apps/web, install with npm ci, set VITE_API_BASE_URL to the public HTTPS origin, and run npm run cap:sync. In the android project, run gradlew.bat assembleDebug. The result is app/build/outputs/apk/debug/app-debug.apk. Save a copy in release/android and verify it with apksigner. On a test device open the APK from Files and allow that source to install it, or run adb install with USB debugging enabled. Use the same account as the website.
+Install Node 22, JDK 21, and Android SDK API 36 with build tools, or use Android Studio. From apps/web, install with npm ci, set VITE_API_BASE_URL to the public HTTPS origin, and run npm run cap:sync. In the android project, run gradlew.bat :app:assembleDebug. The result is app/build/outputs/apk/debug/app-debug.apk. Save a copy in release/android and verify it with apksigner. On a test device open the APK from Files and allow that source to install it, or run adb install with USB debugging enabled. Use the same account as the website.
 
 A store release needs a privately held upload key and a signed bundle from bundleRelease or Android Studio's **Generate Signed Bundle or APK** flow. There is no upload key in this repository. Store enrolment and publication require separate approval.
 
