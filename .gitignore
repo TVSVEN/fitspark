@@ -12,6 +12,7 @@ node_modules/
 apps/web/dist/
 apps/web/node_modules/
 apps/web/android/.gradle/
+apps/web/android/.kotlin/
 apps/web/android/local.properties
 apps/web/android/**/build/
 apps/web/ios/App/Pods/
