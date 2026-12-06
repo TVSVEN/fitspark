@@ -14,7 +14,7 @@ test('OpenStreetMap results include only mapped facts, amenities and image links
   ]})}});
   const result=await places.search({query:'Whitefield',latitude:12.9,longitude:77.7,radius:15000});
   const endpoint=new URL(request.url);
-  assert.equal(endpoint.origin+endpoint.pathname,'https://overpass.private.coffee/api/interpreter');
+  assert.equal(endpoint.origin+endpoint.pathname,'https://ovp.dresel.systems/api-as/interpreter');
   assert.match(endpoint.searchParams.get('data'),/around:15000,12\.9,77\.7/);
   assert.equal(result.provider,'OpenStreetMap');assert.equal(result.attribution,'© OpenStreetMap contributors');assert.equal(result.places.length,2);
   assert.equal(result.places.find(x=>x.placeId==='node/45').address,'Information unavailable');

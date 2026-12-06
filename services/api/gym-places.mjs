@@ -1,4 +1,4 @@
-const overpassEndpoint='https://overpass.private.coffee/api/interpreter';
+const overpassEndpoint='https://ovp.dresel.systems/api-as/interpreter';
 const nominatimEndpoint='https://nominatim.openstreetmap.org/search';
 const nominatimReverseEndpoint='https://nominatim.openstreetmap.org/reverse';
 const photonEndpoint='https://photon.komoot.io/api/';
@@ -167,20 +167,26 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
     const response=await googlePage({rectangle:BENGALURU_BOUNDS,signal,textQuery:`${text} gym`,pageSize:10});
     return response.places.filter(place=>inBengaluru(place.location)&&isGym(place)).sort((a,b)=>gymRelevance(text,b.name)-gymRelevance(text,a.name)||a.name.localeCompare(b.name)).slice(0,7).map(place=>({...place,locality:place.address.split(',').slice(-3,-2)[0]?.trim()||null,postalCode:place.address.match(/\b\d{6}\b/)?.[0]||null}));
   }
+  let activeOverpassRequests=0;
   async function searchOpenStreetMap(center,radiusMeters,signal,scopeQuery=''){
-    const queryText=`[out:json][timeout:45];(nwr(around:${radiusMeters},${center.latitude},${center.longitude})["leisure"="fitness_centre"];nwr(around:${radiusMeters},${center.latitude},${center.longitude})["amenity"="gym"];nwr(around:${radiusMeters},${center.latitude},${center.longitude})["sport"="fitness"];nwr(around:${radiusMeters},${center.latitude},${center.longitude})["leisure"="fitness_station"];);out center tags;`;
+    const queryText=`[out:json][timeout:20];(nwr(around:${radiusMeters},${center.latitude},${center.longitude})["leisure"="fitness_centre"];nwr(around:${radiusMeters},${center.latitude},${center.longitude})["amenity"="gym"];nwr(around:${radiusMeters},${center.latitude},${center.longitude})["sport"="fitness"];nwr(around:${radiusMeters},${center.latitude},${center.longitude})["leisure"="fitness_station"];);out center tags;`;
     const url=new URL(overpassUrl);
     url.searchParams.set('data',queryText);
+    if(activeOverpassRequests>=4)throw Object.assign(new Error('OpenStreetMap search is busy. Wait a moment before searching again.'),{status:429});
+    activeOverpassRequests++;
     let response;
+    let data;
     try {
-      response=await fetchImpl(url,{headers:{accept:'application/json','user-agent':'FitSpark gym discovery'},signal});
+      response=await fetchImpl(url,{headers:{accept:'application/json','user-agent':'FitSpark gym discovery (https://fitspark-u3nt.onrender.com/)'},signal});
+      if(response.ok)data=await response.json().catch(()=>null);
     } catch (error) {
       if (signal?.aborted) throw error;
       throw Object.assign(new Error('Gym listings are temporarily unavailable. Try again shortly.'),{status:502});
+    } finally {
+      activeOverpassRequests--;
     }
     if(response.status===429||response.status===504)throw Object.assign(new Error('OpenStreetMap search is busy. Wait a moment before searching again.'),{status:429});
     if(!response.ok)throw Object.assign(new Error('OpenStreetMap could not complete this gym search right now. Try again shortly.'),{status:502});
-    const data=await response.json().catch(()=>null);
     if(!Array.isArray(data?.elements))throw Object.assign(new Error('OpenStreetMap returned an invalid gym listing response. Try again shortly.'),{status:502});
     const seen=new Set(),places=[];
     const strictPin=/^\d{6}$/.test(scopeQuery);
