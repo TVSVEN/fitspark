@@ -9,13 +9,19 @@ test('OpenStreetMap results include only mapped facts, amenities and image links
   const places=createGymPlaceSearch({fetchImpl:async(url,options)=>{request={url:String(url),options};return json({elements:[
     {type:'node',id:42,lat:12.9,lon:77.7,tags:{name:'Example Strength',leisure:'fitness_centre','addr:suburb':'Whitefield',opening_hours:'Mo-Sa 06:00-22:00',website:'https://example.test',image:'https://images.example/gym.jpg','image:1':'https://images.example/gym-alt.jpg',sport:'weightlifting',parking:'yes',shower:'yes',equipment:'barbells; racks'}},
     {type:'way',id:43,center:{lat:12.91,lon:77.71},tags:{amenity:'gym'}},
-    {type:'node',id:44,lat:13.2,lon:78,tags:{name:'Outside radius',amenity:'gym'}}
+    {type:'node',id:44,lat:13.2,lon:78,tags:{name:'Outside radius',amenity:'gym'}},
+    {type:'node',id:45,lat:12.91,lon:77.71,tags:{name:'Mapped Gym Without Address',amenity:'gym'}}
   ]})}});
   const result=await places.search({query:'Whitefield',latitude:12.9,longitude:77.7,radius:15000});
-  assert.equal(request.url,'https://overpass-api.de/api/interpreter');assert.equal(request.options.method,'POST');assert.match(new URLSearchParams(request.options.body).get('data'),/around:15000,12\.9,77\.7/);
-  assert.equal(result.provider,'OpenStreetMap');assert.equal(result.attribution,'© OpenStreetMap contributors');assert.equal(result.places.length,1);
+  const endpoint=new URL(request.url);
+  assert.equal(endpoint.origin+endpoint.pathname,'https://overpass.private.coffee/api/interpreter');
+  assert.match(endpoint.searchParams.get('data'),/around:15000,12\.9,77\.7/);
+  assert.equal(result.provider,'OpenStreetMap');assert.equal(result.attribution,'© OpenStreetMap contributors');assert.equal(result.places.length,2);
+  assert.equal(result.places.find(x=>x.placeId==='node/45').address,'Information unavailable');
   const gym=result.places.find(x=>x.placeId==='node/42');assert.equal(gym.name,'Example Strength');assert.equal(gym.address,'Whitefield');assert.equal(gym.rating,null);assert.equal(gym.distanceKm,null);assert.equal(gym.imageUrl,'https://images.example/gym.jpg');assert.deepEqual(gym.imageUrls,['https://images.example/gym.jpg','https://images.example/gym-alt.jpg']);assert.equal(gym.amenities.parking,true);assert.equal(gym.amenities.showers,true);assert.deepEqual(gym.equipmentDetails,['barbells','racks']);assert.equal(gym.membershipPricing,null);
   assert.equal(result.nextPageToken,null);assert.match(result.scope,/coverage varies/);
+  const pin=await places.search({query:'560066',latitude:12.9,longitude:77.7,radius:15000});
+  assert.deepEqual(pin.places,[]);
 });
 
 test('Google locality search geocodes once, uses a strict area rectangle and keeps pagination state',async()=>{
