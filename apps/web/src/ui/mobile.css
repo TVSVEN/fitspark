@@ -18,3 +18,10 @@
 @media (max-width: 760px) and (pointer: coarse) {
   #root:has(input:focus, textarea:focus) .mobile-nav { visibility: hidden; }
 }
+
+@media (max-width: 900px) {
+  .gym-search-form-dual .gym-suggestion-panel {
+    position: static;
+    max-height: min(230px, 35dvh);
+  }
+}
