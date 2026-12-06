@@ -48,13 +48,14 @@ async function request<T>(path: string, options: RequestInit): Promise<T> {
   if (native && nativeSession) headers.set('authorization', 'Bearer ' + nativeSession);
   const base = native ? nativeOrigin() : '';
   const response = await fetch(`${base}${datedPath}`, {
-    ...options, headers, credentials: native ? 'omit' : 'include', signal: options.signal ?? AbortSignal.timeout?.(25000)
+    ...options, headers, credentials: native ? 'omit' : 'include', signal: options.signal ?? AbortSignal.timeout?.(authAction ? 75000 : 25000)
   }).catch(error => {
     if (!options.signal && error?.name === 'TimeoutError') throw new ApiError('The request timed out. Try again.', 408);
     throw error;
   });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new ApiError(data.error || 'FitSpark could not complete that request.', response.status, data.fields);
+  const data = await response.json().catch(() => null);
+  if (!data && response.ok) throw new ApiError('FitSpark is starting. Try again shortly.', 503);
+  if (!response.ok) throw new ApiError(data?.error || 'FitSpark could not complete that request.', response.status, data?.fields);
   if (native && authAction) nativeSession = data.sessionToken;
   if (native && path === '/api/auth/logout') nativeSession = undefined;
   return data as T;

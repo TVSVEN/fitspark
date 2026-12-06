@@ -23,6 +23,12 @@ function Auth({mode}:{mode:'signin'|'signup'}){
   const {signIn,signUp}=useAuth();
   const [name,setName]=React.useState(''),[email,setEmail]=React.useState(''),[password,setPassword]=React.useState(''),[confirm,setConfirm]=React.useState('');
   const [busy,setBusy]=React.useState(false),[resetBusy,setResetBusy]=React.useState(false),[terms,setTerms]=React.useState(false),[error,setError]=React.useState(''),[fieldErrors,setFieldErrors]=React.useState<Record<string,string>>({});
+  const [slowSubmit,setSlowSubmit]=React.useState(false);
+  React.useEffect(() => {
+    if (!busy) { setSlowSubmit(false); return; }
+    const timer = window.setTimeout(() => setSlowSubmit(true), 4000);
+    return () => window.clearTimeout(timer);
+  }, [busy]);
   const [showPassword,setShowPassword]=React.useState(false),[showConfirm,setShowConfirm]=React.useState(false);
   const navigate=useNavigate();
   const clearField=(field:string)=>setFieldErrors(current=>{const next={...current};delete next[field];return next});
@@ -57,12 +63,16 @@ function Auth({mode}:{mode:'signin'|'signup'}){
       {mode==='signup'&&<label>Confirm password<div className="password-control"><input required type={showConfirm?'text':'password'} value={confirm} aria-invalid={!!fieldErrors.confirm} aria-describedby={fieldErrors.confirm?'confirm-error':undefined} onChange={e=>{setConfirm(e.target.value);clearField('confirm')}} placeholder="Type it once more"/><button className="password-toggle" type="button" onClick={()=>setShowConfirm(v=>!v)} aria-label={showConfirm?'Hide confirmation password':'Show confirmation password'} aria-pressed={showConfirm}>{showConfirm?<EyeOff size={17}/>:<Eye size={17}/>}</button></div>{fieldError('confirm')}</label>}
       {mode==='signup'&&<label className="auth-terms"><input type="checkbox" checked={terms} onChange={e=>setTerms(e.target.checked)}/><span>I agree to FitSpark’s terms and privacy notice.<details><summary>Read the notice</summary><small>FitSpark uses your account and fitness entries to provide your plan and activity history. <a href="/privacy.html" target="_blank" rel="noreferrer">Read the privacy notice</a>.</small></details></span></label>}
       {error&&<div className="error-banner" role="alert">{error}{error.includes('Sign in instead')&&<> <Link to="/signin">Go to sign in</Link>.</>}</div>}
+      {busy&&slowSubmit&&<p role="status" className="form-deck">FitSpark is waking up. This can take up to a minute.</p>}
       <button className="auth-submit" disabled={busy||(mode==='signup'&&!terms)}>{busy?'One moment…':mode==='signup'?'Create account':'Sign in'} <span>↗</span></button>
     </form><div className="campaign-auth-foot"><span>{mode==='signup'?'Already part of FitSpark?':'New to FitSpark?'}</span><Link to={mode==='signup'?'/signin':'/signup'}>{mode==='signup'?'Sign in here':'Create your account'} ↗</Link><small>FitSpark offers general fitness guidance, not medical care.</small></div></section>
   </main>
 }
 
-function Root(){const {user,loading}=useAuth();if(loading)return <div className="loading-screen"><span>✳</span><p>Finding your rhythm…</p></div>;return <Routes><Route path="/" element={user?<Navigate to="/overview" replace/>:<Navigate to="/signin" replace/>}/><Route path="/welcome" element={<Navigate to={user?'/overview':'/signin'} replace/>}/><Route path="/signin" element={user?<Navigate to="/overview" replace/>:<Auth mode="signin"/>}/><Route path="/signup" element={user?<Navigate to="/overview" replace/>:<Auth mode="signup"/>}/><Route path="/assessment" element={<Gate><React.Suspense fallback={<div className="loading-screen" role="status">Loading assessment…</div>}><AssessmentWizard/></React.Suspense></Gate>}/><Route path="/*" element={<Gate><App/></Gate>}/></Routes>}
+function Root(){const {user,loading,slow,connectionError,retryConnection}=useAuth();
+  if(loading)return <div className="loading-screen" role="status"><span aria-hidden="true">✳</span><p>{slow?'FitSpark is waking up. This can take up to a minute.':'Finding your rhythm…'}</p></div>;
+  if(connectionError)return <div className="loading-screen"><p role="alert">{connectionError}</p><button type="button" className="auth-submit" onClick={retryConnection}>Try again</button></div>;
+  return <Routes><Route path="/" element={user?<Navigate to="/overview" replace/>:<Navigate to="/signin" replace/>}/><Route path="/welcome" element={<Navigate to={user?'/overview':'/signin'} replace/>}/><Route path="/signin" element={user?<Navigate to="/overview" replace/>:<Auth mode="signin"/>}/><Route path="/signup" element={user?<Navigate to="/overview" replace/>:<Auth mode="signup"/>}/><Route path="/assessment" element={<Gate><React.Suspense fallback={<div className="loading-screen" role="status">Loading assessment…</div>}><AssessmentWizard/></React.Suspense></Gate>}/><Route path="/*" element={<Gate><App/></Gate>}/></Routes>}
 
 if (Capacitor.getPlatform() === 'android') {
   void NativeApp.addListener('backButton', ({canGoBack}) => {
