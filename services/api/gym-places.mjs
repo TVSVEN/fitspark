@@ -163,13 +163,22 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
   function isGym(place){const categories=place.typeCategories||[];return categories.includes('commercial')||categories.includes('fitness-centre')||/\b(gym|fitness|health club|sports club|crossfit|physical fitness)\b/i.test(`${place.primaryType||''} ${place.primaryTypeDisplayName?.text||''} ${(place.types||[]).join(' ')} ${place.displayName?.text||''}`)}
   async function suggestGyms(query,signal){
     const text=String(query||'').trim().slice(0,100);if(text.length<2)return [];
-    if(!apiKey)return [];
+    if(!apiKey){
+      const result=await searchOpenStreetMap(BENGALURU_CENTER,20000,signal??AbortSignal.timeout(23000),'',text,true);
+      return result.places.slice(0,7);
+    }
     const response=await googlePage({rectangle:BENGALURU_BOUNDS,signal,textQuery:`${text} gym`,pageSize:10});
     return response.places.filter(place=>inBengaluru(place.location)&&isGym(place)).sort((a,b)=>gymRelevance(text,b.name)-gymRelevance(text,a.name)||a.name.localeCompare(b.name)).slice(0,7).map(place=>({...place,locality:place.address.split(',').slice(-3,-2)[0]?.trim()||null,postalCode:place.address.match(/\b\d{6}\b/)?.[0]||null}));
   }
   let activeOverpassRequests=0;
-  async function searchOpenStreetMap(center,radiusMeters,signal,scopeQuery=''){
-    const queryText=`[out:json][timeout:20];(nwr(around:${radiusMeters},${center.latitude},${center.longitude})["leisure"="fitness_centre"];nwr(around:${radiusMeters},${center.latitude},${center.longitude})["amenity"="gym"];nwr(around:${radiusMeters},${center.latitude},${center.longitude})["sport"="fitness"];nwr(around:${radiusMeters},${center.latitude},${center.longitude})["leisure"="fitness_station"];);out center tags;`;
+  async function searchOpenStreetMap(center,radiusMeters,signal,scopeQuery='',gymName='',cityWide=false,placeId=''){
+    const {low,high}=BENGALURU_BOUNDS;
+    const area=cityWide?`${low.latitude},${low.longitude},${high.latitude},${high.longitude}`:`around:${radiusMeters},${center.latitude},${center.longitude}`;
+    const filters=[['leisure','fitness_centre'],['amenity','gym'],['sport','fitness'],['leisure','fitness_station']];
+    const escapeRegex=word=>word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const namePattern=gymName.trim().split(/\s+/).map(escapeRegex).join('.*');
+    const nameFilter=namePattern?`[~"^name(:en)?$"~${JSON.stringify(namePattern)},i]`:'';
+    const queryText=`[out:json][timeout:20];(${filters.map(([key,value])=>`nwr(${area})["${key}"="${value}"]${nameFilter};`).join('')});out center tags;`;
     const url=new URL(overpassUrl);
     url.searchParams.set('data',queryText);
     if(activeOverpassRequests>=4)throw Object.assign(new Error('OpenStreetMap search is busy. Wait a moment before searching again.'),{status:429});
@@ -190,15 +199,24 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
     if(!Array.isArray(data?.elements))throw Object.assign(new Error('OpenStreetMap returned an invalid gym listing response. Try again shortly.'),{status:502});
     const seen=new Set(),places=[];
     const strictPin=/^\d{6}$/.test(scopeQuery);
+    const box=center.boundingBox;
+    const withinScope=place=>{
+      if(strictPin)return matchesStrictScope(place,scopeQuery);
+      if(!scopeQuery||!box||![box.south,box.north,box.west,box.east].every(Number.isFinite))return true;
+      const {latitude,longitude}=place.location;
+      return matchesStrictScope(place,scopeQuery)||
+        (latitude>=box.south&&latitude<=box.north&&longitude>=box.west&&longitude<=box.east);
+    };
     for(const element of data.elements){
       const place=normaliseOsmPlace(element);
       if(!place||seen.has(place.placeId))continue;
       seen.add(place.placeId);
-      if(inBengaluru(place.location)&&pointInRadius(center,place.location,radiusMeters/1000)&&
-          (!strictPin||matchesStrictScope(place,scopeQuery)))places.push(place);
+      if(inBengaluru(place.location)&&(cityWide||pointInRadius(center,place.location,radiusMeters/1000))&&
+          (!placeId||place.placeId===placeId)&&
+          withinScope(place))places.push(place);
     }
-    places.sort((a,b)=>a.name.localeCompare(b.name));
-    return {places,nextPageToken:null,coverageLimited:false,provider:'OpenStreetMap',searchCenter:center,scope:`OpenStreetMap mapped gyms within ${Math.round(radiusMeters/1000)} km of ${center.label}; coverage varies and is not a complete directory.`,attribution:'© OpenStreetMap contributors'};
+    places.sort((a,b)=>gymRelevance(gymName,b.name)-gymRelevance(gymName,a.name)||a.name.localeCompare(b.name));
+    return {places,nextPageToken:null,coverageLimited:false,provider:'OpenStreetMap',searchCenter:center,scope:cityWide?'OpenStreetMap name matches in Bengaluru. Coverage varies.':`OpenStreetMap mapped gyms within ${Math.round(radiusMeters/1000)} km of ${center.label}; coverage varies and is not a complete directory.`,attribution:'© OpenStreetMap contributors'};
   }
   return {
     configured:true,provider,
@@ -216,8 +234,7 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
         if(text&&!hasCenter&&!inBengaluru(center))throw Object.assign(new Error('Select a valid Bengaluru locality or enter a supported Bengaluru PIN code.'),{status:400});
         if(!text&&hasCenter&&!cityWide&&!inBengaluru(center))throw Object.assign(new Error('Gym discovery is currently limited to Bengaluru. Search by area or PIN code there.'),{status:400});
         if(/^\d{6}$/.test(text)&&!hasCenter&&center.postalCode!==text)throw Object.assign(new Error('No verified gym listings were found within this PIN code.'),{status:404});
-        if(!apiKey&&name)throw Object.assign(new Error('Gym-name search needs the configured Google Places service. Locality search remains available through OpenStreetMap.'),{status:503});
-        return apiKey?await searchGoogle({query:text,gymName:name,center,radiusMeters,signal:controller.signal,cursor,openNow,cityWide,placeId}):pageToken?{places:[],nextPageToken:null,coverageLimited:false,provider:'OpenStreetMap',searchCenter:center,scope:'OpenStreetMap returns all mapped results in one response.',attribution:'© OpenStreetMap contributors'}:await searchOpenStreetMap(center,radiusMeters,controller.signal,text);
+        return apiKey?await searchGoogle({query:text,gymName:name,center,radiusMeters,signal:controller.signal,cursor,openNow,cityWide,placeId}):pageToken?{places:[],nextPageToken:null,coverageLimited:false,provider:'OpenStreetMap',searchCenter:center,scope:'OpenStreetMap returns all mapped results in one response.',attribution:'© OpenStreetMap contributors'}:await searchOpenStreetMap(center,radiusMeters,controller.signal,text,name,cityWide,placeId);
       }catch(error){if(error.name==='AbortError')throw Object.assign(new Error(`${provider} search timed out. Try again.`),{status:504});throw error}
       finally{clearTimeout(timeout)}
     },

@@ -24,6 +24,22 @@ test('OpenStreetMap results include only mapped facts, amenities and image links
   assert.deepEqual(pin.places,[]);
 });
 
+test('free gym-name search and suggestions query named Bengaluru places without a paid key',async()=>{
+  const queries=[];
+  const places=createGymPlaceSearch({fetchImpl:async url=>{
+    queries.push(new URL(url).searchParams.get('data'));
+    return json({elements:[
+      {type:'node',id:101,lat:12.97,lon:77.64,tags:{name:'Club (Plus)',leisure:'fitness_centre'}},
+      {type:'node',id:102,lat:14,lon:77,tags:{name:'Club (Plus)',leisure:'fitness_centre'}}
+    ]});
+  }});
+  const result=await places.search({gymName:'Club (Plus)'});
+  assert.deepEqual(result.places.map(x=>x.placeId),['node/101']);
+  assert.match(queries[0],/name\(:en\)/);
+  assert.ok(queries[0].includes(JSON.stringify('Club.*\\(Plus\\)')));
+  assert.equal((await places.suggestGyms('Club'))[0].name,'Club (Plus)');
+});
+
 test('Google locality search geocodes once, uses a strict area rectangle and keeps pagination state',async()=>{
   const calls=[];let now=0;
   const places=createGymPlaceSearch({apiKey:'test-secret',nominatimUrl:'https://nominatim.test/search',googleUrl:'https://places.test/searchText',clock:()=>now,sleep:async ms=>{now+=ms},fetchImpl:async(url,options)=>{

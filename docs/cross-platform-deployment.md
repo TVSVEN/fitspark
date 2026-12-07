@@ -31,7 +31,18 @@ Render provides public TLS and serves the SPA and API under a single domain. Its
 
 The hosted account adapter preserves the complete account document in PostgreSQL and tracks a revision to reject writes from a stale process. Run one application instance. A database write failure forces a restart so the process reloads the last committed state. Account capacity and write throughput need reassessment before scaling. Catalog files supply the original assignments, URLs, and review status. The hosted preview disables administrative video writes because its filesystem is ephemeral. Keep local review operations on the existing protected workflow.
 
+## Daily Training Plan and Gym Finder
+
+Training Plan opens on the device’s local date. The arrows move by one calendar day, **Today** returns to the current date, and the date picker can jump across weeks. FitSpark reads the saved weekly schedule underneath the daily view. Rest days show recovery guidance without workout controls. Dated history remains linked to the original scheduled instance. Current-week adjustments and next-week generation are under **Training plan settings**.
+
+The hosted Gym Finder uses OpenStreetMap via the Asia Overpass instance for locality, name and PIN searches. Name matching and suggestions do not require the optional Google provider. Exact PIN searches require a matching mapped postcode. Locality mapping depends on available place tags and geocoder bounds. Ratings, hours and images appear where the active provider supplies them. OpenStreetMap results arrive in one response. The existing Google integration retains pagination when configured.
+
 ## Android
+
+The FitSpark 1.1 APK uses package com.fitspark.app (version code 2). Its installation floor is Android 7.0 (API 24), and it targets API 36. It ships no ABI-specific shared libraries. Phone and tablet models are supported if their Android System WebView can run the shared web bundle, which targets Chromium 111 or newer. Location hardware is optional. Manual area and PIN searches work without granting location permission.
+
+To update the earlier installation, open the signed APK in Files, allow that source if prompted, and select **Update**. Android accepts in-place updates when the installed and replacement packages share the same signing certificate. USB debugging is only needed when using ADB to install from a computer. The linked release APK uses a test signing identity and is distributed separately from the private repository.
+
 
 Install Node 22, JDK 21, and Android SDK API 36 with build tools, or use Android Studio. From apps/web, install with npm ci, set VITE_API_BASE_URL to the public HTTPS origin, and run npm run cap:sync. In the android project, run gradlew.bat :app:assembleDebug. The result is app/build/outputs/apk/debug/app-debug.apk. Save a copy in release/android and verify it with apksigner. On a test device open the APK from Files and allow that source to install it, or run adb install with USB debugging enabled. Use the same account as the website.
 

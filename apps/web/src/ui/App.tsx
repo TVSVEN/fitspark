@@ -3,10 +3,10 @@ import './workout-calendar.css';
 import { calendarDate, dateLabel as formatCalendarDate, sessionLink, shiftCalendarDate, useLocalDay, useWorkoutCalendarRevision, notifyWorkoutCalendar } from '../lib/workout-calendar';
 import { canonicalExerciseKey, canonicalExerciseName } from '../lib/exercise-identity.mjs';
 import { homeCategories, homeEquipment, selectHomeExercises } from '../lib/home-workout.mjs';
-import { Component, lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Activity as ActivityIcon, ArrowRight, CalendarDays, ChartNoAxesCombined, Check, ChevronLeft, ChevronRight, Clock3, Dumbbell, Flame, HeartPulse, Home, Leaf, MapPin, Minus, Play, Plus, Search, Sparkles, Target, UserRound } from 'lucide-react';
 import { Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { api, type Activity, type Exercise, type WorkoutPlan } from '../lib/api';
+import { ApiError, api, type Activity, type Exercise, type WorkoutPlan } from '../lib/api';
 import { useAuth } from '../app/AuthContext';
 import { AppShell, Button, Eyebrow, SectionTitle } from '../app/ui';
 
@@ -76,66 +76,142 @@ function Dashboard(){
   </div>
 }
 function Stat({icon,label,value,note}:{icon:React.ReactNode;label:string;value:React.ReactNode;note:string}){return <div className="stat-card"><span className="stat-icon">{icon}</span><small>{label}</small><b>{value}</b><span className="stat-note">{note}</span></div>}
-function calendarWeekLabel(start:string,end:string){
-  const format=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-  return format.formatRange(new Date(start+'T12:00:00Z'),new Date(end+'T12:00:00Z'));
+type PlanWeek = {plan:WorkoutPlan;currentWeek:string;recordedWeek:boolean;legacyHistory:Array<{id:string;focus:string;date:string;completionPercent:number}>;guidance?:{reason:string}};
+
+function mondayFor(date:string) {
+  return shiftCalendarDate(date,-((new Date(date+'T12:00:00Z').getUTCDay()+6)%7));
 }
+
 function PlanPage(){
   const {user}=useAuth();
-  const [plan,setPlan]=useState<WorkoutPlan|null>(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[loading,setLoading]=useState(true),[open,setOpen]=useState(-1),[saving,setSaving]=useState(false);
-  const labels=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],today=labels[(new Date().getDay()+6)%7];
-  const [liveGuidance,setLiveGuidance]=useState('');
   const localDay=useLocalDay();
   const calendarRevision=useWorkoutCalendarRevision();
-  const [selectedWeek,setSelectedWeek]=useState('');
-  const [currentWeek,setCurrentWeek]=useState('');
-  const [recordedWeek,setRecordedWeek]=useState(false);
-  const [legacyHistory,setLegacyHistory]=useState<Array<{id:string;focus:string;date:string;completionPercent:number}>>([]);
+  const [selectedDate,setSelectedDate]=useState<string|null>(null);
+  const [weeks,setWeeks]=useState<Record<string,PlanWeek>>({});
+  const [failure,setFailure]=useState<{week:string;message:string;needsAssessment:boolean}|null>(null);
+  const [reload,setReload]=useState(0);
+  const [error,setError]=useState(''),[notice,setNotice]=useState(''),[saving,setSaving]=useState(false);
+  const cache=useRef(new Map<string,PlanWeek>());
+  const date=selectedDate??localDay;
+  const week=mondayFor(date);
+  const entry=weeks[week];
+  const plan=entry?.plan;
+  const current=entry?.currentWeek===week;
+  const today=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(localDay+'T12:00:00Z').getUTCDay()];
+
+  useEffect(()=>{
+    cache.current.clear();
+    setWeeks({});
+    setFailure(null);
+  },[user?.id,localDay,calendarRevision,reload]);
+
   useEffect(()=>{
     let active=true;
-    setLoading(true);setError('');setNotice('');
-    api<{plan:WorkoutPlan;currentWeek:string;recordedWeek:boolean;legacyHistory:Array<{id:string;focus:string;date:string;completionPercent:number}>;guidance?:{reason:string}}>('/api/me/plan'+(selectedWeek?'?week='+selectedWeek:''))
-      .then(result=>{if(active){setPlan(result.plan);setCurrentWeek(result.currentWeek);setRecordedWeek(result.recordedWeek);setLegacyHistory(result.legacyHistory);setLiveGuidance(result.guidance?.reason||'');
-        }})
-      .catch(error=>{if(active){setError(error.message);setPlan(null);}})
-      .finally(()=>{if(active)setLoading(false);});
+    const requests=cache.current;
+    const cached=requests.get(week);
+    if(cached)setWeeks(previous=>({...previous,[week]:cached}));
+    else void api<PlanWeek>('/api/me/plan?week='+week).then(result=>{
+      if(!active)return;
+      if(requests.size>=5)requests.delete(requests.keys().next().value!);
+      requests.set(week,result);
+      setWeeks(Object.fromEntries(requests));
+      setFailure(null);
+    }).catch(reason=>{
+      if(active)setFailure({week,message:reason instanceof Error?reason.message:'Could not load this date.',needsAssessment:reason instanceof ApiError&&reason.status===409});
+    });
     return ()=>{active=false;};
-  },[selectedWeek,localDay,calendarRevision]);
-  async function persist(next:WorkoutPlan){setSaving(true);setNotice('');try{const r=await api<{plan:WorkoutPlan}>('/api/me/plan',{method:'PUT',body:JSON.stringify(next)});setPlan(r.plan);setError('');setNotice('Your schedule is saved.');return true}catch(e){setError(e instanceof Error?e.message:'Could not save your plan.');return false}finally{setSaving(false)}}
-  async function regenerate(){if(!window.confirm('Generate the next week? The exercise mix stays consistent for this two-week block, changes slightly in the next block, and any progression suggestion is optional. This updates the upcoming week while keeping the current schedule and workout history.'))return;setSaving(true);setError('');setNotice('');try{const r=await api<{plan:WorkoutPlan}>('/api/me/plan/generate',{method:'POST',body:'{}'});setSelectedWeek(r.plan.weekStart);setPlan(r.plan);setLiveGuidance(r.plan.progressionNote||'');setOpen(0);setNotice(`Week ${r.plan.weekNumber||1} generated.`)}catch(e){setError(e instanceof Error?e.message:'Could not generate a new plan.')}finally{setSaving(false)}}
+  },[week,user?.id,localDay,calendarRevision,reload]);
+
+  useEffect(()=>{
+    if(!entry)return;
+    const adjacent=[shiftCalendarDate(date,-1),shiftCalendarDate(date,1)].map(mondayFor).find(candidate=>candidate!==week);
+    if(!adjacent||adjacent===entry.currentWeek||cache.current.has(adjacent))return;
+    let active=true;
+    void api<PlanWeek>('/api/me/plan?week='+adjacent).then(result=>{
+      if(!active||cache.current.size>=5)return;
+      cache.current.set(adjacent,result);
+      setWeeks(previous=>({...previous,[adjacent]:result}));
+    }).catch(()=>{});
+    return ()=>{active=false;};
+  },[entry,date,week]);
+
+  function navigateDate(next:string|null){
+    setSelectedDate(next===localDay?null:next);
+    setError('');
+    setNotice('');
+  }
+  async function persist(next:WorkoutPlan){
+    if(!entry)return false;
+    setSaving(true);setNotice('');
+    try {
+      const r=await api<{plan:WorkoutPlan}>('/api/me/plan',{method:'PUT',body:JSON.stringify(next)});
+      const saved={...entry,recordedWeek:true,plan:r.plan};
+      cache.current.set(r.plan.weekStart,saved);
+      setWeeks(previous=>({...previous,[r.plan.weekStart]:saved}));
+      setError('');setNotice('Your schedule is saved.');
+      return true;
+    }catch(e){setError(e instanceof Error?e.message:'Could not save your plan.');return false;}
+    finally{setSaving(false);}
+  }
+  async function regenerate(){
+    if(!entry||!window.confirm('Generate the next week? Your current schedule and workout history will be kept.'))return;
+    setSaving(true);setError('');setNotice('');
+    try{
+      const {plan:generated}=await api<{plan:WorkoutPlan}>('/api/me/plan/generate',{method:'POST',body:'{}'});
+      const next={...entry,plan:generated,recordedWeek:true,legacyHistory:[]};
+      cache.current.set(generated.weekStart,next);
+      setWeeks(previous=>({...previous,[generated.weekStart]:next}));
+      setSelectedDate(generated.weekStart);
+      setNotice('Next week is ready.');
+    }catch(e){setError(e instanceof Error?e.message:'Could not generate a new plan.');}
+    finally{setSaving(false);}
+  }
   async function replace(dayIndex:number,phaseIndex:number,exerciseIndex:number,replacement:string){if(!plan)return;const next={...plan,days:plan.days.map((d,di)=>di!==dayIndex?d:{...d,phases:d.phases.map((p,pi)=>pi!==phaseIndex?p:{...p,exercises:p.exercises.map((x,xi)=>xi===exerciseIndex?replacement:x)})})};await persist(next)}
   async function addExercise(dayIndex:number,phaseIndex:number,name:string){if(!plan)return;const day=plan.days[dayIndex],phase=day.phases[phaseIndex],bounds=exerciseBounds(phase.name);if(phase.exercises.length>=bounds.max||phase.exercises.includes(name))return;const next={...plan,days:plan.days.map((d,di)=>di!==dayIndex?d:{...d,phases:d.phases.map((p,pi)=>pi!==phaseIndex?p:{...p,exercises:[...p.exercises,name]})})};await persist(next)}
   async function removeExercise(dayIndex:number,phaseIndex:number,exerciseIndex:number){if(!plan)return;const phase=plan.days[dayIndex].phases[phaseIndex],bounds=exerciseBounds(phase.name);if(phase.exercises.length<=bounds.min)return;const next={...plan,days:plan.days.map((d,di)=>di!==dayIndex?d:{...d,phases:d.phases.map((p,pi)=>pi!==phaseIndex?p:{...p,exercises:p.exercises.filter((_,xi)=>xi!==exerciseIndex)})})};await persist(next)}
-  if(loading)return <Loading/>;if(!plan)return <Empty title="Your plan starts with you" text="Answer a few questions and we’ll shape a starter schedule around your goal and preferred days." action="Start assessment" to="/assessment" error={error}/>;const beginner=!!user?.assessment?.fitnessLevel&&(user.assessment.fitnessLevel.toLowerCase().includes("can't catch")||user.assessment.fitnessLevel.toLowerCase().includes('off fitness'));
-  const current=plan.weekStart===currentWeek;
-  return <><div className="page-intro"><Eyebrow>MADE AROUND YOUR ANSWERS</Eyebrow><h2>Your weekly rhythm</h2><p>{plan.explanation}</p></div><div className="plan-banner"><div><span className="hero-tag"><Sparkles size={14}/> {plan.goal.toUpperCase()} · {plan.workoutDays.length} DAYS · WEEK {plan.weekNumber||1} / BLOCK {plan.progressionBlock||Math.ceil((plan.weekNumber||1)/2)}</span><h3>Small steps make<br/>stronger days.</h3><p>The exercise mix stays steady for two weeks, then changes slightly. {liveGuidance||plan.progressionNote||'Keep your current difficulty until your records support a change.'}</p></div><div className="plan-banner-actions"><Button variant="outline" disabled={saving} onClick={()=>void regenerate()}>Generate next week</Button><Link className="hero-cta" to="/assessment">Retake assessment <ArrowRight size={16}/></Link></div></div>
-   <section className="weekly-calendar" aria-label="Weekly workout schedule">
-     <header className="weekly-calendar-header">
-       <button type="button" className="weekly-calendar-arrow" aria-label="Previous Week" onClick={()=>{setOpen(-1);setSelectedWeek(shiftCalendarDate(plan.weekStart,-7));}}><ChevronLeft size={18}/></button>
+  const i=plan?.days.findIndex(day=>day.scheduledDate===date)??-1;
+  const d=i>=0?plan?.days[i]:undefined;
+  const beginner=!!user?.assessment?.fitnessLevel&&/can't catch|off fitness/i.test(user.assessment.fitnessLevel);
+  const start=Boolean(d&&current&&d.status==='planned'&&!d.catalogLimitation&&
+    (d.displayStatus==='Start Workout'||d.displayStatus==='In Progress'));
+  const dayError=failure?.week===week?failure:null;
+  const oldWorkouts=entry?.legacyHistory.filter(item=>item.date===date)||[];
+  return <>
+   <section className="weekly-calendar daily-calendar" aria-label="Daily workout schedule">
+     <header className="weekly-calendar-header daily-calendar-header">
+       <button type="button" className="weekly-calendar-arrow" aria-label="Previous day" disabled={saving} onClick={()=>navigateDate(shiftCalendarDate(date,-1))}><ChevronLeft size={18}/></button>
        <div className="weekly-calendar-heading">
-         <h3>{calendarWeekLabel(plan.weekStart,plan.weekEnd)}</h3>
-         {current?<span>Current week</span>:<button type="button" className="weekly-calendar-reset" aria-label="Current Week" onClick={()=>setSelectedWeek('')}>Back to current week</button>}
+         <h2 aria-live="polite"><time dateTime={date}>{formatCalendarDate(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</time></h2>
+         <button type="button" className="weekly-calendar-reset" disabled={saving} onClick={()=>navigateDate(null)}>Today</button>
+         <label className="daily-date-picker">Choose date <input type="date" value={date} disabled={saving} onChange={event=>{if(/^\d{4}-\d{2}-\d{2}$/.test(event.target.value))navigateDate(event.target.value);}}/></label>
        </div>
-       <button type="button" className="weekly-calendar-arrow" aria-label="Next Week" onClick={()=>{setOpen(-1);setSelectedWeek(shiftCalendarDate(plan.weekStart,7));}}><ChevronRight size={18}/></button>
+       <button type="button" className="weekly-calendar-arrow" aria-label="Next day" disabled={saving} onClick={()=>navigateDate(shiftCalendarDate(date,1))}><ChevronRight size={18}/></button>
      </header>
-   {legacyHistory.length>0&&<details className="dashboard-panel"><summary>Recorded workouts without a saved schedule link</summary><ul>
-     {legacyHistory.map(item=><li key={item.id}>{formatCalendarDate(item.date,{day:'numeric',month:'short'})} · {item.focus} · {item.completionPercent}% performed</li>)}
-   </ul></details>}
-   {plan.weekStart<currentWeek&&!recordedWeek&&<p>No dated schedule was saved for this week.</p>}
-   <div className="plan-list">{(recordedWeek||plan.weekStart>=currentWeek?plan.days:[]).map((d,i)=><article key={d.day} className={`plan-day ${d.status==='rest'?'rest-day':''}`}><button type="button" className="plan-day-head" aria-expanded={open===i} onClick={()=>setOpen(open===i?-1:i)}><span className="day-chip">{d.day}</span><span className="plan-day-title"><b>{d.focus}</b><small>{formatCalendarDate(d.scheduledDate,{day:'numeric',month:'short'})}{d.movedTo?' · Moved to '+formatCalendarDate(d.movedTo,{day:'numeric',month:'short'}):d.rescheduledFrom?' · Rescheduled from '+formatCalendarDate(d.rescheduledFrom,{day:'numeric',month:'short'}):''}</small></span><span className="plan-day-status" data-state={d.displayStatus}>{d.displayStatus.toUpperCase()}</span><span aria-hidden="true">{open===i?'−':'+'}</span></button>{open===i&&(d.status==='planned'||d.status==='completed')&&<div className="phase-list plan-overview">
-    <div className="plan-overview-top">{d.catalogLimitation&&<p role="status">{d.catalogLimitation}</p>}<div><span className="dashboard-overline">{d.day.toUpperCase()} · {d.muscleGroups?.join(' / ')||d.focus}</span><h3>{d.focus}</h3><p>{d.phases.reduce((n,p)=>n+p.exercises.length,0)} exercises <i>·</i> flexible pace <i>·</i> no fixed time target</p></div>{current&&d.status==='planned'&&d.scheduledDate===localDay&&!d.catalogLimitation&&<Link className="hero-cta plan-start-session" to={sessionLink(plan,d,true)} onPointerEnter={()=>prepareRoute('/session')} onFocus={()=>prepareRoute('/session')}><Play size={16}/> Start workout <ArrowRight size={16}/></Link>}</div>
+     {dayError&&(dayError.needsAssessment?<Empty title="Your plan starts with you" text="Complete your assessment to get a personalized schedule." action="Start assessment" to="/assessment"/>:
+       <div className="weekly-calendar-day-note"><p role="alert">{dayError.message}</p><Button variant="outline" onClick={()=>setReload(value=>value+1)}>Try again</Button></div>)}
+     {!entry&&!dayError&&<div className="weekly-calendar-day-note" role="status">Loading this date…</div>}
+     {oldWorkouts.length>0&&<div className="weekly-calendar-day-note"><h3>Recorded workouts</h3><ul>{oldWorkouts.map(item=><li key={item.id}>{item.focus} · {item.completionPercent}% performed</li>)}</ul></div>}
+     {entry&&!d&&<div className="weekly-calendar-day-note">No dated schedule was saved for this date.</div>}
+     {d&&(d.status==='rest'||d.status==='skipped')&&<div className="weekly-calendar-day-note daily-rest">
+       <h3>{d.movedTo?'Workout rescheduled':d.status==='skipped'?'Workout skipped':'Rest Day'}</h3>
+       <p>{d.movedTo?'Moved to '+formatCalendarDate(d.movedTo,{weekday:'long',day:'numeric',month:'long'})+'.':d.status==='skipped'?'This scheduled workout was skipped.':'Take time to recover and stay hydrated.'}</p>
+     </div>}
+     {plan&&d&&(d.status==='planned'||d.status==='completed')&&<div className="phase-list plan-overview" key={date}>
+       <div className="plan-overview-top"><div><span className="plan-day-status" data-state={d.displayStatus}>{d.displayStatus}</span><h3>{d.focus}</h3>
+         {d.catalogLimitation&&<p role="status">{d.catalogLimitation}</p>}
+         {d.rescheduledFrom&&<p>Moved from {formatCalendarDate(d.rescheduledFrom,{day:'numeric',month:'long'})}</p>}
+       </div>{start&&<Link className="hero-cta plan-start-session" to={sessionLink(plan,d,true)} onPointerEnter={()=>prepareRoute('/session')} onFocus={()=>prepareRoute('/session')}><Play size={16}/> {d.startedAt?'Resume workout':'Start workout'} <ArrowRight size={16}/></Link>}</div>
     {d.phases.map((p,pi)=><section className="plan-phase-overview" key={p.name}><header className="plan-phase-heading"><div><span>PHASE {String(pi+1).padStart(2,'0')}</span><h3>{p.name}</h3></div><b>{p.exercises.length} exercises</b></header><ExerciseVideoRows phase={p.name} names={p.exercises} beginner={beginner} day={i} phaseIndex={pi} categories={d.muscleGroups||[]} saving={saving} readOnly={!current||d.status==='completed'||Boolean(d.startedAt)} min={exerciseBounds(p.name).min} max={exerciseBounds(p.name).max} onReplace={(di,phase,ei,name)=>void replace(di,phase,ei,name)} onRemove={(di,phase,ei)=>void removeExercise(di,phase,ei)} onAdd={(di,phase,name)=>void addExercise(di,phase,name)}/></section>)}
-    <p className="tiny-note">Exercise demonstrations are independently matched and checked for embedding. FitSpark’s supplied catalog contains movement names, not coach-reviewed form instructions.</p>{current&&d.status==='planned'&&d.scheduledDate===localDay&&!d.catalogLimitation&&<Link className="hero-cta plan-start-session plan-start-session-bottom" to={sessionLink(plan,d,true)} onPointerEnter={()=>prepareRoute('/session')} onFocus={()=>prepareRoute('/session')}><Play size={16}/> Start this workout <ArrowRight size={16}/></Link>}
-    </div>}{open===i&&(d.status==='rest'||d.status==='skipped')&&<div className="weekly-calendar-day-note">
-      {d.movedTo?'Workout moved to '+formatCalendarDate(d.movedTo,{weekday:'long',day:'numeric',month:'long'})+'.':d.status==='skipped'?'You skipped this scheduled workout.':'No workout scheduled.'}
-    </div>}</article>)}</div>
-     <footer className="weekly-calendar-footer">
-       <span>Weekly workout completion</span>
-       <strong aria-label={plan.completedCount+' of '+plan.scheduledCount+' workouts completed'}>{plan.scheduledCount?Math.round(100*plan.completedCount/plan.scheduledCount):0}%</strong>
-     </footer>
+       </div>}
+     {plan&&<footer className="weekly-calendar-footer"><span>Workouts completed this week</span><strong>{plan.completedCount} / {plan.scheduledCount}</strong></footer>}
    </section>
-   {current&&<AdaptivePlanTools plan={plan} today={today} saving={saving} onSave={persist}/>}{saving&&<p className="plan-save-status">Saving plan changes…</p>}{error&&<p className="plan-save-error" role="alert">{error}</p>}{notice&&<p className="plan-save-notice" aria-live="polite">{notice}</p>}
-   </>
+   {plan&&current&&<details className="daily-plan-settings"><summary>Training plan settings</summary>
+     <p>{entry?.guidance?.reason||plan.progressionNote||plan.explanation}</p>
+     <div className="plan-banner-actions"><Button variant="outline" disabled={saving} onClick={()=>void regenerate()}>Generate next week</Button><Link className="hero-cta" to="/assessment">Retake assessment <ArrowRight size={16}/></Link></div>
+     <AdaptivePlanTools plan={plan} today={today} saving={saving} onSave={persist}/>
+   </details>}
+   {saving&&<p className="plan-save-status">Saving plan changes…</p>}{error&&<p className="plan-save-error" role="alert">{error}</p>}{notice&&<p className="plan-save-notice" aria-live="polite">{notice}</p>}
+  </>
 }
 function AdaptivePlanTools({plan,today,saving,onSave}:{plan:WorkoutPlan;today:string;saving:boolean;onSave:(plan:WorkoutPlan)=>Promise<boolean>}){
   const planned=plan.days.filter(d=>d.status==='planned'&&!d.startedAt),getInitial=()=>planned.some(d=>d.day===today)?today:planned[0]?.day||'';
