@@ -240,9 +240,9 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
     if(scopeQuery&&!strictPin&&osmSnapshot&&!center.areaBoundary)radiusMeters=Math.min(radiusMeters,2500);
     const area=cityWide||center.fromMappedAddresses?`${low.latitude},${low.longitude},${high.latitude},${high.longitude}`:`around:${radiusMeters},${center.latitude},${center.longitude}`;
     const filters=[['leisure','fitness_centre'],['amenity','gym'],['sport','fitness'],['leisure','fitness_station']];
-    const namePattern=osmSnapshot
-      ?normalisePlaceText(gymName).replace(/^(cure|cult)\s*fit/,'(cult|cure) fit').replace(/^gold'?\s*s\s*gym/,'gold s gym').split(/\s+/).join('[^[:alnum:]]*')
-      :gymName.trim().split(/\s+/).map(escapeRegex).join('.*');
+    // City-wide name and PIN searches share a single bounded city listing.
+    // Apply the selected name and PIN locally, so keystrokes and chain searches do not rerun city queries.
+    const namePattern=osmSnapshot?'':gymName.trim().split(/\s+/).map(escapeRegex).join('.*');
     const nameFilter=namePattern?`[~"^name(:en)?$"~${JSON.stringify(namePattern)},i]`:'';
     const queryText=`[out:json][timeout:20];(${filters.map(([key,value])=>`nwr(${area})["${key}"="${value}"]${nameFilter};`).join('')});out center tags;`;
     const snapshot=()=>({elements:osmSnapshot.elements,at:Date.parse(osmSnapshot.retrievedAt),source:new URL(osmSnapshot.endpoint).hostname,cacheStatus:'snapshot'});

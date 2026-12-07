@@ -78,3 +78,20 @@ test('Saved listings preserve search scope, skip malformed rows and label limite
   assert.equal(absent.coverageLimited,true);
 });
 
+
+test('Production city-wide name and PIN searches share one bounded request while retaining scope',async()=>{
+  let calls=0;
+  const elements=[gym(1,12.97,'Gold’s Gym','560037'),gym(2,12.97,'Cult.fit','560066')];
+  const search=createGymPlaceSearch({overpassUrl:primary,overpassFallback:secondary,
+    osmSnapshot:{endpoint:primary,retrievedAt:'2026-12-07T12:00:00Z',elements},
+    fetchImpl:async url=>{
+      calls++;
+      assert.match(url.searchParams.get('data'),/nwr\(12\.7,77\.35,13\.25,77\.85\)/);
+      return json({elements});
+    }});
+  assert.deepEqual((await search.search({gymName:"Gold's Gym"})).places.map(x=>x.placeId),['node/1']);
+  assert.equal((await search.search({gymName:'CureFit'})).places[0].placeId,'node/2');
+  assert.deepEqual((await search.search({query:'560066'})).places.map(x=>x.placeId),['node/2']);
+  assert.equal(calls,1);
+});
+
