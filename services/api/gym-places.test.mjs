@@ -51,6 +51,22 @@ test('locality suggestions use real mapped names if the Photon upstream is unrea
   assert.deepEqual((await places.suggestLocalities('Indira')).map(item=>item.name),['Indiranagar']);
 });
 
+test('OpenStreetMap retries an invalid HTML response without retrying a provider rate limit',async()=>{
+  const methods=[];
+  const places=createGymPlaceSearch({fetchImpl:async(_url,options)=>{
+    methods.push(options.method||'GET');
+    if(!options.method)return new Response('<html>upstream error</html>',{status:200});
+    assert.match(options.body.get('data'),/Academy/);
+    return json({elements:[]});
+  }});
+  await places.search({gymName:'Academy'});
+  assert.deepEqual(methods,['GET','POST']);
+  let calls=0;
+  const throttled=createGymPlaceSearch({fetchImpl:async()=>{calls++;return json({},429)}});
+  await assert.rejects(throttled.search({gymName:'Academy'}),{status:429});
+  assert.equal(calls,1);
+});
+
 test('Google locality search geocodes once, uses a strict area rectangle and keeps pagination state',async()=>{
   const calls=[];let now=0;
   const places=createGymPlaceSearch({apiKey:'test-secret',nominatimUrl:'https://nominatim.test/search',googleUrl:'https://places.test/searchText',clock:()=>now,sleep:async ms=>{now+=ms},fetchImpl:async(url,options)=>{

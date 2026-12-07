@@ -200,8 +200,13 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
     let response;
     let data;
     try {
-      response=await fetchImpl(url,{headers:{accept:'application/json','user-agent':'FitSpark gym discovery (https://fitspark-u3nt.onrender.com/)'},signal});
+      const headers={accept:'application/json','user-agent':'FitSpark gym discovery (https://fitspark-u3nt.onrender.com/)'};
+      response=await fetchImpl(url,{headers,signal});
       if(response.ok)data=await response.json().catch(()=>null);
+      if(response.ok&&!Array.isArray(data?.elements)&&!signal?.aborted){
+        response=await fetchImpl(overpassUrl,{method:'POST',headers,body:new URLSearchParams({data:queryText}),signal});
+        data=response.ok?await response.json().catch(()=>null):null;
+      }
     } catch (error) {
       if (signal?.aborted) throw error;
       throw Object.assign(new Error('Gym listings are temporarily unavailable. Try again shortly.'),{status:502});
