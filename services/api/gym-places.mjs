@@ -84,6 +84,20 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
   const areaKey=value=>normalisePlaceText(value).replace(/\s/g,'');
   const areaLookup=new Map(osmLocalities.flatMap(area=>[area.name,...(area.aliases||[])].map(alias=>[areaKey(alias),area])));
   const readOverpass=createOverpassReader({primary:overpassUrl,fallback:overpassFallback,fetchImpl,clock,sleep,diagnose});
+  let cityListing=null, nextCityRefresh=0, refreshingCity=false;
+  function savedCityListing(query,snapshot){
+    const now=clock();
+    if(!refreshingCity&&now>=nextCityRefresh){
+      refreshingCity=true;
+      nextCityRefresh=now+5*60_000;
+      void readOverpass(query,{cacheable:true}).then(result=>{
+        if(result.cacheStatus==='live'||result.cacheStatus==='recent')cityListing=result;
+      }).catch(()=>{}).finally(()=>{refreshingCity=false});
+    }
+    if(cityListing&&now-cityListing.at<5*60_000)return {...cityListing,cacheStatus:'recent'};
+    if(cityListing?.elements.length&&now-cityListing.at<24*60*60_000)return {...cityListing,cacheStatus:'stale'};
+    return snapshot();
+  }
   async function geocode(query,signal){
     const key=normalisePlaceText(query);
     const cached=geocodeCache.get(key);
@@ -247,7 +261,8 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
     const queryText=`[out:json][timeout:20];(${filters.map(([key,value])=>`nwr(${area})["${key}"="${value}"]${nameFilter};`).join('')});out center tags;`;
     const snapshot=()=>({elements:osmSnapshot.elements,at:Date.parse(osmSnapshot.retrievedAt),source:new URL(osmSnapshot.endpoint).hostname,cacheStatus:'snapshot'});
     let listing;
-    if(osmSnapshot&&!scopeQuery&&!cityWide)listing=snapshot();
+    if(osmSnapshot&&(cityWide||center.fromMappedAddresses))listing=savedCityListing(queryText,snapshot);
+    else if(osmSnapshot&&!scopeQuery)listing=snapshot();
     else try{
       listing=await readOverpass(queryText,{signal,cacheable:Boolean(scopeQuery||cityWide)});
     }catch(error){

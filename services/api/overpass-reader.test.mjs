@@ -89,9 +89,14 @@ test('Production city-wide name and PIN searches share one bounded request while
       assert.match(url.searchParams.get('data'),/nwr\(12\.7,77\.35,13\.25,77\.85\)/);
       return json({elements});
     }});
-  assert.deepEqual((await search.search({gymName:"Gold's Gym"})).places.map(x=>x.placeId),['node/1']);
+  const first=await search.search({gymName:"Gold's Gym"});
+  assert.deepEqual(first.places.map(x=>x.placeId),['node/1']);
+  assert.equal(first.cacheStatus,'snapshot');
+  await new Promise(resolve=>setImmediate(resolve));
   assert.equal((await search.search({gymName:'CureFit'})).places[0].placeId,'node/2');
-  assert.deepEqual((await search.search({query:'560066'})).places.map(x=>x.placeId),['node/2']);
+  const pin=await search.search({query:'560066'});
+  assert.equal(pin.cacheStatus,'recent');
+  assert.deepEqual(pin.places.map(x=>x.placeId),['node/2']);
   assert.equal(calls,1);
 });
 
