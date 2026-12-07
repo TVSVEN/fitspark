@@ -62,7 +62,7 @@ export function createOverpassReader({primary,fallback,fetchImpl,clock,sleep,dia
             try{return await request(endpoint,query,'POST',deadline)}
             catch(retryError){if(retryError.status===429)throw retryError;last=retryError}
           }
-          cooldown.set(endpoint,clock()+(error.kind==='http'?60_000:25_000));
+          cooldown.set(endpoint,clock()+(error.kind==='http'?60_000:error.kind==='timeout'?8_000:25_000));
         }
       }
       throw last;

@@ -49,6 +49,7 @@ function normaliseGooglePlace(place){
 function normaliseOsmPlace(element){
   if(!element||!['node','way','relation'].includes(element.type)||!Number.isSafeInteger(element.id))return null;
   const tags=element.tags||{},point=element.type==='node'?element:element.center;
+  if(tags.sport==='yoga'&&tags.amenity!=='gym'&&tags.gym!=='yes')return null;
   if(!validPoint(point?.lat,point?.lon))return null;
   const name=gymDisplayName(tags.name||tags['name:en']||'');if(name==='Gym listing · name unavailable')return null;
   const location={latitude:point.lat,longitude:point.lon},placeId=`${element.type}/${element.id}`;
@@ -66,7 +67,13 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
   const provider=apiKey?'Google Maps Demo Key':'OpenStreetMap';
   const localitySuggestionCache=new Map(), geocodeCache=new Map();
   const snapshotPlaces=(osmSnapshot?.elements||[]).map(normaliseOsmPlace).filter(Boolean);
-  const postalCodes=[...new Set(snapshotPlaces.flatMap(row=>String(row.postalCode||'').match(/\b560\d{3}\b/g)||[]))];
+  const postalCounts=new Map();
+  for(const place of snapshotPlaces){
+    for(const pin of String(place.postalCode||'').match(/\b560\d{3}\b/g)||[]){
+      postalCounts.set(pin,(postalCounts.get(pin)||0)+1);
+    }
+  }
+  const postalCodes=[...postalCounts.keys()].sort((a,b)=>postalCounts.get(b)-postalCounts.get(a)||a.localeCompare(b));
   const snapshotLocationForPin=pin=>{
     const locations=snapshotPlaces.filter(place=>matchesStrictScope(place,pin)).map(place=>place.location);
     if(!locations.length)return null;
@@ -100,7 +107,7 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
     const text=String(query||'').trim().slice(0,80);if(text.length<2)return [];
     if(osmSnapshot&&(/^\d+$/.test(text)||osmLocalities.length)){
       const matching=/^\d+$/.test(text)
-        ?postalCodes.filter(pin=>pin.startsWith(text)).sort().map(name=>({name}))
+        ?postalCodes.filter(pin=>pin.startsWith(text)).map(name=>({name}))
         :osmLocalities.filter(area=>[area.name,...(area.aliases||[])].some(name=>areaKey(name).startsWith(areaKey(text))));
       if(matching.length||/^\d+$/.test(text))return matching.slice(0,7).map(area=>({
         id:area.name,name:area.name,locality:area.name,city:'Bengaluru',state:'Karnataka',
