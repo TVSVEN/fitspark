@@ -4,7 +4,7 @@ import { calendarDate, dateLabel as formatCalendarDate, sessionLink, shiftCalend
 import { canonicalExerciseKey, canonicalExerciseName } from '../lib/exercise-identity.mjs';
 import { homeCategories, homeEquipment, selectHomeExercises } from '../lib/home-workout.mjs';
 import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Activity as ActivityIcon, ArrowRight, CalendarDays, ChartNoAxesCombined, Check, ChevronLeft, ChevronRight, Clock3, Dumbbell, Flame, HeartPulse, Home, Leaf, MapPin, Minus, Play, Plus, Search, Sparkles, Target, UserRound } from 'lucide-react';
+import { Activity as ActivityIcon, ArrowRight, CalendarDays, ChartNoAxesCombined, Check, ChevronLeft, ChevronRight, Clock3, Dumbbell, Flame, HeartPulse, Home, Leaf, MapPin, Minus, Play, Plus, Search, Moon, Sparkles, Target, UserRound } from 'lucide-react';
 import { Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { ApiError, api, type Activity, type Exercise, type WorkoutPlan } from '../lib/api';
 import { useAuth } from '../app/AuthContext';
@@ -182,8 +182,10 @@ function PlanPage(){
        <button type="button" className="weekly-calendar-arrow" aria-label="Previous day" disabled={saving} onClick={()=>navigateDate(shiftCalendarDate(date,-1))}><ChevronLeft size={18}/></button>
        <div className="weekly-calendar-heading">
          <h2 aria-live="polite"><time dateTime={date}>{formatCalendarDate(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</time></h2>
-         <button type="button" className="weekly-calendar-reset" disabled={saving} onClick={()=>navigateDate(null)}>Today</button>
-         <label className="daily-date-picker">Choose date <input type="date" value={date} disabled={saving} onChange={event=>{if(/^\d{4}-\d{2}-\d{2}$/.test(event.target.value))navigateDate(event.target.value);}}/></label>
+         <div className="daily-date-controls">
+         <button type="button" aria-current={date===localDay?"date":undefined} className="weekly-calendar-reset" disabled={saving} onClick={()=>navigateDate(null)}>Today</button>
+         <input className="daily-date-picker" aria-label="Choose date" type="date" value={date} disabled={saving} onChange={event=>{if(/^\d{4}-\d{2}-\d{2}$/.test(event.target.value))navigateDate(event.target.value);}}/>
+         </div>
        </div>
        <button type="button" className="weekly-calendar-arrow" aria-label="Next day" disabled={saving} onClick={()=>navigateDate(shiftCalendarDate(date,1))}><ChevronRight size={18}/></button>
      </header>
@@ -193,7 +195,7 @@ function PlanPage(){
      {oldWorkouts.length>0&&<div className="weekly-calendar-day-note"><h3>Recorded workouts</h3><ul>{oldWorkouts.map(item=><li key={item.id}>{item.focus} · {item.completionPercent}% performed</li>)}</ul></div>}
      {entry&&!d&&<div className="weekly-calendar-day-note">No dated schedule was saved for this date.</div>}
      {d&&(d.status==='rest'||d.status==='skipped')&&<div className="weekly-calendar-day-note daily-rest">
-       <h3>{d.movedTo?'Workout rescheduled':d.status==='skipped'?'Workout skipped':'Rest Day'}</h3>
+       <h3>{d.status==='rest'&&!d.movedTo&&<Moon size={19} aria-hidden="true"/>}{d.movedTo?'Workout rescheduled':d.status==='skipped'?'Workout skipped':'Rest Day'}</h3>
        <p>{d.movedTo?'Moved to '+formatCalendarDate(d.movedTo,{weekday:'long',day:'numeric',month:'long'})+'.':d.status==='skipped'?'This scheduled workout was skipped.':'Take time to recover and stay hydrated.'}</p>
      </div>}
      {plan&&d&&(d.status==='planned'||d.status==='completed')&&<div className="phase-list plan-overview" key={date}>
@@ -203,7 +205,9 @@ function PlanPage(){
        </div>{start&&<Link className="hero-cta plan-start-session" to={sessionLink(plan,d,true)} onPointerEnter={()=>prepareRoute('/session')} onFocus={()=>prepareRoute('/session')}><Play size={16}/> {d.startedAt?'Resume workout':'Start workout'} <ArrowRight size={16}/></Link>}</div>
     {d.phases.map((p,pi)=><section className="plan-phase-overview" key={p.name}><header className="plan-phase-heading"><div><span>PHASE {String(pi+1).padStart(2,'0')}</span><h3>{p.name}</h3></div><b>{p.exercises.length} exercises</b></header><ExerciseVideoRows phase={p.name} names={p.exercises} beginner={beginner} day={i} phaseIndex={pi} categories={d.muscleGroups||[]} saving={saving} readOnly={!current||d.status==='completed'||Boolean(d.startedAt)} min={exerciseBounds(p.name).min} max={exerciseBounds(p.name).max} onReplace={(di,phase,ei,name)=>void replace(di,phase,ei,name)} onRemove={(di,phase,ei)=>void removeExercise(di,phase,ei)} onAdd={(di,phase,name)=>void addExercise(di,phase,name)}/></section>)}
        </div>}
-     {plan&&<footer className="weekly-calendar-footer"><span>Workouts completed this week</span><strong>{plan.completedCount} / {plan.scheduledCount}</strong></footer>}
+     {plan&&<footer className="weekly-calendar-footer"><span>Workouts completed this week</span><strong>{plan.completedCount} / {plan.scheduledCount}</strong>
+       {plan.scheduledCount>0&&<progress aria-label="Weekly workout completion" value={plan.completedCount} max={plan.scheduledCount}/>}
+     </footer>}
    </section>
    {plan&&current&&<details className="daily-plan-settings"><summary>Training plan settings</summary>
      <p>{entry?.guidance?.reason||plan.progressionNote||plan.explanation}</p>

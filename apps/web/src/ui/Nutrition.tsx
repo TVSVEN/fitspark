@@ -104,7 +104,14 @@ export default function Nutrition(){
   if(snapshot.logs.length===1)insights.push('One meal is logged so far. Add meals as you go for a fuller daily picture.');
   return <>
     <div className="page-intro nutrition-intro"><Eyebrow>FUEL YOUR EVERYDAY</Eyebrow><h2>Nutrition, made practical</h2><p>Meal ideas and simple tracking shaped around your goal, routine and food preferences.</p></div>
-    <div className="nutrition-banner"><Leaf size={23}/><div><b>{assessment?`${assessment.goal} · ${pref}`:'Your daily nutrition space'}</b><p>Indian and international meal ideas, with portions you can adapt. Nutrition values are approximate estimates; this is not medical or dietetic advice.</p></div><span className="nutrition-personal-tag"><Sparkles size={13}/> PERSONALIZED</span></div>
+    <section className="nutrition-banner" aria-labelledby="nutrition-personal-heading">
+      <header className="nutrition-banner-heading">
+        <Leaf size={23} aria-hidden="true"/>
+        <h3 id="nutrition-personal-heading">{assessment?`${assessment.goal} · ${pref}`:'Your daily nutrition space'}</h3>
+        <span className="nutrition-personal-tag"><Sparkles size={13} aria-hidden="true"/> PERSONALIZED</span>
+      </header>
+      <p>Indian and international meal ideas, with portions you can adapt. Nutrition values are approximate estimates; this is not medical or dietetic advice.</p>
+    </section>
     <div className="nutrition-date-row"><label>Today’s view<input aria-label="Nutrition date" type="date" value={date} onChange={e=>setDate(e.target.value)}/></label><span>{new Date(`${date}T12:00:00`).toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'})}</span></div>
     {message&&<p className="nutrition-message" role="status" aria-live="polite">{message}</p>}
     {loading?<div className="nutrition-loading">Loading your daily fuel…</div>:<>

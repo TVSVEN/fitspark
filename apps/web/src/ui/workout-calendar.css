@@ -90,3 +90,74 @@
   .app-frame .weekly-calendar .plan-day-title small { font-size: 12px; }
   .app-frame .weekly-calendar .plan-day-status { max-width: 70px; white-space: normal; text-align: right; font-size: 10px; }
 }
+
+.app-frame .daily-calendar {
+  --daily-accent: var(--fs-lime, #c5fa55);
+  border-color: #b8ec563f;
+  background: #18191f;
+}
+.daily-calendar-header {
+  gap: clamp(4px, 1.5vw, 12px);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+.daily-calendar-header h2 {
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  margin: 0 0 6px;
+  color: var(--daily-accent);
+}
+.daily-date-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+.daily-calendar :is(.weekly-calendar-arrow, .weekly-calendar-reset, .daily-date-picker) {
+  min-height: 44px;
+  border: 1px solid #b8ec5638;
+  border-radius: 9px;
+  background: #b8ec560a;
+  color: var(--daily-accent);
+}
+.daily-calendar .weekly-calendar-reset { padding-inline: 10px; text-decoration: none; }
+.daily-calendar .weekly-calendar-reset[aria-current] { background: #b8ec5620; border-color: #b8ec5660; }
+.daily-calendar .daily-date-picker {
+  padding-inline: 8px;
+  max-width: 100%;
+  min-width: 0;
+  font-size: 1rem;
+  color-scheme: dark;
+}
+.daily-calendar :is(.weekly-calendar-arrow, .weekly-calendar-reset, .daily-date-picker):hover { background: #b8ec5620; }
+.daily-calendar :is(.weekly-calendar-arrow, .weekly-calendar-reset, .daily-date-picker):focus-visible {
+  outline: 2px solid var(--daily-accent);
+  outline-offset: 2px;
+}
+.daily-calendar .plan-overview { padding: clamp(6px, 2vw, 18px); }
+.daily-calendar :is(.plan-overview-top, .plan-phase-heading) h3 { color: var(--daily-accent); }
+.daily-rest { text-align: center; padding: 18px 8px 8px; }
+.daily-rest h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: var(--daily-accent);
+}
+.daily-rest p { margin: 0; }
+.daily-calendar .weekly-calendar-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+}
+.daily-calendar .weekly-calendar-footer strong { color: var(--daily-accent); }
+.daily-calendar progress {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 7px;
+  accent-color: var(--daily-accent);
+}
+.daily-plan-settings { margin-block: 18px; }
+.daily-plan-settings > summary { padding-block: 12px; cursor: pointer; }
