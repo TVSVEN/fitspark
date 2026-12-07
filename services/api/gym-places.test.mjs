@@ -37,6 +37,8 @@ test('free gym-name search and suggestions query named Bengaluru places without 
   assert.deepEqual(result.places.map(x=>x.placeId),['node/101']);
   assert.match(queries[0],/name\(:en\)/);
   assert.ok(queries[0].includes(JSON.stringify('Club.*\\(Plus\\)')));
+  assert.equal((await places.search({gymName:'Club (Plus)'})).places.length,1);
+  assert.equal(queries.length,1);
   assert.equal((await places.suggestGyms('Club'))[0].name,'Club (Plus)');
 });
 

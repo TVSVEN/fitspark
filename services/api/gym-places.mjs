@@ -189,7 +189,10 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
     });
   }
   let activeOverpassRequests=0;
-  async function readOverpass(queryText,signal){
+  const mappedSearchCache=new Map();
+  async function readOverpass(queryText,signal,cacheable=false){
+    const cached=cacheable?mappedSearchCache.get(queryText):null;
+    if(cached&&clock()-cached.at<120000)return cached.elements;
     const url=new URL(overpassUrl);
     url.searchParams.set('data',queryText);
     if(activeOverpassRequests>=4)throw Object.assign(new Error('OpenStreetMap search is busy. Wait a moment before searching again.'),{status:429});
@@ -208,6 +211,11 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
     if(response.status===429||response.status===504)throw Object.assign(new Error('OpenStreetMap search is busy. Wait a moment before searching again.'),{status:429});
     if(!response.ok)throw Object.assign(new Error('OpenStreetMap could not complete this gym search right now. Try again shortly.'),{status:502});
     if(!Array.isArray(data?.elements))throw Object.assign(new Error('OpenStreetMap returned an invalid gym listing response. Try again shortly.'),{status:502});
+    if(cacheable){
+      mappedSearchCache.delete(queryText);
+      mappedSearchCache.set(queryText,{at:clock(),elements:data.elements});
+      if(mappedSearchCache.size>100)mappedSearchCache.delete(mappedSearchCache.keys().next().value);
+    }
     return data.elements;
   }
   async function searchOpenStreetMap(center,radiusMeters,signal,scopeQuery='',gymName='',cityWide=false,placeId=''){
@@ -217,7 +225,7 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
     const namePattern=gymName.trim().split(/\s+/).map(escapeRegex).join('.*');
     const nameFilter=namePattern?`[~"^name(:en)?$"~${JSON.stringify(namePattern)},i]`:'';
     const queryText=`[out:json][timeout:20];(${filters.map(([key,value])=>`nwr(${area})["${key}"="${value}"]${nameFilter};`).join('')});out center tags;`;
-    const elements=await readOverpass(queryText,signal);
+    const elements=await readOverpass(queryText,signal,Boolean(scopeQuery||cityWide));
     const seen=new Set(),places=[];
     const strictPin=/^\d{6}$/.test(scopeQuery);
     const box=center.boundingBox;
