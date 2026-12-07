@@ -1,0 +1,122 @@
+{
+  "attribution": "OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "areas": [
+    {
+      "name": "Whitefield",
+      "latitude": 12.9696365,
+      "longitude": 77.7497448,
+      "osmId": "node/377219489",
+      "aliases": []
+    },
+    {
+      "name": "Brookefield",
+      "latitude": 12.9652094,
+      "longitude": 77.717936,
+      "osmId": "node/378717492",
+      "aliases": [
+        "Brookfield"
+      ]
+    },
+    {
+      "name": "Jayanagar",
+      "latitude": 12.9292731,
+      "longitude": 77.5824229,
+      "osmId": "node/429853334",
+      "aliases": []
+    },
+    {
+      "name": "JP Nagar",
+      "latitude": 12.9096941,
+      "longitude": 77.5866067,
+      "osmId": "node/429853335",
+      "aliases": [
+        "J P Nagar",
+        "Jayaprakash Nagar"
+      ]
+    },
+    {
+      "name": "Koramangala",
+      "latitude": 12.9357366,
+      "longitude": 77.624081,
+      "osmId": "node/429918282",
+      "aliases": [
+        "Kormangala"
+      ]
+    },
+    {
+      "name": "Marathahalli",
+      "latitude": 12.9552572,
+      "longitude": 77.6984163,
+      "osmId": "node/442068273",
+      "aliases": [
+        "Marathalli",
+        "Marathahali"
+      ]
+    },
+    {
+      "name": "Indiranagar",
+      "latitude": 12.9732913,
+      "longitude": 77.6404672,
+      "osmId": "node/448991617",
+      "aliases": [
+        "Indira Nagar"
+      ]
+    },
+    {
+      "name": "HSR Layout",
+      "latitude": 12.9116225,
+      "longitude": 77.6388622,
+      "osmId": "node/456016994",
+      "aliases": []
+    },
+    {
+      "name": "Kundalahalli",
+      "latitude": 12.9684441,
+      "longitude": 77.7187843,
+      "osmId": "node/1589513001",
+      "aliases": [
+        "Kundalahali"
+      ]
+    },
+    {
+      "name": "Electronic City",
+      "latitude": 12.8436448,
+      "longitude": 77.6686835,
+      "osmId": "node/12123440858",
+      "aliases": [
+        "Electronics City",
+        "E City"
+      ]
+    },
+    {
+      "name": "Kundalahalli Colony",
+      "latitude": 12.9704116,
+      "longitude": 77.7117446,
+      "osmId": "way/1130963781",
+      "aliases": [
+        "Kundalahalli Layout"
+      ]
+    },
+    {
+      "name": "Bellandur",
+      "latitude": 12.9292114,
+      "longitude": 77.6770417,
+      "osmId": "node/456016705",
+      "aliases": [
+        "Bellanduru"
+      ]
+    },
+    {
+      "name": "Sarjapur Road",
+      "latitude": 12.9244884,
+      "longitude": 77.6451418,
+      "osmId": "way/631197942",
+      "aliases": [
+        "Sarjapur Main Road",
+        "Sarjapura Road",
+        "Sarjapur Rd"
+      ]
+    }
+  ]
+}
