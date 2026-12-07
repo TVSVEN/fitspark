@@ -40,6 +40,15 @@ test('free gym-name search and suggestions query named Bengaluru places without 
   assert.equal((await places.suggestGyms('Club'))[0].name,'Club (Plus)');
 });
 
+test('locality suggestions use real mapped names if the Photon upstream is unreachable',async()=>{
+  const places=createGymPlaceSearch({photonUrl:'https://photon.test/api',fetchImpl:async url=>{
+    if(String(url).includes('photon.test'))throw new TypeError('fetch failed');
+    assert.match(new URL(url).searchParams.get('data'),/\["name"~/);
+    return json({elements:[{type:'node',id:200,lat:12.98,lon:77.64,tags:{name:'Indiranagar',place:'suburb'}}]});
+  }});
+  assert.deepEqual((await places.suggestLocalities('Indira')).map(item=>item.name),['Indiranagar']);
+});
+
 test('Google locality search geocodes once, uses a strict area rectangle and keeps pagination state',async()=>{
   const calls=[];let now=0;
   const places=createGymPlaceSearch({apiKey:'test-secret',nominatimUrl:'https://nominatim.test/search',googleUrl:'https://places.test/searchText',clock:()=>now,sleep:async ms=>{now+=ms},fetchImpl:async(url,options)=>{

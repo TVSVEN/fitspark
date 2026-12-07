@@ -78,11 +78,13 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
     const cacheKey=normalisePlaceText(text),cached=localitySuggestionCache.get(cacheKey);
     if(cached&&clock()-cached.at<10*60_000)return cached.items;
     const url=new URL(photonUrl);url.searchParams.set('q',text);url.searchParams.set('limit','20');url.searchParams.set('bbox','77.35,12.70,77.85,13.25');url.searchParams.set('countrycode','IN');url.searchParams.set('lang','en');url.searchParams.set('dedupe','1');
-    const response=await fetchImpl(url,{headers:{accept:'application/geo+json, application/json','user-agent':'FitSpark gym discovery (local app)'},signal});
-    if(response.status===429)throw Object.assign(new Error('Locality suggestions are busy. Wait a moment and try again.'),{status:429});
-    if(!response.ok)throw Object.assign(new Error('Could not load locality suggestions right now.'),{status:502});
-    const data=await response.json(), seen=new Set(), suggestions=[];
-    for(const feature of Array.isArray(data.features)?data.features:[]){
+    const quick=AbortSignal.timeout(4500);
+    const response=await fetchImpl(url,{headers:{accept:'application/geo+json, application/json','user-agent':'FitSpark gym discovery (https://fitspark-u3nt.onrender.com/)'},signal:signal?AbortSignal.any([signal,quick]):quick}).catch(()=>null);
+    if(response?.status===429)throw Object.assign(new Error('Locality suggestions are busy. Wait a moment and try again.'),{status:429});
+    const data=response?.ok?await response.json().catch(()=>null):null;
+    const features=Array.isArray(data?.features)?data.features:await mappedLocalityFeatures(text,signal);
+    const seen=new Set(), suggestions=[];
+    for(const feature of features){
       const properties=feature.properties||{},coordinates=feature.geometry?.coordinates||[],longitude=Number(coordinates[0]),latitude=Number(coordinates[1]);
       if(!validPoint(latitude,longitude)||longitude<77.35||longitude>77.85||latitude<12.70||latitude>13.25)continue;
       const state=String(properties.state||'').toLocaleLowerCase('en-IN'),country=String(properties.countrycode||'').toLocaleLowerCase('en-IN'),admin=[properties.city,properties.district,properties.county].filter(Boolean).join(' ').toLocaleLowerCase('en-IN');
@@ -170,15 +172,24 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
     const response=await googlePage({rectangle:BENGALURU_BOUNDS,signal,textQuery:`${text} gym`,pageSize:10});
     return response.places.filter(place=>inBengaluru(place.location)&&isGym(place)).sort((a,b)=>gymRelevance(text,b.name)-gymRelevance(text,a.name)||a.name.localeCompare(b.name)).slice(0,7).map(place=>({...place,locality:place.address.split(',').slice(-3,-2)[0]?.trim()||null,postalCode:place.address.match(/\b\d{6}\b/)?.[0]||null}));
   }
+  function escapeRegex(text){return text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+  async function mappedLocalityFeatures(text,signal){
+    const postal=/^\d{3,6}$/.test(text),{low,high}=BENGALURU_BOUNDS;
+    const area=`${low.latitude},${low.longitude},${high.latitude},${high.longitude}`;
+    const pattern=JSON.stringify('^'+escapeRegex(text));
+    const tags=postal?`["boundary"="postal_code"]["postal_code"~${pattern}]`:
+      `["place"~"^(suburb|neighbourhood|quarter|city_district|locality)$"]["name"~${pattern},i]`;
+    const limit=AbortSignal.timeout(14000);
+    const elements=await readOverpass(`[out:json][timeout:10];nwr(${area})${tags};out center tags 30;`,signal?AbortSignal.any([signal,limit]):limit);
+    return elements.map(element=>{
+      const point=element.type==='node'?element:element.center;
+      const info=element.tags||{};
+      return {geometry:{coordinates:[point?.lon,point?.lat]},
+        properties:{name:info.name,osm_value:info.place,postcode:info.postal_code||info['addr:postcode']}};
+    });
+  }
   let activeOverpassRequests=0;
-  async function searchOpenStreetMap(center,radiusMeters,signal,scopeQuery='',gymName='',cityWide=false,placeId=''){
-    const {low,high}=BENGALURU_BOUNDS;
-    const area=cityWide?`${low.latitude},${low.longitude},${high.latitude},${high.longitude}`:`around:${radiusMeters},${center.latitude},${center.longitude}`;
-    const filters=[['leisure','fitness_centre'],['amenity','gym'],['sport','fitness'],['leisure','fitness_station']];
-    const escapeRegex=word=>word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-    const namePattern=gymName.trim().split(/\s+/).map(escapeRegex).join('.*');
-    const nameFilter=namePattern?`[~"^name(:en)?$"~${JSON.stringify(namePattern)},i]`:'';
-    const queryText=`[out:json][timeout:20];(${filters.map(([key,value])=>`nwr(${area})["${key}"="${value}"]${nameFilter};`).join('')});out center tags;`;
+  async function readOverpass(queryText,signal){
     const url=new URL(overpassUrl);
     url.searchParams.set('data',queryText);
     if(activeOverpassRequests>=4)throw Object.assign(new Error('OpenStreetMap search is busy. Wait a moment before searching again.'),{status:429});
@@ -197,6 +208,16 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
     if(response.status===429||response.status===504)throw Object.assign(new Error('OpenStreetMap search is busy. Wait a moment before searching again.'),{status:429});
     if(!response.ok)throw Object.assign(new Error('OpenStreetMap could not complete this gym search right now. Try again shortly.'),{status:502});
     if(!Array.isArray(data?.elements))throw Object.assign(new Error('OpenStreetMap returned an invalid gym listing response. Try again shortly.'),{status:502});
+    return data.elements;
+  }
+  async function searchOpenStreetMap(center,radiusMeters,signal,scopeQuery='',gymName='',cityWide=false,placeId=''){
+    const {low,high}=BENGALURU_BOUNDS;
+    const area=cityWide?`${low.latitude},${low.longitude},${high.latitude},${high.longitude}`:`around:${radiusMeters},${center.latitude},${center.longitude}`;
+    const filters=[['leisure','fitness_centre'],['amenity','gym'],['sport','fitness'],['leisure','fitness_station']];
+    const namePattern=gymName.trim().split(/\s+/).map(escapeRegex).join('.*');
+    const nameFilter=namePattern?`[~"^name(:en)?$"~${JSON.stringify(namePattern)},i]`:'';
+    const queryText=`[out:json][timeout:20];(${filters.map(([key,value])=>`nwr(${area})["${key}"="${value}"]${nameFilter};`).join('')});out center tags;`;
+    const elements=await readOverpass(queryText,signal);
     const seen=new Set(),places=[];
     const strictPin=/^\d{6}$/.test(scopeQuery);
     const box=center.boundingBox;
@@ -207,7 +228,7 @@ export function createGymPlaceSearch({apiKey='',fetchImpl=fetch,overpassUrl=over
       return matchesStrictScope(place,scopeQuery)||
         (latitude>=box.south&&latitude<=box.north&&longitude>=box.west&&longitude<=box.east);
     };
-    for(const element of data.elements){
+    for(const element of elements){
       const place=normaliseOsmPlace(element);
       if(!place||seen.has(place.placeId))continue;
       seen.add(place.placeId);
