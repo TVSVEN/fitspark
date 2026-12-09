@@ -2,6 +2,9 @@
 
 FitSpark is a responsive fitness web app built to the supplied Product Specification and Updated Mobile/Desktop Project Guide. The React/TypeScript client runs on desktop and mobile browsers, can be installed as a PWA, and is configured to share its web client with native Android/iOS shells through Capacitor.
 
+**Live Website Preview:** [https://fitspark-u3nt.onrender.com](https://fitspark-u3nt.onrender.com)
+
+
 ## Run locally
 
 Requires Node.js 22 or newer. Start the API from the project root in one terminal:
