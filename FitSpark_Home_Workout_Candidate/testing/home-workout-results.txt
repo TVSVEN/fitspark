@@ -1,0 +1,26 @@
+TAP version 13
+# Subtest: the production catalog persists and keeps saved exercise identities addressable
+ok 1 - the production catalog persists and keeps saved exercise identities addressable
+  ---
+  duration_ms: 1238.144785
+  type: 'test'
+  ...
+# {"gear":"No equipment","mainCount":78,"examples":["Push-ups","Knee Push-ups","Diamond Push-ups","Close-Grip Push-ups","Pike Push-ups","Plank Shoulder Taps","Up-Down Plank","Commando Plank"]}
+# {"gear":"Dumbbells","mainCount":68,"examples":["Dumbbell Floor Press","Dumbbell Shoulder Press","Dumbbell Shrugs","Hammer Curl","Dumbbell Kickbacks","Renegade Rows","Alternating Renegade Row","Single-Arm Dumbbell Floor Press"]}
+# {"gear":"Adjustable dumbbells","mainCount":68,"examples":["Dumbbell Floor Press","Dumbbell Shoulder Press","Dumbbell Shrugs","Hammer Curl","Dumbbell Kickbacks","Renegade Rows","Alternating Renegade Row","Single-Arm Dumbbell Floor Press"]}
+# {"gear":"Resistance bands","mainCount":10,"examples":["Band Pull-Aparts","Lateral Band Walks","Banded Kickbacks"]}
+# {"gear":"Exercise mat","mainCount":64,"examples":["Push-ups","Knee Push-ups","Diamond Push-ups","Close-Grip Push-ups","Pike Push-ups","Plank Shoulder Taps","Up-Down Plank","Commando Plank"]}
+# {"gear":"Chair","mainCount":2,"examples":["Chair Dips"]}
+# {"gear":"Bench","mainCount":22,"examples":["Incline Push-ups","Decline Push-ups","Box Squat","Bulgarian Split Squat","Reverse Step-ups","Elevated Pike Push-ups"]}
+# {"gear":"Pull-up bar","mainCount":18,"examples":["Pull-ups","Chin-ups","Negative Pull-ups","Scapular Pull-ups","Close-Grip Chin-ups"]}
+# {"gear":"Other household equipment","mainCount":0,"examples":[]}
+# {"trainingPlan":{"Gym":{"backed":51,"planned":51,"completeDays":3},"Home":{"backed":51,"planned":51,"completeDays":3}},"homeWorkout":{"backed":915,"selected":915,"readyConfigurations":20,"configurations":90}}
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1302.218342

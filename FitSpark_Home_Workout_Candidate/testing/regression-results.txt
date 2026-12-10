@@ -1,0 +1,328 @@
+TAP version 13
+# Subtest: the production catalog persists and keeps saved exercise identities addressable
+ok 1 - the production catalog persists and keeps saved exercise identities addressable
+  ---
+  duration_ms: 1394.619193
+  type: 'test'
+  ...
+# {"gear":"No equipment","mainCount":78,"examples":["Push-ups","Knee Push-ups","Diamond Push-ups","Close-Grip Push-ups","Pike Push-ups","Plank Shoulder Taps","Up-Down Plank","Commando Plank"]}
+# {"gear":"Dumbbells","mainCount":68,"examples":["Dumbbell Floor Press","Dumbbell Shoulder Press","Dumbbell Shrugs","Hammer Curl","Dumbbell Kickbacks","Renegade Rows","Alternating Renegade Row","Single-Arm Dumbbell Floor Press"]}
+# {"gear":"Adjustable dumbbells","mainCount":68,"examples":["Dumbbell Floor Press","Dumbbell Shoulder Press","Dumbbell Shrugs","Hammer Curl","Dumbbell Kickbacks","Renegade Rows","Alternating Renegade Row","Single-Arm Dumbbell Floor Press"]}
+# {"gear":"Resistance bands","mainCount":10,"examples":["Band Pull-Aparts","Lateral Band Walks","Banded Kickbacks"]}
+# {"gear":"Exercise mat","mainCount":64,"examples":["Push-ups","Knee Push-ups","Diamond Push-ups","Close-Grip Push-ups","Pike Push-ups","Plank Shoulder Taps","Up-Down Plank","Commando Plank"]}
+# {"gear":"Chair","mainCount":2,"examples":["Chair Dips"]}
+# {"gear":"Bench","mainCount":22,"examples":["Incline Push-ups","Decline Push-ups","Box Squat","Bulgarian Split Squat","Reverse Step-ups","Elevated Pike Push-ups"]}
+# {"gear":"Pull-up bar","mainCount":18,"examples":["Pull-ups","Chin-ups","Negative Pull-ups","Scapular Pull-ups","Close-Grip Chin-ups"]}
+# {"gear":"Other household equipment","mainCount":0,"examples":[]}
+# {"trainingPlan":{"Gym":{"backed":51,"planned":51,"completeDays":3},"Home":{"backed":51,"planned":51,"completeDays":3}},"homeWorkout":{"backed":915,"selected":915,"readyConfigurations":20,"configurations":90}}
+# Subtest: OpenStreetMap results include only mapped facts, amenities and image links
+not ok 2 - OpenStreetMap results include only mapped facts, amenities and image links
+  ---
+  duration_ms: 33.178568
+  type: 'test'
+  location: '/mnt/data/homefix/fitspark-codex-cross-platform/services/api/gym-places.test.mjs:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /around:15000,12\.9,77\.7/. Input:
+    
+    '[out:json][timeout:20];(nwr(12.7,77.35,13.25,77.85)["leisure"="fitness_centre"];nwr(12.7,77.35,13.25,77.85)["amenity"="gym"];nwr(12.7,77.35,13.25,77.85)["sport"="fitness"];);out center tags;'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '[out:json][timeout:20];(nwr(12.7,77.35,13.25,77.85)["leisure"="fitness_centre"];nwr(12.7,77.35,13.25,77.85)["amenity"="gym"];nwr(12.7,77.35,13.25,77.85)["sport"="fitness"];);out center tags;'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/homefix/fitspark-codex-cross-platform/services/api/gym-places.test.mjs:18:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: free gym-name search and suggestions query named Bengaluru places without a paid key
+ok 3 - free gym-name search and suggestions query named Bengaluru places without a paid key
+  ---
+  duration_ms: 5.522744
+  type: 'test'
+  ...
+# Subtest: locality suggestions use real mapped names if the Photon upstream is unreachable
+ok 4 - locality suggestions use real mapped names if the Photon upstream is unreachable
+  ---
+  duration_ms: 2.095431
+  type: 'test'
+  ...
+# Subtest: OpenStreetMap retries an invalid HTML response without retrying a provider rate limit
+ok 5 - OpenStreetMap retries an invalid HTML response without retrying a provider rate limit
+  ---
+  duration_ms: 2.016334
+  type: 'test'
+  ...
+# Subtest: Google locality search geocodes once, uses a strict area rectangle and keeps pagination state
+ok 6 - Google locality search geocodes once, uses a strict area rectangle and keeps pagination state
+  ---
+  duration_ms: 4.009295
+  type: 'test'
+  ...
+# Subtest: Bangalore locality searches use distinct geocoded centres and radius choices
+ok 7 - Bangalore locality searches use distinct geocoded centres and radius choices
+  ---
+  duration_ms: 5.435502
+  type: 'test'
+  ...
+# Subtest: a saturated 60-result locality starts geographic subdivisions and deduplication can span cells
+ok 8 - a saturated 60-result locality starts geographic subdivisions and deduplication can span cells
+  ---
+  duration_ms: 5.999391
+  type: 'test'
+  ...
+# Subtest: manual and reverse geocoding return locality, city, postal code and approximate coordinates
+ok 9 - manual and reverse geocoding return locality, city, postal code and approximate coordinates
+  ---
+  duration_ms: 1.624288
+  type: 'test'
+  ...
+# Subtest: Bengaluru locality suggestions are bounded, unique and based on live geocoder data
+ok 10 - Bengaluru locality suggestions are bounded, unique and based on live geocoder data
+  ---
+  duration_ms: 1.236989
+  type: 'test'
+  ...
+# Subtest: gym-name search skips geocoding and searches the Bengaluru bounds with the supplied business text
+ok 11 - gym-name search skips geocoding and searches the Bengaluru bounds with the supplied business text
+  ---
+  duration_ms: 1.980853
+  type: 'test'
+  ...
+# Subtest: gym-name-only search stays inside Bengaluru and does not depend on locality geocoding
+ok 12 - gym-name-only search stays inside Bengaluru and does not depend on locality geocoding
+  ---
+  duration_ms: 0.763392
+  type: 'test'
+  ...
+# Subtest: gym autocomplete uses live Places text search and returns only Bengaluru gym candidates
+ok 13 - gym autocomplete uses live Places text search and returns only Bengaluru gym candidates
+  ---
+  duration_ms: 0.941605
+  type: 'test'
+  ...
+# Subtest: a six-digit PIN search includes only gym addresses with that verified postal code
+ok 14 - a six-digit PIN search includes only gym addresses with that verified postal code
+  ---
+  duration_ms: 1.050965
+  type: 'test'
+  ...
+# Subtest: parent locality search includes explicit sublocalities but excludes neighboring and unverified gyms
+ok 15 - parent locality search includes explicit sublocalities but excludes neighboring and unverified gyms
+  ---
+  duration_ms: 1.377967
+  type: 'test'
+  ...
+# Subtest: road distance requests remain server-side and are converted from meters
+ok 16 - road distance requests remain server-side and are converted from meters
+  ---
+  duration_ms: 0.592561
+  type: 'test'
+  ...
+# Subtest: invalid inputs, changed cursors and safe provider errors are reported
+ok 17 - invalid inputs, changed cursors and safe provider errors are reported
+  ---
+  duration_ms: 0.952301
+  type: 'test'
+  ...
+# Subtest: Overpass rejects HTML with HTTP 200 and fails over once
+ok 18 - Overpass rejects HTML with HTTP 200 and fails over once
+  ---
+  duration_ms: 28.584368
+  type: 'test'
+  ...
+# Subtest: Overpass rejects malformed JSON and fails over once
+ok 19 - Overpass rejects malformed JSON and fails over once
+  ---
+  duration_ms: 1.440959
+  type: 'test'
+  ...
+# Subtest: Overpass rejects partial response with runtime remark and fails over once
+ok 20 - Overpass rejects partial response with runtime remark and fails over once
+  ---
+  duration_ms: 1.444383
+  type: 'test'
+  ...
+# Subtest: Overpass rejects missing elements and fails over once
+ok 21 - Overpass rejects missing elements and fails over once
+  ---
+  duration_ms: 1.141118
+  type: 'test'
+  ...
+# Subtest: Overpass rejects service unavailable and fails over once
+ok 22 - Overpass rejects service unavailable and fails over once
+  ---
+  duration_ms: 1.621003
+  type: 'test'
+  ...
+# Subtest: Overpass rejects gateway timeout and fails over once
+ok 23 - Overpass rejects gateway timeout and fails over once
+  ---
+  duration_ms: 1.227254
+  type: 'test'
+  ...
+# Subtest: Retry-After blocks new provider calls while serving stale positive cache
+ok 24 - Retry-After blocks new provider calls while serving stale positive cache
+  ---
+  duration_ms: 1.506445
+  type: 'test'
+  ...
+# Subtest: Equivalent simultaneous searches share one fetch and empties expire quickly
+ok 25 - Equivalent simultaneous searches share one fetch and empties expire quickly
+  ---
+  duration_ms: 1.090954
+  type: 'test'
+  ...
+# Subtest: Saved listings preserve search scope, skip malformed rows and label limited coverage
+ok 26 - Saved listings preserve search scope, skip malformed rows and label limited coverage
+  ---
+  duration_ms: 8.3995
+  type: 'test'
+  ...
+# Subtest: Production city-wide name and PIN searches share one bounded request while retaining scope
+not ok 27 - Production city-wide name and PIN searches share one bounded request while retaining scope
+  ---
+  duration_ms: 1101.625455
+  type: 'test'
+  location: '/mnt/data/homefix/fitspark-codex-cross-platform/services/api/overpass-reader.test.mjs:82:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/homefix/fitspark-codex-cross-platform/services/api/overpass-reader.test.mjs:100:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: exercise video duration limits follow all applicable phases
+ok 28 - exercise video duration limits follow all applicable phases
+  ---
+  duration_ms: 1.989104
+  type: 'test'
+  ...
+# Subtest: video discovery reuses preferred-channel uploads and excludes rejected clips before spending a search slot
+ok 29 - video discovery reuses preferred-channel uploads and excludes rejected clips before spending a search slot
+  ---
+  duration_ms: 8.859265
+  type: 'test'
+  ...
+# Subtest: calendar dates use local Monday boundaries across daylight saving changes
+ok 30 - calendar dates use local Monday boundaries across daylight saving changes
+  ---
+  duration_ms: 16.198136
+  type: 'test'
+  ...
+# Subtest: dated schedules isolate weeks and users across local midnight, moves and login
+ok 31 - dated schedules isolate weeks and users across local midnight, moves and login
+  ---
+  duration_ms: 1003.125261
+  type: 'test'
+  ...
+# Subtest: guidance requires repeated comparable workouts and prioritizes recovery
+ok 32 - guidance requires repeated comparable workouts and prioritizes recovery
+  ---
+  duration_ms: 0.978038
+  type: 'test'
+  ...
+# Subtest: readiness and nutrition preferences validate input and stay account scoped
+ok 33 - readiness and nutrition preferences validate input and stay account scoped
+  ---
+  duration_ms: 409.986637
+  type: 'test'
+  ...
+# Subtest: registration, persistent session, profile and account isolation
+ok 34 - registration, persistent session, profile and account isolation
+  ---
+  duration_ms: 402.18139
+  type: 'test'
+  ...
+# Subtest: assessment validation and activity persistence are user scoped
+ok 35 - assessment validation and activity persistence are user scoped
+  ---
+  duration_ms: 443.943849
+  type: 'test'
+  ...
+# Subtest: serves the FitSpark application and reports local storage mode
+ok 36 - serves the FitSpark application and reports local storage mode
+  ---
+  duration_ms: 238.631499
+  type: 'test'
+  ...
+# Subtest: gym API exposes geocoded paginated Google listings without defaulting to zero coordinates
+ok 37 - gym API exposes geocoded paginated Google listings without defaulting to zero coordinates
+  ---
+  duration_ms: 274.073018
+  type: 'test'
+  ...
+# Subtest: imports and searches the complete supplied exercise catalog without inventing details
+ok 38 - imports and searches the complete supplied exercise catalog without inventing details
+  ---
+  duration_ms: 307.692504
+  type: 'test'
+  ...
+# Subtest: video matching requires a close name match and only returns validated embeddable results
+ok 39 - video matching requires a close name match and only returns validated embeddable results
+  ---
+  duration_ms: 813.996702
+  type: 'test'
+  ...
+# Subtest: legacy video recovery requires tested playback and preserves the current assignment
+ok 40 - legacy video recovery requires tested playback and preserves the current assignment
+  ---
+  duration_ms: 272.532698
+  type: 'test'
+  ...
+# Subtest: archived video checks batch provider metadata and never consume search quota
+ok 41 - archived video checks batch provider metadata and never consume search quota
+  ---
+  duration_ms: 580.398137
+  type: 'test'
+  ...
+# Subtest: video preview explains when the server-side provider is not configured
+ok 42 - video preview explains when the server-side provider is not configured
+  ---
+  duration_ms: 253.669579
+  type: 'test'
+  ...
+# Subtest: accepts the local Vite development origin and rejects unrelated origins
+ok 43 - accepts the local Vite development origin and rejects unrelated origins
+  ---
+  duration_ms: 280.858629
+  type: 'test'
+  ...
+# Subtest: functional reviews keep same-name canonical variants separate
+ok 44 - functional reviews keep same-name canonical variants separate
+  ---
+  duration_ms: 329.750928
+  type: 'test'
+  ...
+# Subtest: functional relevance distinguishes equipment, aliases, routines and uncertain evidence
+ok 45 - functional relevance distinguishes equipment, aliases, routines and uncertain evidence
+  ---
+  duration_ms: 4.970816
+  type: 'test'
+  ...
+# Subtest: functional manual submissions stage pending metadata without assigning a demonstration
+ok 46 - functional manual submissions stage pending metadata without assigning a demonstration
+  ---
+  duration_ms: 303.304281
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 44
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6179.527204
